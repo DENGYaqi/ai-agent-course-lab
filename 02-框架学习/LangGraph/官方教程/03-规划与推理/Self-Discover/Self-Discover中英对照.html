@@ -1,0 +1,450 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><title>Self-Discover · 中英对照</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:85px;background:#faf9f6;color:#162d31;font:16px/1.8 'Segoe UI','Microsoft YaHei',sans-serif}body{margin:0}a{color:#086957;text-underline-offset:4px}header{padding:15px 4%;background:#123637;color:white;position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header a{color:#fff;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.04em}label{white-space:nowrap;font-size:14px;cursor:pointer;padding:6px 12px;border-radius:5px}label:has(input:checked){background:#f1d69d;color:#133536}input{margin-right:5px;accent-color:#17604f}
+main{max-width:1600px;margin:auto;padding:0 4% 80px;display:grid;grid-template-columns:188px minmax(0,1fr);gap:40px}
+nav{position:sticky;top:85px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px}nav a{display:block;color:#385353;padding:5px 3px;text-decoration:none}nav a:hover,nav a:focus{color:#026653;text-decoration:underline}nav span{font:12px Consolas,monospace;color:#668480;margin-right:14px}nav h3{font-size:15px}
+.reader{min-width:0}.intro{padding:42px 0 22px;border-bottom:2px solid #224743}.intro h1{font-size:clamp(28px,3vw,42px);line-height:1.3;margin:10px 0 15px;letter-spacing:-.03em}.intro p{margin:10px 0}.intro small,article small{font:bold 12px Consolas,'Microsoft YaHei',sans-serif;letter-spacing:.08em;color:#247660}
+.pair{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:3.5%;padding:22px 0 12px}article{min-width:0;overflow-wrap:anywhere}.en{color:#405357}.en small{color:#6b7975}body:has(#cn:checked) .en,body:has(#us:checked) .zh{display:none}body:has(#cn:checked,#us:checked) .pair{grid-template-columns:100%}body:has(#cn:checked,#us:checked) main{max-width:1270px}
+h1,h2,h3,h4{line-height:1.45;margin:15px 0}h1{font-size:25px}h2{font-size:23px}h3{font-size:19px}h4{font-size:17px}article img{display:block;max-width:100%;max-height:540px;margin:18px auto;background:#fff;border-radius:5px}blockquote,.admonition{border-left:3px solid #4a8b7e;background:#eaf2ed;padding:2px 17px;margin:1em 0;font-size:14px}.admonition-title{font-weight:700}
+li+li{margin-top:.55em}ol,ul{padding-left:1.55em}code,pre{font:14px/1.65 Consolas,'Cascadia Mono','Microsoft YaHei',monospace}article code{background:#e5ede9;padding:.08em .3em;border-radius:3px;overflow-wrap:anywhere}pre{margin:0;overflow:auto}article pre{padding:12px;background:#f0eee7}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px;border-bottom:1px solid #c6d6d0;vertical-align:top;text-align:left}th{background:#e0ede8}td:first-child{min-width:5em}
+details{margin:12px 0;border-radius:8px;overflow:hidden;background:#142930;color:#f3f6f5}summary{cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.03em;padding:9px 16px;background:#234047}summary:hover{filter:brightness(1.12)}.src,.output{padding:16px 22px}.results{background:#f0eee7;color:#21353a}.results summary{background:#e4e1d7}.output{white-space:pre-wrap;overflow-wrap:anywhere}.graph{display:block;margin:16px auto}section:target{outline:2px solid #85b9ae;outline-offset:5px;border-radius:5px}footer{margin-top:32px;border-top:1px solid #cdd9d2;padding-top:20px}footer pre{white-space:pre-wrap;font-size:13px}
+@media(max-width:1060px){main{display:block}nav{position:static;display:flex;flex-wrap:wrap;gap:0 12px;margin-top:12px;font-size:12px}nav h3,nav span{display:none}.pair{grid-template-columns:100%;gap:12px}.en{border-top:1px dashed #bacbc6;padding-top:15px}}
+@media(max-width:650px){header{position:static}label{padding:5px;font-size:13px}.intro{padding-top:16px}nav{max-height:none}code,pre{font-size:13px}}
+@media print{header,nav{display:none}main{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{break-inside:auto}.pair{display:block}body{background:white}}
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.src .hll { background-color: #6e7681 }
+.src { background: #0d1117; color: #E6EDF3 }
+.src .c { color: #8B949E; font-style: italic } /* Comment */
+.src .err { color: #F85149 } /* Error */
+.src .esc { color: #E6EDF3 } /* Escape */
+.src .g { color: #E6EDF3 } /* Generic */
+.src .k { color: #FF7B72 } /* Keyword */
+.src .l { color: #A5D6FF } /* Literal */
+.src .n { color: #E6EDF3 } /* Name */
+.src .o { color: #FF7B72; font-weight: bold } /* Operator */
+.src .x { color: #E6EDF3 } /* Other */
+.src .p { color: #E6EDF3 } /* Punctuation */
+.src .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.src .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.src .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.src .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.src .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.src .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.src .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.src .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.src .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.src .gr { color: #FFA198 } /* Generic.Error */
+.src .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.src .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.src .go { color: #8B949E } /* Generic.Output */
+.src .gp { color: #8B949E } /* Generic.Prompt */
+.src .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.src .gu { color: #79C0FF } /* Generic.Subheading */
+.src .gt { color: #FF7B72 } /* Generic.Traceback */
+.src .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.src .kc { color: #79C0FF } /* Keyword.Constant */
+.src .kd { color: #FF7B72 } /* Keyword.Declaration */
+.src .kn { color: #FF7B72 } /* Keyword.Namespace */
+.src .kp { color: #79C0FF } /* Keyword.Pseudo */
+.src .kr { color: #FF7B72 } /* Keyword.Reserved */
+.src .kt { color: #FF7B72 } /* Keyword.Type */
+.src .ld { color: #79C0FF } /* Literal.Date */
+.src .m { color: #A5D6FF } /* Literal.Number */
+.src .s { color: #A5D6FF } /* Literal.String */
+.src .na { color: #E6EDF3 } /* Name.Attribute */
+.src .nb { color: #E6EDF3 } /* Name.Builtin */
+.src .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.src .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.src .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.src .ni { color: #FFA657 } /* Name.Entity */
+.src .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.src .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.src .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.src .nn { color: #FF7B72 } /* Name.Namespace */
+.src .nx { color: #E6EDF3 } /* Name.Other */
+.src .py { color: #79C0FF } /* Name.Property */
+.src .nt { color: #7EE787 } /* Name.Tag */
+.src .nv { color: #79C0FF } /* Name.Variable */
+.src .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.src .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.src .w { color: #6E7681 } /* Text.Whitespace */
+.src .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.src .mf { color: #A5D6FF } /* Literal.Number.Float */
+.src .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.src .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.src .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.src .sa { color: #79C0FF } /* Literal.String.Affix */
+.src .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.src .sc { color: #A5D6FF } /* Literal.String.Char */
+.src .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.src .sd { color: #A5D6FF } /* Literal.String.Doc */
+.src .s2 { color: #A5D6FF } /* Literal.String.Double */
+.src .se { color: #79C0FF } /* Literal.String.Escape */
+.src .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.src .si { color: #A5D6FF } /* Literal.String.Interpol */
+.src .sx { color: #A5D6FF } /* Literal.String.Other */
+.src .sr { color: #79C0FF } /* Literal.String.Regex */
+.src .s1 { color: #A5D6FF } /* Literal.String.Single */
+.src .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.src .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.src .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.src .vc { color: #79C0FF } /* Name.Variable.Class */
+.src .vg { color: #79C0FF } /* Name.Variable.Global */
+.src .vi { color: #79C0FF } /* Name.Variable.Instance */
+.src .vm { color: #79C0FF } /* Name.Variable.Magic */
+.src .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+
+.terms{background:white;color:#203c3e;border:1px solid #cedcd8;overflow:auto}.terms summary{background:#e1eeeb;color:#15493f}.terms td{vertical-align:top;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.terms td:first-child{font-family:Consolas,monospace;font-size:13px;width:78px;color:#627c7b}.terms th{position:sticky;top:0}.terms p{padding:0 18px}.terms table{table-layout:fixed;width:100%}.terms th:first-child{width:78px}img{max-width:100%;height:auto;object-fit:contain}section{margin:0 0 9px}main{grid-template-columns:210px minmax(0,1fr)}.graph{background:#fff;max-height:620px}.output{font-size:13px}.intro a{margin-right:16px}.intro h1{letter-spacing:0}.intro small{display:block}.pair{border-top:1px solid #e5e7dd;padding-top:15px;gap:2.6%}h1,h2,h3{overflow-wrap:anywhere}article pre{white-space:pre-wrap}td{overflow-wrap:anywhere}.warning{background:#fff3e1;border-left:3px solid #c45720;padding:10px 16px}.src{tab-size:4}.flag{font-size:13px;padding:.28em .65em;border-radius:4px;background:#e6efe8;color:#176154;font-weight:600;display:inline-block}body:has(#us:checked) .terms{display:none}.original{margin-left:8px;font:13px Consolas,monospace;color:#b2d8d1}footer{overflow-wrap:anywhere}header{gap:12px}.reader{min-width:0}.intro p{font-size:15px}.intro{padding-top:30px}.results[open]{max-height:36rem;overflow:auto}.results summary{position:sticky;top:0}.terms[open]{max-height:32rem}nav a{overflow-wrap:anywhere}details>summary:focus-visible{outline:3px solid orange;outline-offset:-3px}.terms:target{border:2px solid #196354}@media(max-width:1060px){main{display:block;grid-template-columns:unset}.pair{grid-template-columns:100%}nav{padding:10px 0}header{position:relative}}@media(max-width:650px){.terms td{font-size:13px}.terms th:first-child{width:45px}label{padding:5px}.intro h1{font-size:26px}}@media print{.terms[open],.results[open]{max-height:none;overflow:visible}}
+</style><body id="top"><header><a href="#top">AI AGENT COURSE LAB　/　Self-Discover</a><div role="radiogroup" aria-label="选择正文语言"><label><input type="radio" id="cn" name="view">中文</label><label><input type="radio" name="view" checked>中英对照</label><label><input type="radio" id="us" name="view">English</label></div></header><main><nav aria-label="章节目录"><h3>按章节跳转</h3><a href="#c1"><span>01</span>Self-Discover 智能体</a><a href="#c2"><span>02</span>环境准备</a><a href="#c6"><span>06</span>定义提示词</a><a href="#c8"><span>08</span>定义图</a><a href="#c10"><span>10</span>调用图</a></nav><div class="reader"><div class="intro"><small>LANGGRAPH　 /　23961cff　 /　中英对照</small><h1>Self-Discover</h1><p>Self-Discover 怎样选择推理模块，再用它们解答具体问题？</p><p>10 个单元　·　5 个正文单元　·　5 个代码单元　·　2 组原始输出</p><p>按单元阅读原作与中文译文。代码和历史输出沿用上游内容，浅绿色折叠栏可查看图示、注释及输出的中文对照。本页不会执行代码。</p><p><a href="../../index.html">全部教程</a> <a href="002%20Self-Discover官方教程中文版.ipynb">中文版源文件</a> <a href="003%20Self-Discover代码逐段精讲.ipynb">003 代码精讲</a> <a href="004%20Self-Discover执行流程验证.ipynb">004 离线验证</a></p></div><section id="c1"><div class="pair"><article class="zh"><small>01　中文译文</small><h1>Self-Discover 智能体</h1>
+<p><a href="https://arxiv.org/pdf/2402.03620.pdf">Self-Discover 论文</a> 的实现。</p>
+<p>基于<a href="https://github.com/catid/self-discover/tree/main?tab=readme-ov-file">这个实现来自@catid</a></p>
+</article><article lang="en" class="en"><small>01　ORIGINAL</small><h1>Self-Discover Agent</h1>
+<p>An implementation of the <a href="https://arxiv.org/pdf/2402.03620.pdf">Self-Discover paper</a>.</p>
+<p>Based on <a href="https://github.com/catid/self-discover/tree/main?tab=readme-ov-file">this implementation from @catid</a></p>
+</article></div></section><section id="c2"><div class="pair"><article class="zh"><small>01　中文译文</small><h2>环境准备</h2>
+<p>首先，让我们安装所需的软件包并设置 API 密钥</p>
+</article><article lang="en" class="en"><small>01　ORIGINAL</small><h2>Setup</h2>
+<p>First, let's install our required packages and set our API keys</p>
+</article></div></section><section id="c3"><details open><summary>02　Python · 2 行</summary><pre class="src"><code><span class="o">%%</span><span class="n">capture</span> <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">stderr</span>
+<span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">U</span> <span class="o">--</span><span class="n">quiet</span> <span class="n">langchain</span> <span class="n">langgraph</span> <span class="n">langchain_openai</span>
+</code></pre></details></section><section id="c4"><details open><summary>03　Python · 11 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">getpass</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_set_if_undefined</span><span class="p">(</span><span class="n">var</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">var</span><span class="p">):</span>
+        <span class="k">return</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">var</span><span class="p">]</span> <span class="o">=</span> <span class="n">getpass</span><span class="o">.</span><span class="n">getpass</span><span class="p">(</span><span class="n">var</span><span class="p">)</span>
+
+
+<span class="n">_set_if_undefined</span><span class="p">(</span><span class="s2">&quot;OPENAI_API_KEY&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c5"><div class="pair"><article class="zh"><small>04　中文译文</small><div class="admonition tip">
+<p class="admonition-title">为 LangGraph 开发配置 <a href="https://smith.langchain.com">LangSmith</a></p>
+<p style="padding-top: 5px;">
+        注册 LangSmith 可以帮助你快速定位问题，改善 LangGraph 项目的性能。通过 LangSmith 的追踪数据，你可以调试、测试和监控用 LangGraph 构建的大语言模型应用。<a href="https://docs.smith.langchain.com">点此了解入门方法</a>。
+</p>
+
+</div>
+
+</article><article lang="en" class="en"><small>04　ORIGINAL</small><div class="admonition tip">
+<p class="admonition-title">Set up <a href="https://smith.langchain.com">LangSmith</a> for LangGraph development</p>
+<p style="padding-top: 5px;">
+        Sign up for LangSmith to quickly spot issues and improve the performance of your LangGraph projects. LangSmith lets you use trace data to debug, test, and monitor your LLM apps built with LangGraph — read more about how to get started <a href="https://docs.smith.langchain.com">here</a>. 
+</p>
+
+</div>
+
+</article></div></section><section id="c6"><div class="pair"><article class="zh"><small>05　中文译文</small><h2>定义提示词</h2>
+</article><article lang="en" class="en"><small>05　ORIGINAL</small><h2>Define the prompts</h2>
+</article></div></section><section id="c7"><details open><summary>06　Python · 14 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">langchain</span><span class="w"> </span><span class="kn">import</span> <span class="n">hub</span>
+
+<span class="n">select_prompt</span> <span class="o">=</span> <span class="n">hub</span><span class="o">.</span><span class="n">pull</span><span class="p">(</span><span class="s2">&quot;hwchase17/self-discovery-select&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Self-Discovery Select Prompt:&quot;</span><span class="p">)</span>
+<span class="n">select_prompt</span><span class="o">.</span><span class="n">pretty_print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Self-Discovery Select Response:&quot;</span><span class="p">)</span>
+<span class="n">adapt_prompt</span> <span class="o">=</span> <span class="n">hub</span><span class="o">.</span><span class="n">pull</span><span class="p">(</span><span class="s2">&quot;hwchase17/self-discovery-adapt&quot;</span><span class="p">)</span>
+<span class="n">adapt_prompt</span><span class="o">.</span><span class="n">pretty_print</span><span class="p">()</span>
+<span class="n">structured_prompt</span> <span class="o">=</span> <span class="n">hub</span><span class="o">.</span><span class="n">pull</span><span class="p">(</span><span class="s2">&quot;hwchase17/self-discovery-structure&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Self-Discovery Structured Prompt:&quot;</span><span class="p">)</span>
+<span class="n">structured_prompt</span><span class="o">.</span><span class="n">pretty_print</span><span class="p">()</span>
+<span class="n">reasoning_prompt</span> <span class="o">=</span> <span class="n">hub</span><span class="o">.</span><span class="n">pull</span><span class="p">(</span><span class="s2">&quot;hwchase17/self-discovery-reasoning&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Self-Discovery Structured Response:&quot;</span><span class="p">)</span>
+<span class="n">reasoning_prompt</span><span class="o">.</span><span class="n">pretty_print</span><span class="p">()</span>
+</code></pre></details><details open class="results"><summary>上游原始输出 · 1 组</summary><pre class="output">Self-Discovery Select Prompt:
+Select several reasoning modules that are crucial to utilize in order to solve the given task:
+
+All reasoning module descriptions:
+{reasoning_modules}
+
+Task: {task_description}
+
+Select several modules are crucial for solving the task above:
+
+Self-Discovery Select Response:
+Rephrase and specify each reasoning module so that it better helps solving the task:
+
+SELECTED module descriptions:
+{selected_modules}
+
+Task: {task_description}
+
+Adapt each reasoning module description to better solve the task:
+
+Self-Discovery Structured Prompt:
+Operationalize the reasoning modules into a step-by-step reasoning plan in JSON format:
+
+Here&#x27;s an example:
+
+Example task:
+
+If you follow these instructions, do you return to the starting point? Always face forward. Take 1 step backward. Take 9 steps left. Take 2 steps backward. Take 6 steps forward. Take 4 steps forward. Take 4 steps backward. Take 3 steps right.
+
+Example reasoning structure:
+
+{
+    &quot;Position after instruction 1&quot;:
+    &quot;Position after instruction 2&quot;:
+    &quot;Position after instruction n&quot;:
+    &quot;Is final position the same as starting position&quot;:
+}
+
+Adapted module description:
+{adapted_modules}
+
+Task: {task_description}
+
+Implement a reasoning structure for solvers to follow step-by-step and arrive at correct answer.
+
+Note: do NOT actually arrive at a conclusion in this pass. Your job is to generate a PLAN so that in the future you can fill it out and arrive at the correct conclusion for tasks like this
+Self-Discovery Structured Response:
+Follow the step-by-step reasoning plan in JSON to correctly solve the task. Fill in the values following the keys by reasoning specifically about the task given. Do not simply rephrase the keys.
+    
+Reasoning Structure:
+{reasoning_structure}
+
+Task: {task_description}
+</pre></details><details class="terms"><summary>单元 06 · 代码 · 注释、说明与提示词 · 4 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L4 · 文</td><td lang="en">Self-Discovery Select Prompt:</td><td>自我发现选择提示：</td></tr>
+<tr><td>L6 · 文</td><td lang="en">Self-Discovery Select Response:</td><td>自我发现选择响应：</td></tr>
+<tr><td>L10 · 文</td><td lang="en">Self-Discovery Structured Prompt:</td><td>自我发现结构化提示：</td></tr>
+<tr><td>L13 · 文</td><td lang="en">Self-Discovery Structured Response:</td><td>自我发现结构化反应：</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>单元 06 · 输出 1 · 输出中的自然语言 · 28 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">Self-Discovery Select Prompt:</td><td>自我发现选择提示：</td></tr>
+<tr><td>L2 · 出</td><td lang="en">Select several reasoning modules that are crucial to utilize in order to solve the given task:</td><td>选择对解决给定任务至关重要的几个推理模块：</td></tr>
+<tr><td>L4 · 出</td><td lang="en">All reasoning module descriptions:</td><td>所有推理模块说明：</td></tr>
+<tr><td>L7 · 出</td><td lang="en">Task: {task_description}</td><td>任务：{task_description}</td></tr>
+<tr><td>L9 · 出</td><td lang="en">Select several modules are crucial for solving the task above:</td><td>选择对于解决上述任务至关重要的几个模块：</td></tr>
+<tr><td>L11 · 出</td><td lang="en">Self-Discovery Select Response:</td><td>自我发现选择响应：</td></tr>
+<tr><td>L12 · 出</td><td lang="en">Rephrase and specify each reasoning module so that it better helps solving the task:</td><td>重新表述并指定每个推理模块，以便更好地帮助解决任务：</td></tr>
+<tr><td>L14 · 出</td><td lang="en">SELECTED module descriptions:</td><td>所选模块描述：</td></tr>
+<tr><td>L17 · 出</td><td lang="en">Task: {task_description}</td><td>任务：{task_description}</td></tr>
+<tr><td>L19 · 出</td><td lang="en">Adapt each reasoning module description to better solve the task:</td><td>调整每个推理模块描述以更好地解决任务：</td></tr>
+<tr><td>L21 · 出</td><td lang="en">Self-Discovery Structured Prompt:</td><td>自我发现结构化提示：</td></tr>
+<tr><td>L22 · 出</td><td lang="en">Operationalize the reasoning modules into a step-by-step reasoning plan in JSON format:</td><td>将推理模块操作为 JSON 格式的分步推理计划：</td></tr>
+<tr><td>L24 · 出</td><td lang="en">Here&#x27;s an example:</td><td>这是一个例子：</td></tr>
+<tr><td>L26 · 出</td><td lang="en">Example task:</td><td>示例任务：</td></tr>
+<tr><td>L28 · 出</td><td lang="en">If you follow these instructions, do you return to the starting point? Always face forward. Take 1 step backward. Take 9 steps left. Take 2 steps backward. Take 6 steps forward. Take 4 steps forward. Take 4 steps backward. Take 3 steps right.</td><td>如果你按照这些说明进行操作，你会返回到起点吗？始终面向前方。后退1步。向左走 9 步。后退 2 步。向前迈出6步。向前迈出 4 步。向后退 4 步。向右走 3 步。</td></tr>
+<tr><td>L30 · 出</td><td lang="en">Example reasoning structure:</td><td>推理结构示例：</td></tr>
+<tr><td>L33 · 出</td><td lang="en">&quot;Position after instruction 1&quot;:</td><td>“指令 1 之后的位置”：</td></tr>
+<tr><td>L34 · 出</td><td lang="en">&quot;Position after instruction 2&quot;:</td><td>“指令 2 之后的位置”：</td></tr>
+<tr><td>L35 · 出</td><td lang="en">&quot;Position after instruction n&quot;:</td><td>“指令 n 之后的位置”：</td></tr>
+<tr><td>L36 · 出</td><td lang="en">&quot;Is final position the same as starting position&quot;:</td><td>“最终位置与起始位置相同”：</td></tr>
+<tr><td>L39 · 出</td><td lang="en">Adapted module description:</td><td>适配模块说明：</td></tr>
+<tr><td>L42 · 出</td><td lang="en">Task: {task_description}</td><td>任务：{task_description}</td></tr>
+<tr><td>L44 · 出</td><td lang="en">Implement a reasoning structure for solvers to follow step-by-step and arrive at correct answer.</td><td>实现一个推理结构，让求解器逐步遵循并得出正确答案。</td></tr>
+<tr><td>L46 · 出</td><td lang="en">Note: do NOT actually arrive at a conclusion in this pass. Your job is to generate a PLAN so that in the future you can fill it out and arrive at the correct conclusion for tasks like this</td><td>注意：在此过程中实际上并没有得出结论。你的工作是生成一个计划，以便将来你可以填写该计划并针对此类任务得出正确的结论</td></tr>
+<tr><td>L47 · 出</td><td lang="en">Self-Discovery Structured Response:</td><td>自我发现结构化反应：</td></tr>
+<tr><td>L48 · 出</td><td lang="en">Follow the step-by-step reasoning plan in JSON to correctly solve the task. Fill in the values following the keys by reasoning specifically about the task given. Do not simply rephrase the keys.</td><td>按照 JSON 中的分步推理计划正确解决任务。通过具体推理给定的任务来填写键后面的值。不要简单地改写按键。</td></tr>
+<tr><td>L50 · 出</td><td lang="en">Reasoning Structure:</td><td>推理结构：</td></tr>
+<tr><td>L53 · 出</td><td lang="en">Task: {task_description}</td><td>任务：{task_description}</td></tr>
+</tbody></table>
+</details></section><section id="c8"><div class="pair"><article class="zh"><small>07　中文译文</small><h2>定义图</h2>
+</article><article lang="en" class="en"><small>07　ORIGINAL</small><h2>Define the graph</h2>
+</article></div></section><section id="c9"><details open><summary>08　Python · 52 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.output_parsers</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrOutputParser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatOpenAI</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.graph</span><span class="w"> </span><span class="kn">import</span> <span class="n">END</span><span class="p">,</span> <span class="n">START</span><span class="p">,</span> <span class="n">StateGraph</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SelfDiscoverState</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+    <span class="n">reasoning_modules</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">task_description</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">selected_modules</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">adapted_modules</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">reasoning_structure</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">answer</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">ChatOpenAI</span><span class="p">(</span><span class="n">temperature</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4-turbo-preview&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">select</span><span class="p">(</span><span class="n">inputs</span><span class="p">):</span>
+    <span class="n">select_chain</span> <span class="o">=</span> <span class="n">select_prompt</span> <span class="o">|</span> <span class="n">model</span> <span class="o">|</span> <span class="n">StrOutputParser</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;selected_modules&quot;</span><span class="p">:</span> <span class="n">select_chain</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">inputs</span><span class="p">)}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">adapt</span><span class="p">(</span><span class="n">inputs</span><span class="p">):</span>
+    <span class="n">adapt_chain</span> <span class="o">=</span> <span class="n">adapt_prompt</span> <span class="o">|</span> <span class="n">model</span> <span class="o">|</span> <span class="n">StrOutputParser</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;adapted_modules&quot;</span><span class="p">:</span> <span class="n">adapt_chain</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">inputs</span><span class="p">)}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">structure</span><span class="p">(</span><span class="n">inputs</span><span class="p">):</span>
+    <span class="n">structure_chain</span> <span class="o">=</span> <span class="n">structured_prompt</span> <span class="o">|</span> <span class="n">model</span> <span class="o">|</span> <span class="n">StrOutputParser</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;reasoning_structure&quot;</span><span class="p">:</span> <span class="n">structure_chain</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">inputs</span><span class="p">)}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">reason</span><span class="p">(</span><span class="n">inputs</span><span class="p">):</span>
+    <span class="n">reasoning_chain</span> <span class="o">=</span> <span class="n">reasoning_prompt</span> <span class="o">|</span> <span class="n">model</span> <span class="o">|</span> <span class="n">StrOutputParser</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;answer&quot;</span><span class="p">:</span> <span class="n">reasoning_chain</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">inputs</span><span class="p">)}</span>
+
+
+<span class="n">graph</span> <span class="o">=</span> <span class="n">StateGraph</span><span class="p">(</span><span class="n">SelfDiscoverState</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">select</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">adapt</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">structure</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">reason</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">START</span><span class="p">,</span> <span class="s2">&quot;select&quot;</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="s2">&quot;select&quot;</span><span class="p">,</span> <span class="s2">&quot;adapt&quot;</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="s2">&quot;adapt&quot;</span><span class="p">,</span> <span class="s2">&quot;structure&quot;</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="s2">&quot;structure&quot;</span><span class="p">,</span> <span class="s2">&quot;reason&quot;</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="s2">&quot;reason&quot;</span><span class="p">,</span> <span class="n">END</span><span class="p">)</span>
+<span class="n">app</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">compile</span><span class="p">()</span>
+</code></pre></details><details class="terms"><summary>单元 08 · 代码 · 注释、说明与提示词 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L39 · 文</td><td lang="en">answer</td><td>回答</td></tr>
+</tbody></table>
+</details></section><section id="c10"><div class="pair"><article class="zh"><small>09　中文译文</small><h2>调用图</h2>
+</article><article lang="en" class="en"><small>09　ORIGINAL</small><h2>Invoke the graph</h2>
+</article></div></section><section id="c11"><details open><summary>10　Python · 55 行</summary><pre class="src"><code><span class="n">reasoning_modules</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">&quot;1. How could I devise an experiment to help solve that problem?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;2. Make a list of ideas for solving this problem, and apply them one by one to the problem to see if any progress can be made.&quot;</span><span class="p">,</span>
+    <span class="c1"># &quot;3. How could I measure progress on this problem?&quot;,</span>
+    <span class="s2">&quot;4. How can I simplify the problem so that it is easier to solve?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;5. What are the key assumptions underlying this problem?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;6. What are the potential risks and drawbacks of each solution?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;7. What are the alternative perspectives or viewpoints on this problem?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;8. What are the long-term implications of this problem and its solutions?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;9. How can I break down this problem into smaller, more manageable parts?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;10. Critical Thinking: This style involves analyzing the problem from different perspectives, questioning assumptions, and evaluating the evidence or information available. It focuses on logical reasoning, evidence-based decision-making, and identifying potential biases or flaws in thinking.&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;11. Try creative thinking, generate innovative and out-of-the-box ideas to solve the problem. Explore unconventional solutions, thinking beyond traditional boundaries, and encouraging imagination and originality.&quot;</span><span class="p">,</span>
+    <span class="c1"># &quot;12. Seek input and collaboration from others to solve the problem. Emphasize teamwork, open communication, and leveraging the diverse perspectives and expertise of a group to come up with effective solutions.&quot;,</span>
+    <span class="s2">&quot;13. Use systems thinking: Consider the problem as part of a larger system and understanding the interconnectedness of various elements. Focuses on identifying the underlying causes, feedback loops, and interdependencies that influence the problem, and developing holistic solutions that address the system as a whole.&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;14. Use Risk Analysis: Evaluate potential risks, uncertainties, and tradeoffs associated with different solutions or approaches to a problem. Emphasize assessing the potential consequences and likelihood of success or failure, and making informed decisions based on a balanced analysis of risks and benefits.&quot;</span><span class="p">,</span>
+    <span class="c1"># &quot;15. Use Reflective Thinking: Step back from the problem, take the time for introspection and self-reflection. Examine personal biases, assumptions, and mental models that may influence problem-solving, and being open to learning from past experiences to improve future approaches.&quot;,</span>
+    <span class="s2">&quot;16. What is the core issue or problem that needs to be addressed?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;17. What are the underlying causes or factors contributing to the problem?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;18. Are there any potential solutions or strategies that have been tried before? If yes, what were the outcomes and lessons learned?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;19. What are the potential obstacles or challenges that might arise in solving this problem?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;20. Are there any relevant data or information that can provide insights into the problem? If yes, what data sources are available, and how can they be analyzed?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;21. Are there any stakeholders or individuals who are directly affected by the problem? What are their perspectives and needs?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;22. What resources (financial, human, technological, etc.) are needed to tackle the problem effectively?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;23. How can progress or success in solving the problem be measured or evaluated?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;24. What indicators or metrics can be used?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;25. Is the problem a technical or practical one that requires a specific expertise or skill set? Or is it more of a conceptual or theoretical problem?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;26. Does the problem involve a physical constraint, such as limited resources, infrastructure, or space?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;27. Is the problem related to human behavior, such as a social, cultural, or psychological issue?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;28. Does the problem involve decision-making or planning, where choices need to be made under uncertainty or with competing objectives?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;29. Is the problem an analytical one that requires data analysis, modeling, or optimization techniques?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;30. Is the problem a design challenge that requires creative solutions and innovation?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;31. Does the problem require addressing systemic or structural issues rather than just individual instances?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;32. Is the problem time-sensitive or urgent, requiring immediate attention and action?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;33. What kinds of solution typically are produced for this kind of problem specification?&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;34. Given the problem specification and the current best solution, have a guess about other possible solutions.&quot;</span>
+    <span class="s2">&quot;35. Let’s imagine the current best solution is totally wrong, what other ways are there to think about the problem specification?&quot;</span>
+    <span class="s2">&quot;36. What is the best way to modify this current best solution, given what you know about these kinds of problem specification?&quot;</span>
+    <span class="s2">&quot;37. Ignoring the current best solution, create an entirely new solution to the problem.&quot;</span>
+    <span class="c1"># &quot;38. Let’s think step by step.&quot;</span>
+    <span class="s2">&quot;39. Let’s make a step by step plan and implement it with good notation and explanation.&quot;</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<span class="n">task_example</span> <span class="o">=</span> <span class="s2">&quot;Lisa has 10 apples. She gives 3 apples to her friend and then buys 5 more apples from the store. How many apples does Lisa have now?&quot;</span>
+
+<span class="n">task_example</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;This SVG path element &lt;path d=&quot;M 55.57,80.69 L 57.38,65.80 M 57.38,65.80 L 48.90,57.46 M 48.90,57.46 L</span>
+<span class="s2">45.58,47.78 M 45.58,47.78 L 53.25,36.07 L 66.29,48.90 L 78.69,61.09 L 55.57,80.69&quot;/&gt; draws a:</span>
+<span class="s2">(A) circle (B) heptagon (C) hexagon (D) kite (E) line (F) octagon (G) pentagon(H) rectangle (I) sector (J) triangle&quot;&quot;&quot;</span>
+
+<span class="n">reasoning_modules_str</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">reasoning_modules</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">app</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">&quot;task_description&quot;</span><span class="p">:</span> <span class="n">task_example</span><span class="p">,</span> <span class="s2">&quot;reasoning_modules&quot;</span><span class="p">:</span> <span class="n">reasoning_modules_str</span><span class="p">}</span>
+<span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</code></pre></details><details open class="results"><summary>上游原始输出 · 1 组</summary><pre class="output">{&#x27;select&#x27;: {&#x27;selected_modules&#x27;: &#x27;To solve the task of identifying the shape drawn by the SVG path element, the following reasoning modules are crucial:\n\n1. **Critical Thinking (10):** This involves analyzing the provided SVG path commands to understand how they contribute to forming a shape. It requires questioning assumptions (e.g., not assuming the shape is simple or common) and evaluating the information given in the path data.\n\n2. **Creative Thinking (11):** While the task seems straightforward, creative thinking can help in visualizing the shape described by the path commands without immediately drawing it. This involves imagining the transitions and connections between the points defined in the path.\n\n3. **Systems Thinking (13):** Understanding the SVG path as a system of coordinates and lines that connect to form a shape. This includes recognizing the interconnectedness of the start and end points of each line segment and how they contribute to the overall shape.\n\n4. **Analytical Problem Solving (29):** This task requires data analysis skills to interpret the SVG path commands and deduce the shape they form. Analyzing the coordinates and the movements (lines and moves) can reveal the structure of the shape.\n\n5. **Design Challenge (30):** Interpreting and visualizing SVG paths can be seen as a design challenge, requiring an understanding of how individual parts (line segments) come together to create a whole (shape).\n\n6. **Step-by-Step Planning and Implementation (39):** Formulating a plan to sequentially interpret each segment of the SVG path and understanding how each segment contributes to the overall shape. This could involve sketching the path based on the commands to better visualize the shape.\n\nThese modules collectively enable a comprehensive approach to solving the task, from understanding and analyzing the SVG path data to creatively and systematically deducing the shape it represents.&#x27;}}
+{&#x27;adapt&#x27;: {&#x27;adapted_modules&#x27;: &quot;To enhance the process of identifying the shape drawn by the SVG path element, the reasoning modules can be adapted and specified as follows:\n\n1. **Enhanced Critical Analysis (10):** This module focuses on a detailed examination of the SVG path commands, challenging initial perceptions and critically assessing each command&#x27;s role in shaping the figure. It involves a deep dive into the syntax and semantics of the path data, ensuring no detail is overlooked, especially in recognizing less obvious or complex shapes.\n\n2. **Visual Creative Thinking (11):** Leveraging imagination to mentally construct the shape from the path commands, this module emphasizes the ability to visualize the sequential flow and connection of points without physical drawing. It encourages innovative approaches to mentally piecing together the described shape, enhancing the ability to predict the outcome based on abstract data.\n\n3. **Integrated Systems Analysis (13):** This module treats the SVG path as a complex system where each command and coordinate plays a critical role in the final shape. It focuses on understanding the relationship between individual path segments and their collective contribution to forming a coherent structure, emphasizing the holistic view of the path&#x27;s construction.\n\n4. **Targeted Analytical Problem Solving (29):** Specializing in dissecting the SVG path&#x27;s commands to systematically uncover the represented shape, this module applies precise analytical techniques to decode the sequence of movements and coordinates. It involves a methodical breakdown of the path data to reveal the underlying geometric figure.\n\n5. **Design Synthesis Challenge (30):** Approaching the task as a problem of synthesizing a coherent design from segmented inputs, this module requires an adept understanding of how discrete line segments interconnect to form a unified shape. It challenges one to think like a designer, piecing together the puzzle of path commands into a complete and recognizable form.\n\n6. **Sequential Interpretation and Visualization (39):** This module involves developing a step-by-step strategy for interpreting and visualizing the SVG path, focusing on the incremental construction of the shape from the path commands. It advocates for a systematic approach to translating the abstract commands into a tangible visual representation, potentially through sketching or mentally mapping the path&#x27;s progression.\n\nBy refining these modules, the approach to solving the task becomes more targeted, enhancing the ability to accurately identify the shape described by the SVG path element.&quot;}}
+</pre></details><details class="terms"><summary>单元 10 · 代码 · 注释、说明与提示词 · 43 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L2 · 文</td><td lang="en">1. How could I devise an experiment to help solve that problem?</td><td>1. 我如何设计一个实验来帮助解决这个问题？</td></tr>
+<tr><td>L3 · 文</td><td lang="en">2. Make a list of ideas for solving this problem, and apply them one by one to the problem to see if any progress can be made.</td><td>2. 列出解决该问题的想法，并将它们一一应用于该问题，看看是否可以取得任何进展。</td></tr>
+<tr><td>L4 · 注</td><td lang="en">&quot;3. How could I measure progress on this problem?&quot;,</td><td>“3.我如何衡量这个问题的进展？”，</td></tr>
+<tr><td>L5 · 文</td><td lang="en">4. How can I simplify the problem so that it is easier to solve?</td><td>4. 如何简化问题以便更容易解决？</td></tr>
+<tr><td>L6 · 文</td><td lang="en">5. What are the key assumptions underlying this problem?</td><td>5. 这个问题背后的关键假设是什么？</td></tr>
+<tr><td>L7 · 文</td><td lang="en">6. What are the potential risks and drawbacks of each solution?</td><td>6. 每种解决方案的潜在风险和缺点是什么？</td></tr>
+<tr><td>L8 · 文</td><td lang="en">7. What are the alternative perspectives or viewpoints on this problem?</td><td>7. 对于这个问题还有哪些不同的观点或观点？</td></tr>
+<tr><td>L9 · 文</td><td lang="en">8. What are the long-term implications of this problem and its solutions?</td><td>8. 这个问题及其解决方案的长期影响是什么？</td></tr>
+<tr><td>L10 · 文</td><td lang="en">9. How can I break down this problem into smaller, more manageable parts?</td><td>9. 如何将这个问题分解为更小、更易于管理的部分？</td></tr>
+<tr><td>L11 · 文</td><td lang="en">10. Critical Thinking: This style involves analyzing the problem from different perspectives, questioning assumptions, and evaluating the evidence or information available. It focuses on logical reasoning, evidence-based decision-making, and identifying potential biases or flaws in thinking.</td><td>10. 批判性思维：这种风格涉及从不同角度分析问题，质疑假设，并评估现有的证据或信息。它侧重于逻辑推理、基于证据的决策以及识别思维中潜在的偏见或缺陷。</td></tr>
+<tr><td>L12 · 文</td><td lang="en">11. Try creative thinking, generate innovative and out-of-the-box ideas to solve the problem. Explore unconventional solutions, thinking beyond traditional boundaries, and encouraging imagination and originality.</td><td>11. 尝试创造性思维，产生创新的、创造性的想法来解决问题。探索非常规的解决方案，超越传统界限进行思考，并鼓励想象力和原创性。</td></tr>
+<tr><td>L13 · 注</td><td lang="en">&quot;12. Seek input and collaboration from others to solve the problem. Emphasize teamwork, open communication, and leveraging the diverse perspectives and expertise of a group to come up with effective solutions.&quot;,</td><td>“12.寻求他人的意见和协作来解决问题。强调团队合作、开放式沟通，并利用团队的不同观点和专业知识来提出有效的解决方案。”,</td></tr>
+<tr><td>L14 · 文</td><td lang="en">13. Use systems thinking: Consider the problem as part of a larger system and understanding the interconnectedness of various elements. Focuses on identifying the underlying causes, feedback loops, and interdependencies that influence the problem, and developing holistic solutions that address the system as a whole.</td><td>13. 使用系统思维：将问题视为更大系统的一部分，并理解各个元素的相互关联性。重点是确定影响问题的根本原因、反馈循环和相互依赖性，并开发解决整个系统问题的整体解决方案。</td></tr>
+<tr><td>L15 · 文</td><td lang="en">14. Use Risk Analysis: Evaluate potential risks, uncertainties, and tradeoffs associated with different solutions or approaches to a problem. Emphasize assessing the potential consequences and likelihood of success or failure, and making informed decisions based on a balanced analysis of risks and benefits.</td><td>14. 使用风险分析：评估与问题的不同解决方案或方法相关的潜在风险、不确定性和权衡。强调评估潜在后果和成功或失败的可能性，并根据风险和收益的平衡分析做出明智的决策。</td></tr>
+<tr><td>L16 · 注</td><td lang="en">&quot;15. Use Reflective Thinking: Step back from the problem, take the time for introspection and self-reflection. Examine personal biases, assumptions, and mental models that may influence problem-solving, and being open to learning from past experiences to improve future approaches.&quot;,</td><td>“15. 使用反思性思维：从问题中退一步，花时间进行内省和自我反思。检查可能影响问题解决的个人偏见、假设和思维模式，并愿意从过去的经验中学习，以改进未来的方法。”,</td></tr>
+<tr><td>L17 · 文</td><td lang="en">16. What is the core issue or problem that needs to be addressed?</td><td>16. 核心问题或需要解决的问题是什么？</td></tr>
+<tr><td>L18 · 文</td><td lang="en">17. What are the underlying causes or factors contributing to the problem?</td><td>17. 造成该问题的根本原因或因素是什么？</td></tr>
+<tr><td>L19 · 文</td><td lang="en">18. Are there any potential solutions or strategies that have been tried before? If yes, what were the outcomes and lessons learned?</td><td>18. 之前是否有尝试过任何潜在的解决方案或策略？如果是，结果和经验教训是什么？</td></tr>
+<tr><td>L20 · 文</td><td lang="en">19. What are the potential obstacles or challenges that might arise in solving this problem?</td><td>19. 解决这个问题可能会出现哪些潜在障碍或挑战？</td></tr>
+<tr><td>L21 · 文</td><td lang="en">20. Are there any relevant data or information that can provide insights into the problem? If yes, what data sources are available, and how can they be analyzed?</td><td>20. 是否有任何相关数据或信息可以提供对问题的见解？如果是，有哪些数据源可用，以及如何分析它们？</td></tr>
+<tr><td>L22 · 文</td><td lang="en">21. Are there any stakeholders or individuals who are directly affected by the problem? What are their perspectives and needs?</td><td>21. 是否有任何利益相关者或个人直接受到该问题的影响？他们的观点和需求是什么？</td></tr>
+<tr><td>L23 · 文</td><td lang="en">22. What resources (financial, human, technological, etc.) are needed to tackle the problem effectively?</td><td>22. 有效解决问题需要哪些资源（财力、人力、技术等）？</td></tr>
+<tr><td>L24 · 文</td><td lang="en">23. How can progress or success in solving the problem be measured or evaluated?</td><td>23. 如何衡量或评估解决问题的进展或成功？</td></tr>
+<tr><td>L25 · 文</td><td lang="en">24. What indicators or metrics can be used?</td><td>24. 可以使用哪些指标或指标？</td></tr>
+<tr><td>L26 · 文</td><td lang="en">25. Is the problem a technical or practical one that requires a specific expertise or skill set? Or is it more of a conceptual or theoretical problem?</td><td>25. 该问题是技术问题还是实践问题，需要特定的专业知识或技能？或者它更多的是一个概念或理论问题？</td></tr>
+<tr><td>L27 · 文</td><td lang="en">26. Does the problem involve a physical constraint, such as limited resources, infrastructure, or space?</td><td>26. 问题是否涉及物理限制，例如有限的资源、基础设施或空间？</td></tr>
+<tr><td>L28 · 文</td><td lang="en">27. Is the problem related to human behavior, such as a social, cultural, or psychological issue?</td><td>27. 该问题是否与人类行为有关，例如社会、文化或心理问题？</td></tr>
+<tr><td>L29 · 文</td><td lang="en">28. Does the problem involve decision-making or planning, where choices need to be made under uncertainty or with competing objectives?</td><td>28. 问题是否涉及决策或规划，需要在不确定性或目标相互竞争的情况下做出选择？</td></tr>
+<tr><td>L30 · 文</td><td lang="en">29. Is the problem an analytical one that requires data analysis, modeling, or optimization techniques?</td><td>29. 该问题是一个需要数据分析、建模或优化技术的分析问题吗？</td></tr>
+<tr><td>L31 · 文</td><td lang="en">30. Is the problem a design challenge that requires creative solutions and innovation?</td><td>30. 这个问题是一个需要创造性解决方案和创新的设计挑战吗？</td></tr>
+<tr><td>L32 · 文</td><td lang="en">31. Does the problem require addressing systemic or structural issues rather than just individual instances?</td><td>31. 该问题是否需要解决系统性或结构性问题而不仅仅是个别实例？</td></tr>
+<tr><td>L33 · 文</td><td lang="en">32. Is the problem time-sensitive or urgent, requiring immediate attention and action?</td><td>32. 该问题是否具有时间敏感性或紧急性，需要立即关注并采取行动？</td></tr>
+<tr><td>L34 · 文</td><td lang="en">33. What kinds of solution typically are produced for this kind of problem specification?</td><td>33. 针对此类问题规范通常会产生哪些类型的解决方案？</td></tr>
+<tr><td>L35 · 文</td><td lang="en">34. Given the problem specification and the current best solution, have a guess about other possible solutions.</td><td>34. 给定问题说明和当前最佳解决方案，猜测其他可能的解决方案。</td></tr>
+<tr><td>L36 · 文</td><td lang="en">35. Let’s imagine the current best solution is totally wrong, what other ways are there to think about the problem specification?</td><td>35. 假设当前的最佳解决方案是完全错误的，还有哪些其他方式来思考问题规范？</td></tr>
+<tr><td>L37 · 文</td><td lang="en">36. What is the best way to modify this current best solution, given what you know about these kinds of problem specification?</td><td>36. 根据你对此类问题规范的了解，修改当前最佳解决方案的最佳方法是什么？</td></tr>
+<tr><td>L38 · 文</td><td lang="en">37. Ignoring the current best solution, create an entirely new solution to the problem.</td><td>37. 忽略当前的最佳解决方案，为问题创建一个全新的解决方案。</td></tr>
+<tr><td>L39 · 注</td><td lang="en">&quot;38. Let’s think step by step.&quot;</td><td>“38.我们一步步想。”</td></tr>
+<tr><td>L40 · 文</td><td lang="en">39. Let’s make a step by step plan and implement it with good notation and explanation.</td><td>39. 让我们制定一个逐步的计划，并用良好的符号和解释来实施它。</td></tr>
+<tr><td>L44 · 文</td><td lang="en">Lisa has 10 apples. She gives 3 apples to her friend and then buys 5 more apples from the store. How many apples does Lisa have now?</td><td>丽莎有 10 个苹果。她给了她的朋友 3 个苹果，然后从商店又买了 5 个苹果。丽莎现在有多少个苹果？</td></tr>
+<tr><td>L46 · 文</td><td lang="en">This SVG path element &lt;path d=&quot;M 55.57,80.69 L 57.38,65.80 M 57.38,65.80 L 48.90,57.46 M 48.90,57.46 L</td><td>此 SVG 路径元素 &lt;path d=&quot;M 55.57,80.69 L 57.38,65.80 M 57.38,65.80 L 48.90,57.46 M 48.90,57.46 L</td></tr>
+<tr><td>L46 · 文</td><td lang="en">45.58,47.78 M 45.58,47.78 L 53.25,36.07 L 66.29,48.90 L 78.69,61.09 L 55.57,80.69&quot;/&gt; draws a:</td><td>45.58,47.78 M 45.58,47.78 L 53.25,36.07 L 66.29,48.90 L 78.69,61.09 L 55.57,80.69&quot;/&gt; 绘制：</td></tr>
+<tr><td>L46 · 文</td><td lang="en">(A) circle (B) heptagon (C) hexagon (D) kite (E) line (F) octagon (G) pentagon(H) rectangle (I) sector (J) triangle</td><td>(A) 圆形 (B) 七边形 (C) 六边形 (D) 风筝 (E) 直线 (F) 八边形 (G) 五边形 (H) 矩形 (I) 扇形 (J) 三角形</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>单元 10 · 输出 1 · 输出中的自然语言 · 16 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">To solve the task of identifying the shape drawn by the SVG path element, the following reasoning modules are crucial:</td><td>为了解决识别 SVG 路径元素绘制的形状的任务，以下推理模块至关重要：</td></tr>
+<tr><td>L1 · 出</td><td lang="en">1. **Critical Thinking (10):** This involves analyzing the provided SVG path commands to understand how they contribute to forming a shape. It requires questioning assumptions (e.g., not assuming the shape is simple or common) and evaluating the information given in the path data.</td><td>1. **批判性思维 (10)：** 这涉及分析提供的 SVG 路径命令以了解它们如何有助于形成形状。它需要质疑假设（例如，不假设形状简单或常见）并评估路径数据中给出的信息。</td></tr>
+<tr><td>L1 · 出</td><td lang="en">2. **Creative Thinking (11):** While the task seems straightforward, creative thinking can help in visualizing the shape described by the path commands without immediately drawing it. This involves imagining the transitions and connections between the points defined in the path.</td><td>2. **创造性思维 (11)：** 虽然任务看起来很简单，但创造性思维可以帮助可视化路径命令所描述的形状，而无需立即绘制它。这涉及想象路径中定义的点之间的过渡和连接。</td></tr>
+<tr><td>L1 · 出</td><td lang="en">3. **Systems Thinking (13):** Understanding the SVG path as a system of coordinates and lines that connect to form a shape. This includes recognizing the interconnectedness of the start and end points of each line segment and how they contribute to the overall shape.</td><td>3. **系统思维 (13)：** 将 SVG 路径理解为一个由坐标和线条连接形成形状的系统。这包括识别每个线段的起点和终点的互连性以及它们如何对整体形状做出贡献。</td></tr>
+<tr><td>L1 · 出</td><td lang="en">4. **Analytical Problem Solving (29):** This task requires data analysis skills to interpret the SVG path commands and deduce the shape they form. Analyzing the coordinates and the movements (lines and moves) can reveal the structure of the shape.</td><td>4. **分析问题解决 (29)：** 此任务需要数据分析技能来解释 SVG 路径命令并推断它们形成的形状。分析坐标和运动（线条和移动）可以揭示形状的结构。</td></tr>
+<tr><td>L1 · 出</td><td lang="en">5. **Design Challenge (30):** Interpreting and visualizing SVG paths can be seen as a design challenge, requiring an understanding of how individual parts (line segments) come together to create a whole (shape).</td><td>5. **设计挑战 (30)：** 解释和可视化 SVG 路径可以被视为一项设计挑战，需要了解各个部分（线段）如何组合在一起创建一个整体（形状）。</td></tr>
+<tr><td>L1 · 出</td><td lang="en">6. **Step-by-Step Planning and Implementation (39):** Formulating a plan to sequentially interpret each segment of the SVG path and understanding how each segment contributes to the overall shape. This could involve sketching the path based on the commands to better visualize the shape.</td><td>6. **分步规划和实施 (39)：** 制定计划来顺序解释 SVG 路径的每个部分，并了解每个部分如何对整体形状做出贡献。这可能涉及根据命令绘制路径，以更好地可视化形状。</td></tr>
+<tr><td>L1 · 出</td><td lang="en">These modules collectively enable a comprehensive approach to solving the task, from understanding and analyzing the SVG path data to creatively and systematically deducing the shape it represents.</td><td>这些模块共同实现了解决任务的综合方法，从理解和分析 SVG 路径数据到创造性地、系统地推导它所代表的形状。</td></tr>
+<tr><td>L2 · 出</td><td lang="en">To enhance the process of identifying the shape drawn by the SVG path element, the reasoning modules can be adapted and specified as follows:</td><td>为了增强识别 SVG 路径元素绘制的形状的过程，可以对推理模块进行调整和指定，如下所示：</td></tr>
+<tr><td>L2 · 出</td><td lang="en">1. **Enhanced Critical Analysis (10):** This module focuses on a detailed examination of the SVG path commands, challenging initial perceptions and critically assessing each command&#x27;s role in shaping the figure. It involves a deep dive into the syntax and semantics of the path data, ensuring no detail is overlooked, especially in recognizing less obvious or complex shapes.</td><td>1. **增强批判性分析 (10)：** 该模块侧重于对 SVG 路径命令的详细检查，挑战最初的看法并批判性地评估每个命令在塑造图形中的作用。它涉及深入研究路径数据的语法和语义，确保不忽略任何细节，特别是在识别不太明显或复杂的形状时。</td></tr>
+<tr><td>L2 · 出</td><td lang="en">2. **Visual Creative Thinking (11):** Leveraging imagination to mentally construct the shape from the path commands, this module emphasizes the ability to visualize the sequential flow and connection of points without physical drawing. It encourages innovative approaches to mentally piecing together the described shape, enhancing the ability to predict the outcome based on abstract data.</td><td>2. **视觉创意思维（11）：** 利用想象力根据路径命令在心里构建形状，该模块强调无需物理绘图即可可视化点的顺序流动和连接的能力。它鼓励创新方法在头脑中将所描述的形状拼凑在一起，从而增强基于抽象数据预测结果的能力。</td></tr>
+<tr><td>L2 · 出</td><td lang="en">3. **Integrated Systems Analysis (13):** This module treats the SVG path as a complex system where each command and coordinate plays a critical role in the final shape. It focuses on understanding the relationship between individual path segments and their collective contribution to forming a coherent structure, emphasizing the holistic view of the path&#x27;s construction.</td><td>3. **集成系统分析 (13)：** 该模块将 SVG 路径视为一个复杂的系统，其中每个命令和坐标在最终形状中发挥着关键作用。它侧重于理解各个路径段之间的关系以及它们对形成连贯结构的集体贡献，强调路径构建的整体视图。</td></tr>
+<tr><td>L2 · 出</td><td lang="en">4. **Targeted Analytical Problem Solving (29):** Specializing in dissecting the SVG path&#x27;s commands to systematically uncover the represented shape, this module applies precise analytical techniques to decode the sequence of movements and coordinates. It involves a methodical breakdown of the path data to reveal the underlying geometric figure.</td><td>4. **有针对性的分析问题解决 (29)：** 该模块专门剖析 SVG 路径的命令以系统地揭示所表示的形状，应用精确的分析技术来解码运动和坐标的序列。它涉及对路径数据进行系统分解以揭示底层的几何图形。</td></tr>
+<tr><td>L2 · 出</td><td lang="en">5. **Design Synthesis Challenge (30):** Approaching the task as a problem of synthesizing a coherent design from segmented inputs, this module requires an adept understanding of how discrete line segments interconnect to form a unified shape. It challenges one to think like a designer, piecing together the puzzle of path commands into a complete and recognizable form.</td><td>5. **设计综合挑战 (30)：** 将任务视为从分段输入综合一致设计的问题，该模块需要熟练理解离散线段如何互连以形成统一的形状。它挑战人们像设计师一样思考，将路径命令的难题拼凑成完整且可识别的形式。</td></tr>
+<tr><td>L2 · 出</td><td lang="en">6. **Sequential Interpretation and Visualization (39):** This module involves developing a step-by-step strategy for interpreting and visualizing the SVG path, focusing on the incremental construction of the shape from the path commands. It advocates for a systematic approach to translating the abstract commands into a tangible visual representation, potentially through sketching or mentally mapping the path&#x27;s progression.</td><td>6. **顺序解释和可视化 (39)：** 该模块涉及开发用于解释和可视化 SVG 路径的分步策略，重点关注从路径命令增量构建形状。它提倡采用系统方法将抽象命令转化为有形的视觉表示，可能通过绘制草图或在心理上绘制路径的进展。</td></tr>
+<tr><td>L2 · 出</td><td lang="en">By refining these modules, the approach to solving the task becomes more targeted, enhancing the ability to accurately identify the shape described by the SVG path element.</td><td>通过细化这些模块，解决任务的方法变得更有针对性，增强了准确识别 SVG 路径元素描述的形状的能力。</td></tr>
+</tbody></table>
+</details></section><footer><a href="#top">回到顶部 ↑</a>　<a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/tutorials/self-discover/self-discover.ipynb">GitHub 原始文件</a><p>中文采用机器辅助翻译并校订。输出来自上游保存的记录，离线实验请打开 003 和 004。</p><pre>MIT License
+
+Copyright (c) 2024 LangChain, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></footer></div></main></body></html>

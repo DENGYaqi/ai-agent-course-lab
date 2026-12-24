@@ -1,0 +1,615 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><title>基础聊天机器人 · 中英对照</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:85px;background:#faf9f6;color:#162d31;font:16px/1.8 'Segoe UI','Microsoft YaHei',sans-serif}body{margin:0}a{color:#086957;text-underline-offset:4px}header{padding:15px 4%;background:#123637;color:white;position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header a{color:#fff;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.04em}label{white-space:nowrap;font-size:14px;cursor:pointer;padding:6px 12px;border-radius:5px}label:has(input:checked){background:#f1d69d;color:#133536}input{margin-right:5px;accent-color:#17604f}
+main{max-width:1600px;margin:auto;padding:0 4% 80px;display:grid;grid-template-columns:188px minmax(0,1fr);gap:40px}
+nav{position:sticky;top:85px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px}nav a{display:block;color:#385353;padding:5px 3px;text-decoration:none}nav a:hover,nav a:focus{color:#026653;text-decoration:underline}nav span{font:12px Consolas,monospace;color:#668480;margin-right:14px}nav h3{font-size:15px}
+.reader{min-width:0}.intro{padding:42px 0 22px;border-bottom:2px solid #224743}.intro h1{font-size:clamp(28px,3vw,42px);line-height:1.3;margin:10px 0 15px;letter-spacing:-.03em}.intro p{margin:10px 0}.intro small,article small{font:bold 12px Consolas,'Microsoft YaHei',sans-serif;letter-spacing:.08em;color:#247660}
+.pair{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:3.5%;padding:22px 0 12px}article{min-width:0;overflow-wrap:anywhere}.en{color:#405357}.en small{color:#6b7975}body:has(#cn:checked) .en,body:has(#us:checked) .zh{display:none}body:has(#cn:checked,#us:checked) .pair{grid-template-columns:100%}body:has(#cn:checked,#us:checked) main{max-width:1270px}
+h1,h2,h3,h4{line-height:1.45;margin:15px 0}h1{font-size:25px}h2{font-size:23px}h3{font-size:19px}h4{font-size:17px}article img{display:block;max-width:100%;max-height:540px;margin:18px auto;background:#fff;border-radius:5px}blockquote,.admonition{border-left:3px solid #4a8b7e;background:#eaf2ed;padding:2px 17px;margin:1em 0;font-size:14px}.admonition-title{font-weight:700}
+li+li{margin-top:.55em}ol,ul{padding-left:1.55em}code,pre{font:14px/1.65 Consolas,'Cascadia Mono','Microsoft YaHei',monospace}article code{background:#e5ede9;padding:.08em .3em;border-radius:3px;overflow-wrap:anywhere}pre{margin:0;overflow:auto}article pre{padding:12px;background:#f0eee7}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px;border-bottom:1px solid #c6d6d0;vertical-align:top;text-align:left}th{background:#e0ede8}td:first-child{min-width:5em}
+details{margin:12px 0;border-radius:8px;overflow:hidden;background:#142930;color:#f3f6f5}summary{cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.03em;padding:9px 16px;background:#234047}summary:hover{filter:brightness(1.12)}.src,.output{padding:16px 22px}.results{background:#f0eee7;color:#21353a}.results summary{background:#e4e1d7}.output{white-space:pre-wrap;overflow-wrap:anywhere}.graph{display:block;margin:16px auto}section:target{outline:2px solid #85b9ae;outline-offset:5px;border-radius:5px}footer{margin-top:32px;border-top:1px solid #cdd9d2;padding-top:20px}footer pre{white-space:pre-wrap;font-size:13px}
+@media(max-width:1060px){main{display:block}nav{position:static;display:flex;flex-wrap:wrap;gap:0 12px;margin-top:12px;font-size:12px}nav h3,nav span{display:none}.pair{grid-template-columns:100%;gap:12px}.en{border-top:1px dashed #bacbc6;padding-top:15px}}
+@media(max-width:650px){header{position:static}label{padding:5px;font-size:13px}.intro{padding-top:16px}nav{max-height:none}code,pre{font-size:13px}}
+@media print{header,nav{display:none}main{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{break-inside:auto}.pair{display:block}body{background:white}}
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.src .hll { background-color: #6e7681 }
+.src { background: #0d1117; color: #E6EDF3 }
+.src .c { color: #8B949E; font-style: italic } /* Comment */
+.src .err { color: #F85149 } /* Error */
+.src .esc { color: #E6EDF3 } /* Escape */
+.src .g { color: #E6EDF3 } /* Generic */
+.src .k { color: #FF7B72 } /* Keyword */
+.src .l { color: #A5D6FF } /* Literal */
+.src .n { color: #E6EDF3 } /* Name */
+.src .o { color: #FF7B72; font-weight: bold } /* Operator */
+.src .x { color: #E6EDF3 } /* Other */
+.src .p { color: #E6EDF3 } /* Punctuation */
+.src .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.src .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.src .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.src .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.src .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.src .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.src .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.src .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.src .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.src .gr { color: #FFA198 } /* Generic.Error */
+.src .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.src .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.src .go { color: #8B949E } /* Generic.Output */
+.src .gp { color: #8B949E } /* Generic.Prompt */
+.src .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.src .gu { color: #79C0FF } /* Generic.Subheading */
+.src .gt { color: #FF7B72 } /* Generic.Traceback */
+.src .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.src .kc { color: #79C0FF } /* Keyword.Constant */
+.src .kd { color: #FF7B72 } /* Keyword.Declaration */
+.src .kn { color: #FF7B72 } /* Keyword.Namespace */
+.src .kp { color: #79C0FF } /* Keyword.Pseudo */
+.src .kr { color: #FF7B72 } /* Keyword.Reserved */
+.src .kt { color: #FF7B72 } /* Keyword.Type */
+.src .ld { color: #79C0FF } /* Literal.Date */
+.src .m { color: #A5D6FF } /* Literal.Number */
+.src .s { color: #A5D6FF } /* Literal.String */
+.src .na { color: #E6EDF3 } /* Name.Attribute */
+.src .nb { color: #E6EDF3 } /* Name.Builtin */
+.src .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.src .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.src .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.src .ni { color: #FFA657 } /* Name.Entity */
+.src .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.src .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.src .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.src .nn { color: #FF7B72 } /* Name.Namespace */
+.src .nx { color: #E6EDF3 } /* Name.Other */
+.src .py { color: #79C0FF } /* Name.Property */
+.src .nt { color: #7EE787 } /* Name.Tag */
+.src .nv { color: #79C0FF } /* Name.Variable */
+.src .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.src .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.src .w { color: #6E7681 } /* Text.Whitespace */
+.src .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.src .mf { color: #A5D6FF } /* Literal.Number.Float */
+.src .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.src .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.src .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.src .sa { color: #79C0FF } /* Literal.String.Affix */
+.src .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.src .sc { color: #A5D6FF } /* Literal.String.Char */
+.src .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.src .sd { color: #A5D6FF } /* Literal.String.Doc */
+.src .s2 { color: #A5D6FF } /* Literal.String.Double */
+.src .se { color: #79C0FF } /* Literal.String.Escape */
+.src .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.src .si { color: #A5D6FF } /* Literal.String.Interpol */
+.src .sx { color: #A5D6FF } /* Literal.String.Other */
+.src .sr { color: #79C0FF } /* Literal.String.Regex */
+.src .s1 { color: #A5D6FF } /* Literal.String.Single */
+.src .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.src .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.src .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.src .vc { color: #79C0FF } /* Name.Variable.Class */
+.src .vg { color: #79C0FF } /* Name.Variable.Global */
+.src .vi { color: #79C0FF } /* Name.Variable.Instance */
+.src .vm { color: #79C0FF } /* Name.Variable.Magic */
+.src .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+
+.terms{background:white;color:#203c3e;border:1px solid #cedcd8;overflow:auto}.terms summary{background:#e1eeeb;color:#15493f}.terms td{vertical-align:top;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.terms td:first-child{font-family:Consolas,monospace;font-size:13px;width:78px;color:#627c7b}.terms th{position:sticky;top:0}.terms p{padding:0 18px}.terms table{table-layout:fixed;width:100%}.terms th:first-child{width:78px}img{max-width:100%;height:auto;object-fit:contain}section{margin:0 0 9px}main{grid-template-columns:210px minmax(0,1fr)}.graph{background:#fff;max-height:620px}.output{font-size:13px}.intro a{margin-right:16px}.intro h1{letter-spacing:0}.intro small{display:block}.pair{border-top:1px solid #e5e7dd;padding-top:15px;gap:2.6%}h1,h2,h3{overflow-wrap:anywhere}article pre{white-space:pre-wrap}td{overflow-wrap:anywhere}.warning{background:#fff3e1;border-left:3px solid #c45720;padding:10px 16px}.src{tab-size:4}.flag{font-size:13px;padding:.28em .65em;border-radius:4px;background:#e6efe8;color:#176154;font-weight:600;display:inline-block}body:has(#us:checked) .terms{display:none}.original{margin-left:8px;font:13px Consolas,monospace;color:#b2d8d1}footer{overflow-wrap:anywhere}header{gap:12px}.reader{min-width:0}.intro p{font-size:15px}.intro{padding-top:30px}.results[open]{max-height:36rem;overflow:auto}.results summary{position:sticky;top:0}.terms[open]{max-height:32rem}nav a{overflow-wrap:anywhere}details>summary:focus-visible{outline:3px solid orange;outline-offset:-3px}.terms:target{border:2px solid #196354}@media(max-width:1060px){main{display:block;grid-template-columns:unset}.pair{grid-template-columns:100%}nav{padding:10px 0}header{position:relative}}@media(max-width:650px){.terms td{font-size:13px}.terms th:first-child{width:45px}label{padding:5px}.intro h1{font-size:26px}}@media print{.terms[open],.results[open]{max-height:none;overflow:visible}}
+</style><body id="top"><header><a href="#top">AI AGENT COURSE LAB　/　基础聊天机器人</a><div role="radiogroup" aria-label="选择正文语言"><label><input type="radio" id="cn" name="view">中文</label><label><input type="radio" name="view" checked>中英对照</label><label><input type="radio" id="us" name="view">English</label></div></header><main><nav aria-label="章节目录"><h3>按章节跳转</h3><a href="#c1"><span>01</span>构建一个基本的聊天机器人</a><a href="#c2"><span>02</span>前置知识</a><a href="#c3"><span>03</span>1. 安装包</a><a href="#c14"><span>14</span>2. 创建一个StateGraph</a><a href="#c19"><span>19</span>3. 添加节点</a><a href="#c20"><span>20</span>模型配置选项</a><a href="#c45"><span>45</span>4. 添加入口（entry）</a><a href="#c49"><span>49</span>5. 添加出口（exit）</a><a href="#c54"><span>54</span>6. 编译图</a><a href="#c58"><span>58</span>7. 可视化图（可选）</a><a href="#c63"><span>63</span>8. 运行聊天机器人</a><a href="#c74"><span>74</span>后续步骤</a><a href="#c75"><span>75</span>注释、提示词和输出对照</a></nav><div class="reader"><div class="intro"><small>LANGGRAPH　 /　23961cff　 /　中英对照</small><h1>基础聊天机器人</h1><p>一条消息怎么从输入经过节点，变成机器人的回答？</p><p>原文 Markdown　·　25 处代码或输出示例</p><p>按单元阅读原作与中文译文。代码和历史输出沿用上游内容，浅绿色折叠栏可查看图示、注释及输出的中文对照。本页不会执行代码。</p><p><a href="../../index.html">全部教程</a> <a href="002%2001-基础聊天机器人官方教程中文版.md">中文版源文件</a> <a href="003%2001-基础聊天机器人代码逐段精讲.ipynb">003 代码精讲</a> <a href="004%2001-基础聊天机器人执行流程验证.ipynb">004 离线验证</a></p></div><section id="c1"><div class="pair"><article class="zh"><small>§01　中文译文</small><h1>构建一个基本的聊天机器人</h1>
+<p>在本教程中，你将构建一个基本的聊天机器人。该聊天机器人是以下系列教程的基础，你将逐步添加更复杂的功能，并在此过程中了解关键的 LangGraph 概念。让我们深入了解吧！ 🌟</p>
+</article><article lang="en" class="en"><small>§01　ORIGINAL</small><h1>Build a basic chatbot</h1>
+<p>In this tutorial, you will build a basic chatbot. This chatbot is the basis for the following series of tutorials where you will progressively add more sophisticated capabilities, and be introduced to key LangGraph concepts along the way. Let's dive in! 🌟</p>
+</article></div></section><section id="c2"><div class="pair"><article class="zh"><small>§02　中文译文</small><h2>前置知识</h2>
+<p>在开始本教程之前，请确保你可以访问支持工具调用功能的大语言模型，例如 <a href="https://platform.openai.com/api-keys">OpenAI</a>、<a href="https://console.anthropic.com/settings/keys">Anthropic</a> 或 <a href="https://ai.google.dev/gemini-api/docs/api-key">Google Gemini</a>。</p>
+</article><article lang="en" class="en"><small>§02　ORIGINAL</small><h2>Prerequisites</h2>
+<p>Before you start this tutorial, ensure you have access to a LLM that supports
+tool-calling features, such as <a href="https://platform.openai.com/api-keys">OpenAI</a>,
+<a href="https://console.anthropic.com/settings/keys">Anthropic</a>, or
+<a href="https://ai.google.dev/gemini-api/docs/api-key">Google Gemini</a>.</p>
+</article></div></section><section id="c3"><div class="pair"><article class="zh"><small>§03　中文译文</small><h2>1. 安装包</h2>
+<p>安装所需的软件包：</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§03　ORIGINAL</small><h2>1. Install packages</h2>
+<p>Install the required packages:</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c4"><details open><summary>§04　bash · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>langgraph<span class="w"> </span>langsmith
+</code></pre></details></section><section id="c5"><div class="pair"><article class="zh"><small>§05　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p><strong>npm</strong></p>
+</article><article lang="en" class="en"><small>§05　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p><strong>npm</strong></p>
+</article></div></section><section id="c6"><details open><summary>§06　bash · 1 行</summary><pre class="src"><code>npm<span class="w"> </span>install<span class="w"> </span>@langchain/langgraph<span class="w"> </span>@langchain/core<span class="w"> </span>zod
+</code></pre></details></section><section id="c7"><div class="pair"><article class="zh"><small>§07　中文译文</small><p><strong>yarn</strong></p>
+</article><article lang="en" class="en"><small>§07　ORIGINAL</small><p><strong>yarn</strong></p>
+</article></div></section><section id="c8"><details open><summary>§08　bash · 1 行</summary><pre class="src"><code>yarn<span class="w"> </span>add<span class="w"> </span>@langchain/langgraph<span class="w"> </span>@langchain/core<span class="w"> </span>zod
+</code></pre></details></section><section id="c9"><div class="pair"><article class="zh"><small>§09　中文译文</small><p><strong>pnpm</strong></p>
+</article><article lang="en" class="en"><small>§09　ORIGINAL</small><p><strong>pnpm</strong></p>
+</article></div></section><section id="c10"><details open><summary>§10　bash · 1 行</summary><pre class="src"><code>pnpm<span class="w"> </span>add<span class="w"> </span>@langchain/langgraph<span class="w"> </span>@langchain/core<span class="w"> </span>zod
+</code></pre></details></section><section id="c11"><div class="pair"><article class="zh"><small>§11　中文译文</small><p><strong>bun</strong></p>
+</article><article lang="en" class="en"><small>§11　ORIGINAL</small><p><strong>bun</strong></p>
+</article></div></section><section id="c12"><details open><summary>§12　bash · 1 行</summary><pre class="src"><code>bun<span class="w"> </span>add<span class="w"> </span>@langchain/langgraph<span class="w"> </span>@langchain/core<span class="w"> </span>zod
+</code></pre></details></section><section id="c13"><div class="pair"><article class="zh"><small>§13　中文译文</small><p><strong>tip</strong></p>
+<p>注册 LangSmith 可以快速发现问题并提高 LangGraph 项目的性能。 LangSmith 允许你使用追踪数据来调试、测试和监控使用 LangGraph 构建的大语言模型应用程序。有关如何开始的更多信息，请参阅<a href="https://docs.smith.langchain.com">LangSmith文档</a>。</p>
+</article><article lang="en" class="en"><small>§13　ORIGINAL</small><p><strong>tip</strong></p>
+<p>Sign up for LangSmith to quickly spot issues and improve the performance of your LangGraph projects. LangSmith lets you use trace data to debug, test, and monitor your LLM apps built with LangGraph. For more information on how to get started, see <a href="https://docs.smith.langchain.com">LangSmith docs</a>.</p>
+</article></div></section><section id="c14"><div class="pair"><article class="zh"><small>§14　中文译文</small><h2>2. 创建一个<code>StateGraph</code></h2>
+<p>现在你可以使用 LangGraph 创建一个基本的聊天机器人。该聊天机器人将直接回复用户消息。</p>
+<p>首先创建一个<code>StateGraph</code>。 <code>StateGraph</code> 对象将我们的聊天机器人的结构定义为“状态机”。我们将添加 <code>nodes</code> 来表示我们的聊天机器人可以调用的 llm 和函数，并添加 <code>edges</code> 来指定机器人应如何在这些函数之间转换。</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§14　ORIGINAL</small><h2>2. Create a <code>StateGraph</code></h2>
+<p>Now you can create a basic chatbot using LangGraph. This chatbot will respond directly to user messages.</p>
+<p>Start by creating a <code>StateGraph</code>. A <code>StateGraph</code> object defines the structure of our chatbot as a &quot;state machine&quot;. We'll add <code>nodes</code> to represent the llm and functions our chatbot can call and <code>edges</code> to specify how the bot should transition between these functions.</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c15"><details open><summary>§15　python · 16 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotated</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.graph</span><span class="w"> </span><span class="kn">import</span> <span class="n">StateGraph</span><span class="p">,</span> <span class="n">START</span><span class="p">,</span> <span class="n">END</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.graph.message</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_messages</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">State</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+    <span class="c1"># Messages have the type &quot;list&quot;. The `add_messages` function</span>
+    <span class="c1"># in the annotation defines how this state key should be updated</span>
+    <span class="c1"># (in this case, it appends messages to the list, rather than overwriting them)</span>
+    <span class="n">messages</span><span class="p">:</span> <span class="n">Annotated</span><span class="p">[</span><span class="nb">list</span><span class="p">,</span> <span class="n">add_messages</span><span class="p">]</span>
+
+
+<span class="n">graph_builder</span> <span class="o">=</span> <span class="n">StateGraph</span><span class="p">(</span><span class="n">State</span><span class="p">)</span>
+</code></pre></details></section><section id="c16"><div class="pair"><article class="zh"><small>§16　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§16　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c17"><details open><summary>§17　typescript · 6 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">,</span><span class="w"> </span><span class="nx">MessagesZodState</span><span class="p">,</span><span class="w"> </span><span class="nx">START</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">z</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;zod&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">State</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">z</span><span class="p">.</span><span class="nx">object</span><span class="p">({</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="kt">MessagesZodState.shape.messages</span><span class="w"> </span><span class="p">});</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">graph</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">(</span><span class="nx">State</span><span class="p">).</span><span class="nx">compile</span><span class="p">();</span>
+</code></pre></details></section><section id="c18"><div class="pair"><article class="zh"><small>§18　中文译文</small><p>我们的图现在可以处理两个关键任务：</p>
+<ol>
+<li>每个<code>node</code>可以接收当前的<code>State</code>作为输入并输出状态更新。</li>
+<li>预构建的归并函数会把对 <code>messages</code> 的更新追加到现有列表，原有内容会保留。</li>
+</ol>
+<p><strong>tip 概念</strong></p>
+<p>定义图时，第一步是定义其<code>State</code>。 <code>State</code> 包括图的架构和处理状态更新的<a href="https://langchain-ai.github.io/langgraph/concepts/low_level/#reducers">归并函数（reducer）</a>。在我们的示例中，<code>State</code> 是一个只有一个键的模式：<code>messages</code>。 reducer 函数用于将新消息追加到列表中而不是覆盖它。没有reducer注释的键将覆盖以前的值。</p>
+<p>要了解有关状态、归并函数和相关概念的更多信息，请参阅<a href="https://langchain-ai.github.io/langgraph/reference/graphs/#langgraph.graph.message.add_messages">LangGraph 参考文档</a>。</p>
+</article><article lang="en" class="en"><small>§18　ORIGINAL</small><p>Our graph can now handle two key tasks:</p>
+<ol>
+<li>Each <code>node</code> can receive the current <code>State</code> as input and output an update to the state.</li>
+<li>Updates to <code>messages</code> will be appended to the existing list rather than overwriting it, thanks to the prebuilt reducer function.</li>
+</ol>
+<p><strong>tip Concept</strong></p>
+<p>When defining a graph, the first step is to define its <code>State</code>. The <code>State</code> includes the graph's schema and <a href="https://langchain-ai.github.io/langgraph/concepts/low_level/#reducers">reducer functions</a> that handle state updates. In our example, <code>State</code> is a schema with one key: <code>messages</code>. The reducer function is used to append new messages to the list instead of overwriting it. Keys without a reducer annotation will overwrite previous values.</p>
+<p>To learn more about state, reducers, and related concepts, see <a href="https://langchain-ai.github.io/langgraph/reference/graphs/#langgraph.graph.message.add_messages">LangGraph reference docs</a>.</p>
+</article></div></section><section id="c19"><div class="pair"><article class="zh"><small>§19　中文译文</small><h2>3. 添加节点</h2>
+<p>接下来，添加一个“<code>chatbot</code>”节点。 <strong>节点</strong> 代表工作单元，通常是常规函数。</p>
+<p>我们首先选择一个聊天模型：</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§19　ORIGINAL</small><h2>3. Add a node</h2>
+<p>Next, add a &quot;<code>chatbot</code>&quot; node. <strong>Nodes</strong> represent units of work and are typically regular functions.</p>
+<p>Let's first select a chat model:</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c20"><p class="flag">上游引用 · chat_model_tabs.md</p></section><section id="c21"><div class="pair"><article class="zh"><small>§21　中文译文</small><p><strong>OpenAI</strong></p>
+</article><article lang="en" class="en"><small>§21　ORIGINAL</small><p><strong>OpenAI</strong></p>
+</article></div></section><section id="c22"><details open><summary>§22　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[openai]&quot;</span>
+</code></pre></details></section><section id="c23"><details open><summary>§23　python · 6 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;OPENAI_API_KEY&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;sk-...&quot;</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;openai:gpt-4.1&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c24"><div class="pair"><article class="zh"><small>§24　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/openai/">OpenAI 集成文档</a></p>
+<p><strong>Anthropic</strong></p>
+</article><article lang="en" class="en"><small>§24　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/openai/">OpenAI integration docs</a></p>
+<p><strong>Anthropic</strong></p>
+</article></div></section><section id="c25"><details open><summary>§25　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[anthropic]&quot;</span>
+</code></pre></details></section><section id="c26"><details open><summary>§26　python · 6 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;ANTHROPIC_API_KEY&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;sk-...&quot;</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;anthropic:claude-3-5-sonnet-latest&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c27"><div class="pair"><article class="zh"><small>§27　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/anthropic/">Anthropic 集成文档</a></p>
+<p><strong>Azure</strong></p>
+</article><article lang="en" class="en"><small>§27　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/anthropic/">Anthropic integration docs</a></p>
+<p><strong>Azure</strong></p>
+</article></div></section><section id="c28"><details open><summary>§28　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[openai]&quot;</span>
+</code></pre></details></section><section id="c29"><details open><summary>§29　python · 11 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;AZURE_OPENAI_API_KEY&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;...&quot;</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;AZURE_OPENAI_ENDPOINT&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;...&quot;</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;OPENAI_API_VERSION&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;2025-03-01-preview&quot;</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span>
+    <span class="s2">&quot;azure_openai:gpt-4.1&quot;</span><span class="p">,</span>
+    <span class="n">azure_deployment</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;AZURE_OPENAI_DEPLOYMENT_NAME&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+</code></pre></details></section><section id="c30"><div class="pair"><article class="zh"><small>§30　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/azure_chat_openai/">Azure 集成文档</a></p>
+<p><strong>Google Gemini</strong></p>
+</article><article lang="en" class="en"><small>§30　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/azure_chat_openai/">Azure integration docs</a></p>
+<p><strong>Google Gemini</strong></p>
+</article></div></section><section id="c31"><details open><summary>§31　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[google-genai]&quot;</span>
+</code></pre></details></section><section id="c32"><details open><summary>§32　python · 6 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;GOOGLE_API_KEY&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;...&quot;</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;google_genai:gemini-2.0-flash&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c33"><div class="pair"><article class="zh"><small>§33　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/google_generative_ai/">Google GenAI 集成文档</a></p>
+<p><strong>AWS Bedrock</strong></p>
+</article><article lang="en" class="en"><small>§33　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/google_generative_ai/">Google GenAI integration docs</a></p>
+<p><strong>AWS Bedrock</strong></p>
+</article></div></section><section id="c34"><details open><summary>§34　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[aws]&quot;</span>
+</code></pre></details></section><section id="c35"><details open><summary>§35　python · 9 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="c1"># Follow the steps here to configure your credentials:</span>
+<span class="c1"># https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started.html</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span>
+    <span class="s2">&quot;anthropic.claude-3-5-sonnet-20240620-v1:0&quot;</span><span class="p">,</span>
+    <span class="n">model_provider</span><span class="o">=</span><span class="s2">&quot;bedrock_converse&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></details></section><section id="c36"><div class="pair"><article class="zh"><small>§36　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/bedrock/">AWS Bedrock 集成文档</a></p>
+</article><article lang="en" class="en"><small>§36　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/bedrock/">AWS Bedrock integration docs</a></p>
+</article></div></section><section id="c37"><details open><summary>§37　python · 3 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;anthropic:claude-3-5-sonnet-latest&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c38"><div class="pair"><article class="zh"><small>§38　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§38　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c39"><details open><summary>§39　typescript · 7 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ChatOpenAI</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/openai&quot;</span><span class="p">;</span>
+<span class="c1">// or import { ChatAnthropic } from &quot;@langchain/anthropic&quot;;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">llm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ChatOpenAI</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">model</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;gpt-4o&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">temperature</span><span class="o">:</span><span class="w"> </span><span class="kt">0</span><span class="p">,</span>
+<span class="p">});</span>
+</code></pre></details></section><section id="c40"><div class="pair"><article class="zh"><small>§40　中文译文</small><p>我们现在可以将聊天模型合并到一个简单的节点中：</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§40　ORIGINAL</small><p>We can now incorporate the chat model into a simple node:</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c41"><details open><summary>§41　python · 9 行</summary><pre class="src"><code><span class="k">def</span><span class="w"> </span><span class="nf">chatbot</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">State</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">llm</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">])]}</span>
+
+
+<span class="c1"># The first argument is the unique node name</span>
+<span class="c1"># The second argument is the function or object that will be called whenever</span>
+<span class="c1"># the node is used.</span>
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span> <span class="n">chatbot</span><span class="p">)</span>
+</code></pre></details></section><section id="c42"><div class="pair"><article class="zh"><small>§42　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§42　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c43"><details open><summary>§43　typescript hl_lines=&quot;7-9&quot; · 10 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">,</span><span class="w"> </span><span class="nx">MessagesZodState</span><span class="p">,</span><span class="w"> </span><span class="nx">START</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">z</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;zod&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">State</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">z</span><span class="p">.</span><span class="nx">object</span><span class="p">({</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="kt">MessagesZodState.shape.messages</span><span class="w"> </span><span class="p">});</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">graph</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">(</span><span class="nx">State</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addNode</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="kt">z.infer</span><span class="o">&lt;</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">State</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="k">await</span><span class="w"> </span><span class="nx">llm</span><span class="p">.</span><span class="nx">invoke</span><span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">messages</span><span class="p">)]</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="p">})</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">compile</span><span class="p">();</span>
+</code></pre></details></section><section id="c44"><div class="pair"><article class="zh"><small>§44　中文译文</small><p><strong>注意</strong><code>chatbot</code> 节点函数如何将当前 <code>State</code> 作为输入并返回一个字典，其中包含键“messages”下更新的 <code>messages</code> 列表。这是所有 LangGraph 节点函数的基本模式。</p>
+<p><span class="flag">Python</span></p>
+<p><code>State</code> 中的 <code>add_messages</code> 函数会将大语言模型的响应消息附加到状态中已有的任何消息中。</p>
+<p><span class="flag">JavaScript / TypeScript</span></p>
+<p><code>MessagesZodState</code> 中使用的 <code>addMessages</code> 函数会将大语言模型的响应消息附加到状态中已有的任何消息中。</p>
+</article><article lang="en" class="en"><small>§44　ORIGINAL</small><p><strong>Notice</strong> how the <code>chatbot</code> node function takes the current <code>State</code> as input and returns a dictionary containing an updated <code>messages</code> list under the key &quot;messages&quot;. This is the basic pattern for all LangGraph node functions.</p>
+<p><span class="flag">Python</span></p>
+<p>The <code>add_messages</code> function in our <code>State</code> will append the LLM's response messages to whatever messages are already in the state.</p>
+<p><span class="flag">JavaScript / TypeScript</span></p>
+<p>The <code>addMessages</code> function used within <code>MessagesZodState</code> will append the LLM's response messages to whatever messages are already in the state.</p>
+</article></div></section><section id="c45"><div class="pair"><article class="zh"><small>§45　中文译文</small><h2>4. 添加入口（<code>entry</code>）</h2>
+<p>添加一个 <code>entry</code> 点来告诉图每次运行时<strong>从哪里开始工作</strong>：</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§45　ORIGINAL</small><h2>4. Add an <code>entry</code> point</h2>
+<p>Add an <code>entry</code> point to tell the graph <strong>where to start its work</strong> each time it is run:</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c46"><details open><summary>§46　python · 1 行</summary><pre class="src"><code><span class="n">graph_builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">START</span><span class="p">,</span> <span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c47"><div class="pair"><article class="zh"><small>§47　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§47　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c48"><details open><summary>§48　typescript hl_lines=&quot;10&quot; · 11 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">,</span><span class="w"> </span><span class="nx">MessagesZodState</span><span class="p">,</span><span class="w"> </span><span class="nx">START</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">z</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;zod&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">State</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">z</span><span class="p">.</span><span class="nx">object</span><span class="p">({</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="kt">MessagesZodState.shape.messages</span><span class="w"> </span><span class="p">});</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">graph</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">(</span><span class="nx">State</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addNode</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="kt">z.infer</span><span class="o">&lt;</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">State</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="k">await</span><span class="w"> </span><span class="nx">llm</span><span class="p">.</span><span class="nx">invoke</span><span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">messages</span><span class="p">)]</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="p">})</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addEdge</span><span class="p">(</span><span class="nx">START</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">compile</span><span class="p">();</span>
+</code></pre></details></section><section id="c49"><div class="pair"><article class="zh"><small>§49　中文译文</small><h2>5. 添加出口（<code>exit</code>）</h2>
+<p>添加 <code>exit</code> 点来指示 <strong>图应该在哪里完成执行</strong>。这对于更复杂的流程很有帮助，但即使在像这样的简单图中，添加结束节点也可以提高清晰度。</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§49　ORIGINAL</small><h2>5. Add an <code>exit</code> point</h2>
+<p>Add an <code>exit</code> point to indicate <strong>where the graph should finish execution</strong>. This is helpful for more complex flows, but even in a simple graph like this, adding an end node improves clarity.</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c50"><details open><summary>§50　python · 1 行</summary><pre class="src"><code><span class="n">graph_builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span> <span class="n">END</span><span class="p">)</span>
+</code></pre></details></section><section id="c51"><div class="pair"><article class="zh"><small>§51　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§51　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c52"><details open><summary>§52　typescript hl_lines=&quot;11&quot; · 12 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">,</span><span class="w"> </span><span class="nx">MessagesZodState</span><span class="p">,</span><span class="w"> </span><span class="nx">START</span><span class="p">,</span><span class="w"> </span><span class="nx">END</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">z</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;zod&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">State</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">z</span><span class="p">.</span><span class="nx">object</span><span class="p">({</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="kt">MessagesZodState.shape.messages</span><span class="w"> </span><span class="p">});</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">graph</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">(</span><span class="nx">State</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addNode</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="kt">z.infer</span><span class="o">&lt;</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">State</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="k">await</span><span class="w"> </span><span class="nx">llm</span><span class="p">.</span><span class="nx">invoke</span><span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">messages</span><span class="p">)]</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="p">})</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addEdge</span><span class="p">(</span><span class="nx">START</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addEdge</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">END</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">compile</span><span class="p">();</span>
+</code></pre></details></section><section id="c53"><div class="pair"><article class="zh"><small>§53　中文译文</small><p>这告诉图在运行聊天机器人节点后终止。</p>
+</article><article lang="en" class="en"><small>§53　ORIGINAL</small><p>This tells the graph to terminate after running the chatbot node.</p>
+</article></div></section><section id="c54"><div class="pair"><article class="zh"><small>§54　中文译文</small><h2>6. 编译图</h2>
+<p>在运行该图之前，我们需要对其进行编译。我们可以通过在图生成器上调用 <code>compile()</code> 来做到这一点。这创建了一个我们可以在状态上调用的 <code>CompiledGraph</code> 。</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§54　ORIGINAL</small><h2>6. Compile the graph</h2>
+<p>Before running the graph, we'll need to compile it. We can do so by calling <code>compile()</code>
+on the graph builder. This creates a <code>CompiledGraph</code> we can invoke on our state.</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c55"><details open><summary>§55　python · 1 行</summary><pre class="src"><code><span class="n">graph</span> <span class="o">=</span> <span class="n">graph_builder</span><span class="o">.</span><span class="n">compile</span><span class="p">()</span>
+</code></pre></details></section><section id="c56"><div class="pair"><article class="zh"><small>§56　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§56　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c57"><details open><summary>§57　typescript hl_lines=&quot;12&quot; · 12 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">,</span><span class="w"> </span><span class="nx">MessagesZodState</span><span class="p">,</span><span class="w"> </span><span class="nx">START</span><span class="p">,</span><span class="w"> </span><span class="nx">END</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">z</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;zod&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">State</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">z</span><span class="p">.</span><span class="nx">object</span><span class="p">({</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="kt">MessagesZodState.shape.messages</span><span class="w"> </span><span class="p">});</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">graph</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">(</span><span class="nx">State</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addNode</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="kt">z.infer</span><span class="o">&lt;</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">State</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="k">await</span><span class="w"> </span><span class="nx">llm</span><span class="p">.</span><span class="nx">invoke</span><span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">messages</span><span class="p">)]</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="p">})</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addEdge</span><span class="p">(</span><span class="nx">START</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addEdge</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">END</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">compile</span><span class="p">();</span>
+</code></pre></details></section><section id="c58"><div class="pair"><article class="zh"><small>§58　中文译文</small><h2>7. 可视化图（可选）</h2>
+<p><span class="flag">Python</span></p>
+<p>你可以使用 <code>get_graph</code> 方法和“绘制”方法之一（例如 <code>draw_ascii</code> 或 <code>draw_png</code>）可视化图。 <code>draw</code> 方法每个都需要额外的依赖项。</p>
+</article><article lang="en" class="en"><small>§58　ORIGINAL</small><h2>7. Visualize the graph (optional)</h2>
+<p><span class="flag">Python</span></p>
+<p>You can visualize the graph using the <code>get_graph</code> method and one of the &quot;draw&quot; methods, like <code>draw_ascii</code> or <code>draw_png</code>. The <code>draw</code> methods each require additional dependencies.</p>
+</article></div></section><section id="c59"><details open><summary>§59　python · 7 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span><span class="p">,</span> <span class="n">display</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">Image</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">get_graph</span><span class="p">()</span><span class="o">.</span><span class="n">draw_mermaid_png</span><span class="p">()))</span>
+<span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+    <span class="c1"># This requires some extra dependencies and is optional</span>
+    <span class="k">pass</span>
+</code></pre></details></section><section id="c60"><div class="pair"><article class="zh"><small>§60　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p>你可以使用 <code>getGraph</code> 方法可视化图，并使用 <code>drawMermaidPng</code> 方法渲染图。</p>
+</article><article lang="en" class="en"><small>§60　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p>You can visualize the graph using the <code>getGraph</code> method and render the graph with the <code>drawMermaidPng</code> method.</p>
+</article></div></section><section id="c61"><details open><summary>§61　typescript · 7 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">fs</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;node:fs/promises&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">drawableGraph</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">graph</span><span class="p">.</span><span class="nx">getGraphAsync</span><span class="p">();</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">drawableGraph</span><span class="p">.</span><span class="nx">drawMermaidPng</span><span class="p">();</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">imageBuffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Uint8Array</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">image</span><span class="p">.</span><span class="nx">arrayBuffer</span><span class="p">());</span>
+
+<span class="k">await</span><span class="w"> </span><span class="nx">fs</span><span class="p">.</span><span class="nx">writeFile</span><span class="p">(</span><span class="s2">&quot;basic-chatbot.png&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">imageBuffer</span><span class="p">);</span>
+</code></pre></details></section><section id="c62"><div class="pair"><article class="zh"><small>§62　中文译文</small><p><img src="data:image/png;base64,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" alt="basic chatbot diagram" /></p>
+</article><article lang="en" class="en"><small>§62　ORIGINAL</small><p><img src="data:image/png;base64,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" alt="basic chatbot diagram" /></p>
+</article></div></section><section id="c63"><div class="pair"><article class="zh"><small>§63　中文译文</small><h2>8. 运行聊天机器人</h2>
+<p>现在运行聊天机器人！</p>
+<p><strong>tip</strong></p>
+<p>你可以随时输入 <code>quit</code>、<code>exit</code> 或 <code>q</code> 退出聊天循环。</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§63　ORIGINAL</small><h2>8. Run the chatbot</h2>
+<p>Now run the chatbot!</p>
+<p><strong>tip</strong></p>
+<p>You can exit the chat loop at any time by typing <code>quit</code>, <code>exit</code>, or <code>q</code>.</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c64"><details open><summary>§64　python · 19 行</summary><pre class="src"><code><span class="k">def</span><span class="w"> </span><span class="nf">stream_graph_updates</span><span class="p">(</span><span class="n">user_input</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">stream</span><span class="p">({</span><span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">user_input</span><span class="p">}]}):</span>
+        <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">event</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Assistant:&quot;</span><span class="p">,</span> <span class="n">value</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
+
+
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">user_input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;User: &quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">user_input</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;quit&quot;</span><span class="p">,</span> <span class="s2">&quot;exit&quot;</span><span class="p">,</span> <span class="s2">&quot;q&quot;</span><span class="p">]:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Goodbye!&quot;</span><span class="p">)</span>
+            <span class="k">break</span>
+        <span class="n">stream_graph_updates</span><span class="p">(</span><span class="n">user_input</span><span class="p">)</span>
+    <span class="k">except</span><span class="p">:</span>
+        <span class="c1"># fallback if input() is not available</span>
+        <span class="n">user_input</span> <span class="o">=</span> <span class="s2">&quot;What do you know about LangGraph?&quot;</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;User: &quot;</span> <span class="o">+</span> <span class="n">user_input</span><span class="p">)</span>
+        <span class="n">stream_graph_updates</span><span class="p">(</span><span class="n">user_input</span><span class="p">)</span>
+        <span class="k">break</span>
+</code></pre></details></section><section id="c65"><div class="pair"><article class="zh"><small>§65　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§65　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c66"><details open><summary>§66　typescript · 55 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">HumanMessage</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/core/messages&quot;</span><span class="p">;</span>
+
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">streamGraphUpdates</span><span class="p">(</span><span class="nx">userInput</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">stream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">graph</span><span class="p">.</span><span class="nx">stream</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="ow">new</span><span class="w"> </span><span class="nx">HumanMessage</span><span class="p">(</span><span class="nx">userInput</span><span class="p">)],</span>
+<span class="w">  </span><span class="p">});</span>
+
+<span class="k">import</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">readline</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;node:readline/promises&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">,</span><span class="w"> </span><span class="nx">MessagesZodState</span><span class="p">,</span><span class="w"> </span><span class="nx">START</span><span class="p">,</span><span class="w"> </span><span class="nx">END</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ChatOpenAI</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/openai&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">z</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;zod&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">llm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ChatOpenAI</span><span class="p">({</span><span class="w"> </span><span class="nx">model</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="w"> </span><span class="p">});</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">State</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">z</span><span class="p">.</span><span class="nx">object</span><span class="p">({</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="kt">MessagesZodState.shape.messages</span><span class="w"> </span><span class="p">});</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">graph</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">(</span><span class="nx">State</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addNode</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="kt">z.infer</span><span class="o">&lt;</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">State</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="k">await</span><span class="w"> </span><span class="nx">llm</span><span class="p">.</span><span class="nx">invoke</span><span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">messages</span><span class="p">)]</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="p">})</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addEdge</span><span class="p">(</span><span class="nx">START</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addEdge</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">END</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">compile</span><span class="p">();</span>
+
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">generateText</span><span class="p">(</span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">stream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">graph</span><span class="p">.</span><span class="nx">stream</span><span class="p">(</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;human&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">content</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">streamMode</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;values&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">stream</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">value</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nb">Object</span><span class="p">.</span><span class="nx">values</span><span class="p">(</span><span class="nx">event</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span>
+<span class="w">        </span><span class="s2">&quot;Assistant:&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">value</span><span class="p">.</span><span class="nx">messages</span><span class="p">[</span><span class="nx">value</span><span class="p">.</span><span class="nx">messages</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">].</span><span class="nx">content</span>
+<span class="w">      </span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">lastMessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">messages</span><span class="p">.</span><span class="nx">at</span><span class="p">(</span><span class="o">-</span><span class="mf">1</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">lastMessage</span><span class="o">?</span><span class="p">.</span><span class="nx">getType</span><span class="p">()</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">&quot;ai&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Assistant: </span><span class="si">${</span><span class="nx">lastMessage</span><span class="p">.</span><span class="nx">text</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">prompt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">readline</span><span class="p">.</span><span class="nx">createInterface</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">input</span><span class="o">:</span><span class="w"> </span><span class="kt">process.stdin</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">output</span><span class="o">:</span><span class="w"> </span><span class="kt">process.stdout</span><span class="p">,</span>
+<span class="p">});</span>
+
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">human</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">prompt</span><span class="p">.</span><span class="nx">question</span><span class="p">(</span><span class="s2">&quot;User: &quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">([</span><span class="s2">&quot;quit&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;exit&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;q&quot;</span><span class="p">].</span><span class="nx">includes</span><span class="p">(</span><span class="nx">human</span><span class="p">.</span><span class="nx">trim</span><span class="p">()))</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">generateText</span><span class="p">(</span><span class="nx">human</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s2">&quot;What do you know about LangGraph?&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="nx">prompt</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
+</code></pre></details></section><section id="c67"><details open><summary>§67　text · 1 行</summary><pre class="src"><code>Assistant: LangGraph is a library designed to help build stateful multi-agent applications using language models. It provides tools for creating workflows and state machines to coordinate multiple AI agents or language model interactions. LangGraph is built on top of LangChain, leveraging its components while adding graph-based coordination capabilities. It&#39;s particularly useful for developing more complex, stateful AI applications that go beyond simple query-response interactions.
+</code></pre></details></section><section id="c68"><div class="pair"><article class="zh"><small>§68　中文译文</small><p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§68　ORIGINAL</small><p><span class="flag">Python</span></p>
+</article></div></section><section id="c69"><details open><summary>§69　text · 1 行</summary><pre class="src"><code>Goodbye!
+</code></pre></details></section><section id="c70"><div class="pair"><article class="zh"><small>§70　中文译文</small><p><strong>恭喜！</strong> 你已经使用 LangGraph 构建了你的第一个聊天机器人。该机器人可以通过接受用户输入并使用大语言模型生成响应来进行基本对话。你可以检查上面的调用的 <a href="https://smith.langchain.com/public/7527e308-9502-4894-b347-f34385740d5a/r">LangSmith 追踪</a> 。</p>
+<p><span class="flag">Python</span></p>
+<p>以下是本教程的完整代码：</p>
+</article><article lang="en" class="en"><small>§70　ORIGINAL</small><p><strong>Congratulations!</strong> You've built your first chatbot using LangGraph. This bot can engage in basic conversation by taking user input and generating responses using an LLM. You can inspect a <a href="https://smith.langchain.com/public/7527e308-9502-4894-b347-f34385740d5a/r">LangSmith Trace</a> for the call above.</p>
+<p><span class="flag">Python</span></p>
+<p>Below is the full code for this tutorial:</p>
+</article></div></section><section id="c71"><details open><summary>§71　python · 30 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotated</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.graph</span><span class="w"> </span><span class="kn">import</span> <span class="n">StateGraph</span><span class="p">,</span> <span class="n">START</span><span class="p">,</span> <span class="n">END</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.graph.message</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_messages</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">State</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+    <span class="n">messages</span><span class="p">:</span> <span class="n">Annotated</span><span class="p">[</span><span class="nb">list</span><span class="p">,</span> <span class="n">add_messages</span><span class="p">]</span>
+
+
+<span class="n">graph_builder</span> <span class="o">=</span> <span class="n">StateGraph</span><span class="p">(</span><span class="n">State</span><span class="p">)</span>
+
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;anthropic:claude-3-5-sonnet-latest&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">chatbot</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">State</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">llm</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">])]}</span>
+
+
+<span class="c1"># The first argument is the unique node name</span>
+<span class="c1"># The second argument is the function or object that will be called whenever</span>
+<span class="c1"># the node is used.</span>
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span> <span class="n">chatbot</span><span class="p">)</span>
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">START</span><span class="p">,</span> <span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span> <span class="n">END</span><span class="p">)</span>
+<span class="n">graph</span> <span class="o">=</span> <span class="n">graph_builder</span><span class="o">.</span><span class="n">compile</span><span class="p">()</span>
+</code></pre></details></section><section id="c72"><div class="pair"><article class="zh"><small>§72　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§72　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c73"><details open><summary>§73　typescript · 21 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">,</span><span class="w"> </span><span class="nx">START</span><span class="p">,</span><span class="w"> </span><span class="nx">END</span><span class="p">,</span><span class="w"> </span><span class="nx">MessagesZodState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">z</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;zod&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ChatOpenAI</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/openai&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">llm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ChatOpenAI</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">model</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;gpt-4o&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">temperature</span><span class="o">:</span><span class="w"> </span><span class="kt">0</span><span class="p">,</span>
+<span class="p">});</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">State</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">z</span><span class="p">.</span><span class="nx">object</span><span class="p">({</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="kt">MessagesZodState.shape.messages</span><span class="w"> </span><span class="p">});</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">graph</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">(</span><span class="nx">State</span><span class="p">);</span>
+<span class="w">  </span><span class="c1">// The first argument is the unique node name</span>
+<span class="w">  </span><span class="c1">// The second argument is the function or object that will be called whenever</span>
+<span class="w">  </span><span class="c1">// the node is used.</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addNode</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">state</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="k">await</span><span class="w"> </span><span class="nx">llm</span><span class="p">.</span><span class="nx">invoke</span><span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">messages</span><span class="p">)]</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addEdge</span><span class="p">(</span><span class="nx">START</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;chatbot&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addEdge</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">END</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">compile</span><span class="p">();</span>
+</code></pre></details></section><section id="c74"><div class="pair"><article class="zh"><small>§74　中文译文</small><h2>后续步骤</h2>
+<p>你可能已经注意到，机器人的知识仅限于其训练数据中的内容。在下一部分中，我们将<a href="../02-%E6%B7%BB%E5%8A%A0%E5%B7%A5%E5%85%B7/02-%E6%B7%BB%E5%8A%A0%E5%B7%A5%E5%85%B7%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">添加网页搜索工具</a>扩展机器人的知识并使其更加强大。</p>
+</article><article lang="en" class="en"><small>§74　ORIGINAL</small><h2>Next steps</h2>
+<p>You may have noticed that the bot's knowledge is limited to what's in its training data. In the next part, we'll <a href="../02-%E6%B7%BB%E5%8A%A0%E5%B7%A5%E5%85%B7/02-%E6%B7%BB%E5%8A%A0%E5%B7%A5%E5%85%B7%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">add a web search tool</a> to expand the bot's knowledge and make it more capable.</p>
+</article></div></section><section id="c75"><h2>注释、提示词和输出对照</h2><details class="terms"><summary>图中标注与图意 · 1 张</summary>
+<p><b>basic-chatbot.png</b>　起点 → 聊天机器人 → 终点。</p>
+</details><details class="terms"><summary>示例 6 · 3 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L10 · 注</td><td lang="en">Messages have the type &quot;list&quot;. The `add_messages` function</td><td>消息的类型为“列表”。 `add_messages`函数</td></tr>
+<tr><td>L11 · 注</td><td lang="en">in the annotation defines how this state key should be updated</td><td>注释中定义了应如何更新此状态密钥</td></tr>
+<tr><td>L12 · 注</td><td lang="en">(in this case, it appends messages to the list, rather than overwriting them)</td><td>（在这种情况下，它将消息附加到列表中，而不是覆盖它们）</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 9 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L2 · 注</td><td lang="en">or import { ChatAnthropic } from &quot;@langchain/anthropic&quot;;</td><td>或从“@langchain/anthropic”导入{ChatAnthropic}；</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 10 · 3 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L6 · 注</td><td lang="en">The first argument is the unique node name</td><td>第一个参数是唯一的节点名称</td></tr>
+<tr><td>L7 · 注</td><td lang="en">The second argument is the function or object that will be called whenever</td><td>第二个参数是函数或对象，每当</td></tr>
+<tr><td>L8 · 注</td><td lang="en">the node is used.</td><td>该节点被使用。</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 18 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L6 · 注</td><td lang="en">This requires some extra dependencies and is optional</td><td>这需要一些额外的依赖项并且是可选的</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 20 · 2 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L15 · 注</td><td lang="en">fallback if input() is not available</td><td>如果 input() 不可用则回退</td></tr>
+<tr><td>L16 · 文</td><td lang="en">What do you know about LangGraph?</td><td>你对LangGraph了解多少？</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 21 · 2 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L39 · 文</td><td lang="en">Assistant: ${lastMessage.text}</td><td>助手：${lastMessage.text}</td></tr>
+<tr><td>L52 · 文</td><td lang="en">What do you know about LangGraph?</td><td>你对LangGraph了解多少？</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 22 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">Assistant: LangGraph is a library designed to help build stateful multi-agent applications using language models. It provides tools for creating workflows and state machines to coordinate multiple AI agents or language model interactions. LangGraph is built on top of LangChain, leveraging its components while adding graph-based coordination capabilities. It&#x27;s particularly useful for developing more complex, stateful AI applications that go beyond simple query-response interactions.</td><td>Assistant：LangGraph是一个库，旨在帮助使用语言模型构建有状态的多智能体应用程序。它提供了用于创建工作流和状态机的工具，以协调多个智能体或语言模型交互。 LangGraph 构建在 LangChain 之上，利用其组件，同时添加基于图的协调功能。它对于开发超越简单查询响应交互的更复杂、有状态的人工智能应用程序特别有用。</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 24 · 3 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L24 · 注</td><td lang="en">The first argument is the unique node name</td><td>第一个参数是唯一的节点名称</td></tr>
+<tr><td>L25 · 注</td><td lang="en">The second argument is the function or object that will be called whenever</td><td>第二个参数是函数或对象，每当</td></tr>
+<tr><td>L26 · 注</td><td lang="en">the node is used.</td><td>该节点被使用。</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 25 · 3 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L13 · 注</td><td lang="en">The first argument is the unique node name</td><td>第一个参数是唯一的节点名称</td></tr>
+<tr><td>L14 · 注</td><td lang="en">The second argument is the function or object that will be called whenever</td><td>第二个参数是函数或对象，每当</td></tr>
+<tr><td>L15 · 注</td><td lang="en">the node is used.</td><td>该节点被使用。</td></tr>
+</tbody></table>
+</details></section><footer><a href="#top">回到顶部 ↑</a>　<a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/tutorials/get-started/1-build-basic-chatbot.md">GitHub 原始文件</a><p>中文采用机器辅助翻译并校订。输出来自上游保存的记录，离线实验请打开 003 和 004。</p><pre>MIT License
+
+Copyright (c) 2024 LangChain, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></footer></div></main></body></html>

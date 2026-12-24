@@ -1,0 +1,880 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><title>SQL智能体 · 中英对照</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:85px;background:#faf9f6;color:#162d31;font:16px/1.8 'Segoe UI','Microsoft YaHei',sans-serif}body{margin:0}a{color:#086957;text-underline-offset:4px}header{padding:15px 4%;background:#123637;color:white;position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header a{color:#fff;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.04em}label{white-space:nowrap;font-size:14px;cursor:pointer;padding:6px 12px;border-radius:5px}label:has(input:checked){background:#f1d69d;color:#133536}input{margin-right:5px;accent-color:#17604f}
+main{max-width:1600px;margin:auto;padding:0 4% 80px;display:grid;grid-template-columns:188px minmax(0,1fr);gap:40px}
+nav{position:sticky;top:85px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px}nav a{display:block;color:#385353;padding:5px 3px;text-decoration:none}nav a:hover,nav a:focus{color:#026653;text-decoration:underline}nav span{font:12px Consolas,monospace;color:#668480;margin-right:14px}nav h3{font-size:15px}
+.reader{min-width:0}.intro{padding:42px 0 22px;border-bottom:2px solid #224743}.intro h1{font-size:clamp(28px,3vw,42px);line-height:1.3;margin:10px 0 15px;letter-spacing:-.03em}.intro p{margin:10px 0}.intro small,article small{font:bold 12px Consolas,'Microsoft YaHei',sans-serif;letter-spacing:.08em;color:#247660}
+.pair{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:3.5%;padding:22px 0 12px}article{min-width:0;overflow-wrap:anywhere}.en{color:#405357}.en small{color:#6b7975}body:has(#cn:checked) .en,body:has(#us:checked) .zh{display:none}body:has(#cn:checked,#us:checked) .pair{grid-template-columns:100%}body:has(#cn:checked,#us:checked) main{max-width:1270px}
+h1,h2,h3,h4{line-height:1.45;margin:15px 0}h1{font-size:25px}h2{font-size:23px}h3{font-size:19px}h4{font-size:17px}article img{display:block;max-width:100%;max-height:540px;margin:18px auto;background:#fff;border-radius:5px}blockquote,.admonition{border-left:3px solid #4a8b7e;background:#eaf2ed;padding:2px 17px;margin:1em 0;font-size:14px}.admonition-title{font-weight:700}
+li+li{margin-top:.55em}ol,ul{padding-left:1.55em}code,pre{font:14px/1.65 Consolas,'Cascadia Mono','Microsoft YaHei',monospace}article code{background:#e5ede9;padding:.08em .3em;border-radius:3px;overflow-wrap:anywhere}pre{margin:0;overflow:auto}article pre{padding:12px;background:#f0eee7}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px;border-bottom:1px solid #c6d6d0;vertical-align:top;text-align:left}th{background:#e0ede8}td:first-child{min-width:5em}
+details{margin:12px 0;border-radius:8px;overflow:hidden;background:#142930;color:#f3f6f5}summary{cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.03em;padding:9px 16px;background:#234047}summary:hover{filter:brightness(1.12)}.src,.output{padding:16px 22px}.results{background:#f0eee7;color:#21353a}.results summary{background:#e4e1d7}.output{white-space:pre-wrap;overflow-wrap:anywhere}.graph{display:block;margin:16px auto}section:target{outline:2px solid #85b9ae;outline-offset:5px;border-radius:5px}footer{margin-top:32px;border-top:1px solid #cdd9d2;padding-top:20px}footer pre{white-space:pre-wrap;font-size:13px}
+@media(max-width:1060px){main{display:block}nav{position:static;display:flex;flex-wrap:wrap;gap:0 12px;margin-top:12px;font-size:12px}nav h3,nav span{display:none}.pair{grid-template-columns:100%;gap:12px}.en{border-top:1px dashed #bacbc6;padding-top:15px}}
+@media(max-width:650px){header{position:static}label{padding:5px;font-size:13px}.intro{padding-top:16px}nav{max-height:none}code,pre{font-size:13px}}
+@media print{header,nav{display:none}main{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{break-inside:auto}.pair{display:block}body{background:white}}
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.src .hll { background-color: #6e7681 }
+.src { background: #0d1117; color: #E6EDF3 }
+.src .c { color: #8B949E; font-style: italic } /* Comment */
+.src .err { color: #F85149 } /* Error */
+.src .esc { color: #E6EDF3 } /* Escape */
+.src .g { color: #E6EDF3 } /* Generic */
+.src .k { color: #FF7B72 } /* Keyword */
+.src .l { color: #A5D6FF } /* Literal */
+.src .n { color: #E6EDF3 } /* Name */
+.src .o { color: #FF7B72; font-weight: bold } /* Operator */
+.src .x { color: #E6EDF3 } /* Other */
+.src .p { color: #E6EDF3 } /* Punctuation */
+.src .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.src .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.src .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.src .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.src .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.src .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.src .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.src .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.src .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.src .gr { color: #FFA198 } /* Generic.Error */
+.src .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.src .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.src .go { color: #8B949E } /* Generic.Output */
+.src .gp { color: #8B949E } /* Generic.Prompt */
+.src .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.src .gu { color: #79C0FF } /* Generic.Subheading */
+.src .gt { color: #FF7B72 } /* Generic.Traceback */
+.src .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.src .kc { color: #79C0FF } /* Keyword.Constant */
+.src .kd { color: #FF7B72 } /* Keyword.Declaration */
+.src .kn { color: #FF7B72 } /* Keyword.Namespace */
+.src .kp { color: #79C0FF } /* Keyword.Pseudo */
+.src .kr { color: #FF7B72 } /* Keyword.Reserved */
+.src .kt { color: #FF7B72 } /* Keyword.Type */
+.src .ld { color: #79C0FF } /* Literal.Date */
+.src .m { color: #A5D6FF } /* Literal.Number */
+.src .s { color: #A5D6FF } /* Literal.String */
+.src .na { color: #E6EDF3 } /* Name.Attribute */
+.src .nb { color: #E6EDF3 } /* Name.Builtin */
+.src .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.src .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.src .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.src .ni { color: #FFA657 } /* Name.Entity */
+.src .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.src .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.src .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.src .nn { color: #FF7B72 } /* Name.Namespace */
+.src .nx { color: #E6EDF3 } /* Name.Other */
+.src .py { color: #79C0FF } /* Name.Property */
+.src .nt { color: #7EE787 } /* Name.Tag */
+.src .nv { color: #79C0FF } /* Name.Variable */
+.src .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.src .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.src .w { color: #6E7681 } /* Text.Whitespace */
+.src .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.src .mf { color: #A5D6FF } /* Literal.Number.Float */
+.src .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.src .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.src .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.src .sa { color: #79C0FF } /* Literal.String.Affix */
+.src .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.src .sc { color: #A5D6FF } /* Literal.String.Char */
+.src .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.src .sd { color: #A5D6FF } /* Literal.String.Doc */
+.src .s2 { color: #A5D6FF } /* Literal.String.Double */
+.src .se { color: #79C0FF } /* Literal.String.Escape */
+.src .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.src .si { color: #A5D6FF } /* Literal.String.Interpol */
+.src .sx { color: #A5D6FF } /* Literal.String.Other */
+.src .sr { color: #79C0FF } /* Literal.String.Regex */
+.src .s1 { color: #A5D6FF } /* Literal.String.Single */
+.src .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.src .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.src .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.src .vc { color: #79C0FF } /* Name.Variable.Class */
+.src .vg { color: #79C0FF } /* Name.Variable.Global */
+.src .vi { color: #79C0FF } /* Name.Variable.Instance */
+.src .vm { color: #79C0FF } /* Name.Variable.Magic */
+.src .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+
+.terms{background:white;color:#203c3e;border:1px solid #cedcd8;overflow:auto}.terms summary{background:#e1eeeb;color:#15493f}.terms td{vertical-align:top;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.terms td:first-child{font-family:Consolas,monospace;font-size:13px;width:78px;color:#627c7b}.terms th{position:sticky;top:0}.terms p{padding:0 18px}.terms table{table-layout:fixed;width:100%}.terms th:first-child{width:78px}img{max-width:100%;height:auto;object-fit:contain}section{margin:0 0 9px}main{grid-template-columns:210px minmax(0,1fr)}.graph{background:#fff;max-height:620px}.output{font-size:13px}.intro a{margin-right:16px}.intro h1{letter-spacing:0}.intro small{display:block}.pair{border-top:1px solid #e5e7dd;padding-top:15px;gap:2.6%}h1,h2,h3{overflow-wrap:anywhere}article pre{white-space:pre-wrap}td{overflow-wrap:anywhere}.warning{background:#fff3e1;border-left:3px solid #c45720;padding:10px 16px}.src{tab-size:4}.flag{font-size:13px;padding:.28em .65em;border-radius:4px;background:#e6efe8;color:#176154;font-weight:600;display:inline-block}body:has(#us:checked) .terms{display:none}.original{margin-left:8px;font:13px Consolas,monospace;color:#b2d8d1}footer{overflow-wrap:anywhere}header{gap:12px}.reader{min-width:0}.intro p{font-size:15px}.intro{padding-top:30px}.results[open]{max-height:36rem;overflow:auto}.results summary{position:sticky;top:0}.terms[open]{max-height:32rem}nav a{overflow-wrap:anywhere}details>summary:focus-visible{outline:3px solid orange;outline-offset:-3px}.terms:target{border:2px solid #196354}@media(max-width:1060px){main{display:block;grid-template-columns:unset}.pair{grid-template-columns:100%}nav{padding:10px 0}header{position:relative}}@media(max-width:650px){.terms td{font-size:13px}.terms th:first-child{width:45px}label{padding:5px}.intro h1{font-size:26px}}@media print{.terms[open],.results[open]{max-height:none;overflow:visible}}
+</style><body id="top"><header><a href="#top">AI AGENT COURSE LAB　/　SQL智能体</a><div role="radiogroup" aria-label="选择正文语言"><label><input type="radio" id="cn" name="view">中文</label><label><input type="radio" name="view" checked>中英对照</label><label><input type="radio" id="us" name="view">English</label></div></header><main><nav aria-label="章节目录"><h3>按章节跳转</h3><a href="#c1"><span>01</span>构建SQL 智能体</a><a href="#c2"><span>02</span>1. 设置</a><a href="#c5"><span>05</span>选择大语言模型</a><a href="#c7"><span>07</span>配置数据库</a><a href="#c13"><span>13</span>数据库交互工具</a><a href="#c17"><span>17</span>2. 使用预构建的智能体</a><a href="#c24"><span>24</span>3. 自定义智能体</a><a href="#c35"><span>35</span>后续步骤</a><a href="#c36"><span>36</span>注释、提示词和输出对照</a></nav><div class="reader"><div class="intro"><small>LANGGRAPH　 /　23961cff　 /　中英对照</small><h1>SQL智能体</h1><p>从读取表结构到执行查询，SQL 智能体在哪里检查语句？</p><p>原文 Markdown　·　15 处代码或输出示例</p><p>按单元阅读原作与中文译文。代码和历史输出沿用上游内容，浅绿色折叠栏可查看图示、注释及输出的中文对照。本页不会执行代码。</p><p><a href="../../index.html">全部教程</a> <a href="002%2003-SQL智能体官方教程中文版.md">中文版源文件</a> <a href="003%2003-SQL智能体代码逐段精讲.ipynb">003 代码精讲</a> <a href="004%2003-SQL智能体执行流程验证.ipynb">004 离线验证</a></p></div><section id="c1"><div class="pair"><article class="zh"><small>§01　中文译文</small><h1>构建SQL 智能体</h1>
+<p>在本教程中，我们将逐步介绍如何构建可以回答有关 SQL 数据库问题的智能体。</p>
+<p>在较高层面上，智能体将：</p>
+<ol>
+<li>从数据库中获取可用的表</li>
+<li>确定哪些表格与问题相关</li>
+<li>获取相关表的模式</li>
+<li>根据模式中的问题和信息生成查询</li>
+<li>使用大语言模型仔细检查查询是否存在常见错误</li>
+<li>执行查询并返回结果</li>
+<li>纠正数据库引擎出现的错误，直到查询成功</li>
+<li>根据结果制定响应</li>
+</ol>
+<p><strong>warning 安全说明</strong></p>
+<p>构建SQL数据库的问答系统需要执行模型生成的SQL查询。这样做存在固有的风险。确保数据库连接权限的范围始终尽可能缩小，以满足 智能体的需求。这将减轻但不能消除构建模型驱动系统的风险。</p>
+</article><article lang="en" class="en"><small>§01　ORIGINAL</small><h1>Build a SQL agent</h1>
+<p>In this tutorial, we will walk through how to build an agent that can answer questions about a SQL database.</p>
+<p>At a high level, the agent will:</p>
+<ol>
+<li>Fetch the available tables from the database</li>
+<li>Decide which tables are relevant to the question</li>
+<li>Fetch the schemas for the relevant tables</li>
+<li>Generate a query based on the question and information from the schemas</li>
+<li>Double-check the query for common mistakes using an LLM</li>
+<li>Execute the query and return the results</li>
+<li>Correct mistakes surfaced by the database engine until the query is successful</li>
+<li>Formulate a response based on the results</li>
+</ol>
+<p><strong>warning Security note</strong></p>
+<p>Building Q&amp;A systems of SQL databases requires executing model-generated SQL queries. There are inherent risks in doing this. Make sure that your database connection permissions are always scoped as narrowly as possible for your agent's needs. This will mitigate though not eliminate the risks of building a model-driven system.</p>
+</article></div></section><section id="c2"><div class="pair"><article class="zh"><small>§02　中文译文</small><h2>1. 设置</h2>
+<p>让我们首先安装一些依赖项。本教程使用来自 <a href="https://python.langchain.com/docs/concepts/architecture/#langchain-community">langchain-community</a> 的 SQL 数据库和工具抽象。我们还需要一个 LangChain<a href="https://python.langchain.com/docs/concepts/chat_models/">聊天模型</a>。</p>
+</article><article lang="en" class="en"><small>§02　ORIGINAL</small><h2>1. Setup</h2>
+<p>Let's first install some dependencies. This tutorial uses SQL database and tool abstractions from <a href="https://python.langchain.com/docs/concepts/architecture/#langchain-community">langchain-community</a>. We will also require a LangChain <a href="https://python.langchain.com/docs/concepts/chat_models/">chat model</a>.</p>
+</article></div></section><section id="c3"><details open><summary>§03　python · 2 行</summary><pre class="src"><code><span class="o">%%</span><span class="n">capture</span> <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">stderr</span>
+<span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">U</span> <span class="n">langgraph</span> <span class="n">langchain_community</span> <span class="s2">&quot;langchain[openai]&quot;</span>
+</code></pre></details></section><section id="c4"><div class="pair"><article class="zh"><small>§04　中文译文</small><p><strong>tip</strong></p>
+<p>注册 LangSmith 可以快速发现问题并提高 LangGraph 项目的性能。 <a href="https://docs.smith.langchain.com">LangSmith</a> 允许你使用追踪数据来调试、测试和监控使用 LangGraph 构建的大语言模型应用程序。</p>
+</article><article lang="en" class="en"><small>§04　ORIGINAL</small><p><strong>tip</strong></p>
+<p>Sign up for LangSmith to quickly spot issues and improve the performance of your LangGraph projects. <a href="https://docs.smith.langchain.com">LangSmith</a> lets you use trace data to debug, test, and monitor your LLM apps built with LangGraph.</p>
+</article></div></section><section id="c5"><div class="pair"><article class="zh"><small>§05　中文译文</small><h3>选择大语言模型</h3>
+<p>首先我们<a href="https://python.langchain.com/docs/how_to/chat_models_universal_init/">初始化我们的大语言模型</a>。任何支持 <a href="https://python.langchain.com/docs/integrations/chat/#featured-providers">工具调用</a> 的模型都应该可以工作。我们在下面使用OpenAI。</p>
+</article><article lang="en" class="en"><small>§05　ORIGINAL</small><h3>Select a LLM</h3>
+<p>First we <a href="https://python.langchain.com/docs/how_to/chat_models_universal_init/">initialize our LLM</a>. Any model supporting <a href="https://python.langchain.com/docs/integrations/chat/#featured-providers">tool-calling</a> should work. We use OpenAI below.</p>
+</article></div></section><section id="c6"><details open><summary>§06　python · 3 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;openai:gpt-4.1&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c7"><div class="pair"><article class="zh"><small>§07　中文译文</small><h3>配置数据库</h3>
+<p>我们将为本教程创建一个 SQLite 数据库。 SQLite 是一个轻量级数据库，易于设置和使用。我们将加载 <code>chinook</code> 数据库，这是代表数字媒体商店的示例数据库。
+查找有关数据库<a href="https://www.sqlitetutorial.net/sqlite-sample-database/">这里</a>的更多信息。</p>
+<p>为了方便起见，我们将数据库 (<code>Chinook.db</code>) 托管在公共 GCS 存储桶上。</p>
+</article><article lang="en" class="en"><small>§07　ORIGINAL</small><h3>Configure the database</h3>
+<p>We will be creating a SQLite database for this tutorial. SQLite is a lightweight database that is easy to set up and use. We will be loading the <code>chinook</code> database, which is a sample database that represents a digital media store.
+Find more information about the database <a href="https://www.sqlitetutorial.net/sqlite-sample-database/">here</a>.</p>
+<p>For convenience, we have hosted the database (<code>Chinook.db</code>) on a public GCS bucket.</p>
+</article></div></section><section id="c8"><details open><summary>§08　python · 14 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://storage.googleapis.com/benchmarks-artifacts/chinook/Chinook.db&quot;</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
+    <span class="c1"># Open a local file in binary write mode</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;Chinook.db&quot;</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+        <span class="c1"># Write the content of the response (the file) to the local file</span>
+        <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;File downloaded and saved as Chinook.db&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Failed to download the file. Status code: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c9"><div class="pair"><article class="zh"><small>§09　中文译文</small><p>我们将使用 <code>langchain_community</code> 包中提供的方便的 SQL 数据库包装器来与数据库交互。包装器提供了一个简单的接口来执行 SQL 查询并获取结果：</p>
+</article><article lang="en" class="en"><small>§09　ORIGINAL</small><p>We will use a handy SQL database wrapper available in the <code>langchain_community</code> package to interact with the database. The wrapper provides a simple interface to execute SQL queries and fetch results:</p>
+</article></div></section><section id="c10"><details open><summary>§10　python · 7 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_community.utilities</span><span class="w"> </span><span class="kn">import</span> <span class="n">SQLDatabase</span>
+
+<span class="n">db</span> <span class="o">=</span> <span class="n">SQLDatabase</span><span class="o">.</span><span class="n">from_uri</span><span class="p">(</span><span class="s2">&quot;sqlite:///Chinook.db&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dialect: </span><span class="si">{</span><span class="n">db</span><span class="o">.</span><span class="n">dialect</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Available tables: </span><span class="si">{</span><span class="n">db</span><span class="o">.</span><span class="n">get_usable_table_names</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Sample output: </span><span class="si">{</span><span class="n">db</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">&quot;SELECT * FROM Artist LIMIT 5;&quot;</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</code></pre></details></section><section id="c11"><div class="pair"><article class="zh"><small>§11　中文译文</small><p><strong>输出：</strong></p>
+</article><article lang="en" class="en"><small>§11　ORIGINAL</small><p><strong>Output:</strong></p>
+</article></div></section><section id="c12"><details open><summary>§12　text · 3 行</summary><pre class="src"><code>Dialect: sqlite
+Available tables: [&#39;Album&#39;, &#39;Artist&#39;, &#39;Customer&#39;, &#39;Employee&#39;, &#39;Genre&#39;, &#39;Invoice&#39;, &#39;InvoiceLine&#39;, &#39;MediaType&#39;, &#39;Playlist&#39;, &#39;PlaylistTrack&#39;, &#39;Track&#39;]
+Sample output: [(1, &#39;AC/DC&#39;), (2, &#39;Accept&#39;), (3, &#39;Aerosmith&#39;), (4, &#39;Alanis Morissette&#39;), (5, &#39;Alice In Chains&#39;)]
+</code></pre></details></section><section id="c13"><div class="pair"><article class="zh"><small>§13　中文译文</small><h3>数据库交互工具</h3>
+<p><code>langchain-community</code>实现了一些与<code>SQLDatabase</code>交互的内置工具，包括列出表、读取表模式以及检查和运行查询的工具：</p>
+</article><article lang="en" class="en"><small>§13　ORIGINAL</small><h3>Tools for database interactions</h3>
+<p><code>langchain-community</code> implements some built-in tools for interacting with our <code>SQLDatabase</code>, including tools for listing tables, reading table schemas, and checking and running queries:</p>
+</article></div></section><section id="c14"><details open><summary>§14　python · 8 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_community.agent_toolkits</span><span class="w"> </span><span class="kn">import</span> <span class="n">SQLDatabaseToolkit</span>
+
+<span class="n">toolkit</span> <span class="o">=</span> <span class="n">SQLDatabaseToolkit</span><span class="p">(</span><span class="n">db</span><span class="o">=</span><span class="n">db</span><span class="p">,</span> <span class="n">llm</span><span class="o">=</span><span class="n">llm</span><span class="p">)</span>
+
+<span class="n">tools</span> <span class="o">=</span> <span class="n">toolkit</span><span class="o">.</span><span class="n">get_tools</span><span class="p">()</span>
+
+<span class="k">for</span> <span class="n">tool</span> <span class="ow">in</span> <span class="n">tools</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">tool</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">tool</span><span class="o">.</span><span class="n">description</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c15"><div class="pair"><article class="zh"><small>§15　中文译文</small><p><strong>输出：</strong></p>
+</article><article lang="en" class="en"><small>§15　ORIGINAL</small><p><strong>Output:</strong></p>
+</article></div></section><section id="c16"><details open><summary>§16　text · 7 行</summary><pre class="src"><code>sql_db_query: Input to this tool is a detailed and correct SQL query, output is a result from the database. If the query is not correct, an error message will be returned. If an error is returned, rewrite the query, check the query, and try again. If you encounter an issue with Unknown column &#39;xxxx&#39; in &#39;field list&#39;, use sql_db_schema to query the correct table fields.
+
+sql_db_schema: Input to this tool is a comma-separated list of tables, output is the schema and sample rows for those tables. Be sure that the tables actually exist by calling sql_db_list_tables first! Example Input: table1, table2, table3
+
+sql_db_list_tables: Input is an empty string, output is a comma-separated list of tables in the database.
+
+sql_db_query_checker: Use this tool to double check if your query is correct before executing it. Always use this tool before executing a query with sql_db_query!
+</code></pre></details></section><section id="c17"><div class="pair"><article class="zh"><small>§17　中文译文</small><h2>2. 使用预构建的智能体</h2>
+<p>有了这些工具，我们就可以用一行代码初始化一个预构建的智能体。为了定制我们的智能体行为，我们编写了一个描述性的系统提示。</p>
+</article><article lang="en" class="en"><small>§17　ORIGINAL</small><h2>2. Using a prebuilt agent</h2>
+<p>Given these tools, we can initialize a pre-built agent in a single line. To customize our agents behavior, we write a descriptive system prompt.</p>
+</article></div></section><section id="c18"><details open><summary>§18　python · 33 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.prebuilt</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_react_agent</span>
+
+<span class="n">system_prompt</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">You are an agent designed to interact with a SQL database.</span>
+<span class="s2">Given an input question, create a syntactically correct </span><span class="si">{dialect}</span><span class="s2"> query to run,</span>
+<span class="s2">then look at the results of the query and return the answer. Unless the user</span>
+<span class="s2">specifies a specific number of examples they wish to obtain, always limit your</span>
+<span class="s2">query to at most </span><span class="si">{top_k}</span><span class="s2"> results.</span>
+
+<span class="s2">You can order the results by a relevant column to return the most interesting</span>
+<span class="s2">examples in the database. Never query for all the columns from a specific table,</span>
+<span class="s2">only ask for the relevant columns given the question.</span>
+
+<span class="s2">You MUST double check your query before executing it. If you get an error while</span>
+<span class="s2">executing a query, rewrite the query and try again.</span>
+
+<span class="s2">DO NOT make any DML statements (INSERT, UPDATE, DELETE, DROP etc.) to the</span>
+<span class="s2">database.</span>
+
+<span class="s2">To start you should ALWAYS look at the tables in the database to see what you</span>
+<span class="s2">can query. Do NOT skip this step.</span>
+
+<span class="s2">Then you should query the schema of the most relevant tables.</span>
+<span class="s2">&quot;&quot;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+    <span class="n">dialect</span><span class="o">=</span><span class="n">db</span><span class="o">.</span><span class="n">dialect</span><span class="p">,</span>
+    <span class="n">top_k</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">agent</span> <span class="o">=</span> <span class="n">create_react_agent</span><span class="p">(</span>
+    <span class="n">llm</span><span class="p">,</span>
+    <span class="n">tools</span><span class="p">,</span>
+    <span class="n">prompt</span><span class="o">=</span><span class="n">system_prompt</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></details></section><section id="c19"><div class="pair"><article class="zh"><small>§19　中文译文</small><p><strong>note</strong></p>
+<p>该系统提示包括许多指令，例如始终在其他工具之前或之后运行特定工具。在<a href="#c24">下一节</a>中，我们将通过图的结构强制执行这些行为，为我们提供更大程度的控制并允许我们简化提示。</p>
+<p>让我们在示例查询上运行此 智能体并观察其行为：</p>
+</article><article lang="en" class="en"><small>§19　ORIGINAL</small><p><strong>note</strong></p>
+<p>This system prompt includes a number of instructions, such as always running specific tools before or after others. In the <a href="#c24">next section</a>, we will enforce these behaviors through the graph's structure, providing us a greater degree of control and allowing us to simplify the prompt.</p>
+<p>Let's run this agent on a sample query and observe its behavior:</p>
+</article></div></section><section id="c20"><details open><summary>§20　python · 7 行</summary><pre class="src"><code><span class="n">question</span> <span class="o">=</span> <span class="s2">&quot;Which genre on average has the longest tracks?&quot;</span>
+
+<span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">agent</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">question</span><span class="p">}]},</span>
+    <span class="n">stream_mode</span><span class="o">=</span><span class="s2">&quot;values&quot;</span><span class="p">,</span>
+<span class="p">):</span>
+    <span class="n">step</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">pretty_print</span><span class="p">()</span>
+</code></pre></details></section><section id="c21"><div class="pair"><article class="zh"><small>§21　中文译文</small><p><strong>输出：</strong></p>
+</article><article lang="en" class="en"><small>§21　ORIGINAL</small><p><strong>Output:</strong></p>
+</article></div></section><section id="c22"><details open><summary>§22　text · 100 行</summary><pre class="src"><code>================================ Human Message =================================
+
+Which genre on average has the longest tracks?
+================================== Ai Message ==================================
+Tool Calls:
+  sql_db_list_tables (call_d8lCgywSroCgpVl558nmXKwA)
+ Call ID: call_d8lCgywSroCgpVl558nmXKwA
+  Args:
+================================= Tool Message =================================
+Name: sql_db_list_tables
+
+Album, Artist, Customer, Employee, Genre, Invoice, InvoiceLine, MediaType, Playlist, PlaylistTrack, Track
+================================== Ai Message ==================================
+Tool Calls:
+  sql_db_schema (call_nNf6IIUcwMYLIkE0l6uWkZHe)
+ Call ID: call_nNf6IIUcwMYLIkE0l6uWkZHe
+  Args:
+    table_names: Genre, Track
+================================= Tool Message =================================
+Name: sql_db_schema
+
+
+CREATE TABLE &quot;Genre&quot; (
+    &quot;GenreId&quot; INTEGER NOT NULL, 
+    &quot;Name&quot; NVARCHAR(120), 
+    PRIMARY KEY (&quot;GenreId&quot;)
+)
+
+/*
+3 rows from Genre table:
+GenreId Name
+1   Rock
+2   Jazz
+3   Metal
+*/
+
+
+CREATE TABLE &quot;Track&quot; (
+    &quot;TrackId&quot; INTEGER NOT NULL, 
+    &quot;Name&quot; NVARCHAR(200) NOT NULL, 
+    &quot;AlbumId&quot; INTEGER, 
+    &quot;MediaTypeId&quot; INTEGER NOT NULL, 
+    &quot;GenreId&quot; INTEGER, 
+    &quot;Composer&quot; NVARCHAR(220), 
+    &quot;Milliseconds&quot; INTEGER NOT NULL, 
+    &quot;Bytes&quot; INTEGER, 
+    &quot;UnitPrice&quot; NUMERIC(10, 2) NOT NULL, 
+    PRIMARY KEY (&quot;TrackId&quot;), 
+    FOREIGN KEY(&quot;MediaTypeId&quot;) REFERENCES &quot;MediaType&quot; (&quot;MediaTypeId&quot;), 
+    FOREIGN KEY(&quot;GenreId&quot;) REFERENCES &quot;Genre&quot; (&quot;GenreId&quot;), 
+    FOREIGN KEY(&quot;AlbumId&quot;) REFERENCES &quot;Album&quot; (&quot;AlbumId&quot;)
+)
+
+/*
+3 rows from Track table:
+TrackId Name    AlbumId MediaTypeId GenreId Composer    Milliseconds    Bytes   UnitPrice
+1   For Those About To Rock (We Salute You) 1   1   1   Angus Young, Malcolm Young, Brian Johnson   343719  11170334    0.99
+2   Balls to the Wall   2   2   1   None    342562  5510424 0.99
+3   Fast As a Shark 3   2   1   F. Baltes, S. Kaufman, U. Dirkscneider &amp; W. Hoffman 230619  3990994 0.99
+*/
+================================== Ai Message ==================================
+Tool Calls:
+  sql_db_query_checker (call_urTRmtiGtTxkwHtscec7Fd2K)
+ Call ID: call_urTRmtiGtTxkwHtscec7Fd2K
+  Args:
+    query: SELECT Genre.Name, AVG(Track.Milliseconds) AS AvgMilliseconds
+FROM Track
+JOIN Genre ON Track.GenreId = Genre.GenreId
+GROUP BY Genre.Name
+ORDER BY AvgMilliseconds DESC
+LIMIT 1;
+================================= Tool Message =================================
+Name: sql_db_query_checker
+
+\`\`\`sql
+SELECT Genre.Name, AVG(Track.Milliseconds) AS AvgMilliseconds
+FROM Track
+JOIN Genre ON Track.GenreId = Genre.GenreId
+GROUP BY Genre.Name
+ORDER BY AvgMilliseconds DESC
+LIMIT 1;
+\`\`\`
+================================== Ai Message ==================================
+Tool Calls:
+  sql_db_query (call_RNMqyUEMv0rvy0UxSwrXY2AV)
+ Call ID: call_RNMqyUEMv0rvy0UxSwrXY2AV
+  Args:
+    query: SELECT Genre.Name, AVG(Track.Milliseconds) AS AvgMilliseconds
+FROM Track
+JOIN Genre ON Track.GenreId = Genre.GenreId
+GROUP BY Genre.Name
+ORDER BY AvgMilliseconds DESC
+LIMIT 1;
+================================= Tool Message =================================
+Name: sql_db_query
+
+[(&#39;Sci Fi &amp; Fantasy&#39;, 2911783.0384615385)]
+================================== Ai Message ==================================
+
+The genre with the longest average track length is &quot;Sci Fi &amp; Fantasy,&quot; with an average duration of about 2,911,783 milliseconds (approximately 48.5 minutes) per track.
+</code></pre></details></section><section id="c23"><div class="pair"><article class="zh"><small>§23　中文译文</small><p>这工作得很好：智能体正确列出了表，获取了模式，编写了查询，检查了查询，然后运行它以通知其最终响应。</p>
+<p><strong>tip</strong></p>
+<p>你可以检查上述运行的各个方面，包括采取的步骤、调用的工具、大语言模型看到的提示以及<a href="https://smith.langchain.com/public/bd594960-73e3-474b-b6f2-db039d7c713a/r">LangSmith踪迹</a>中的更多信息。</p>
+</article><article lang="en" class="en"><small>§23　ORIGINAL</small><p>This worked well enough: the agent correctly listed the tables, obtained the schemas, wrote a query, checked the query, and ran it to inform its final response.</p>
+<p><strong>tip</strong></p>
+<p>You can inspect all aspects of the above run, including steps taken, tools invoked, what prompts were seen by the LLM, and more in the <a href="https://smith.langchain.com/public/bd594960-73e3-474b-b6f2-db039d7c713a/r">LangSmith trace</a>.</p>
+</article></div></section><section id="c24"><div class="pair"><article class="zh"><small>§24　中文译文</small><h2>3. 自定义智能体</h2>
+<p>预构建的智能体让我们可以快速入门，但在每一步中，智能体都可以访问全套工具。上面，我们依靠系统提示来约束其行为，例如，我们指示 智能体始终从“列表表”工具开始，并始终在执行查询之前运行查询检查器工具。</p>
+<p>我们可以通过定制智能体来对LangGraph实施更高程度的控制。下面，我们实现了一个简单的 ReAct-智能体设置，其中包含用于特定工具调用的专用节点。我们将使用与预构建的智能体相同的 <a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/concepts/low_level.md#state">状态</a>。</p>
+<p>我们构建专用节点的步骤如下：</p>
+<ul>
+<li>列出数据库表</li>
+<li>调用获取表结构的工具</li>
+<li>生成查询</li>
+<li>检查查询</li>
+</ul>
+<p>将这些步骤放在专用节点中，可以让我们 (1) 在需要时强制调用工具，以及 (2) 自定义与每个步骤相关的提示。</p>
+</article><article lang="en" class="en"><small>§24　ORIGINAL</small><h2>3. Customizing the agent</h2>
+<p>The prebuilt agent lets us get started quickly, but at each step the agent has access to the full set of tools. Above, we relied on the system prompt to constrain its behavior— for example, we instructed the agent to always start with the &quot;list tables&quot; tool, and to always run a query-checker tool before executing the query.</p>
+<p>We can enforce a higher degree of control in LangGraph by customizing the agent. Below, we implement a simple ReAct-agent setup, with dedicated nodes for specific tool-calls. We will use the same <a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/concepts/low_level.md#state">state</a> as the pre-built agent.</p>
+<p>We construct dedicated nodes for the following steps:</p>
+<ul>
+<li>Listing DB tables</li>
+<li>Calling the &quot;get schema&quot; tool</li>
+<li>Generating a query</li>
+<li>Checking the query</li>
+</ul>
+<p>Putting these steps in dedicated nodes lets us (1) force tool-calls when needed, and (2) customize the prompts associated with each step.</p>
+</article></div></section><section id="c25"><details open><summary>§25　python · 105 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.messages</span><span class="w"> </span><span class="kn">import</span> <span class="n">AIMessage</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.runnables</span><span class="w"> </span><span class="kn">import</span> <span class="n">RunnableConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.graph</span><span class="w"> </span><span class="kn">import</span> <span class="n">END</span><span class="p">,</span> <span class="n">START</span><span class="p">,</span> <span class="n">MessagesState</span><span class="p">,</span> <span class="n">StateGraph</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.prebuilt</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolNode</span>
+
+
+<span class="n">get_schema_tool</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">tool</span> <span class="k">for</span> <span class="n">tool</span> <span class="ow">in</span> <span class="n">tools</span> <span class="k">if</span> <span class="n">tool</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;sql_db_schema&quot;</span><span class="p">)</span>
+<span class="n">get_schema_node</span> <span class="o">=</span> <span class="n">ToolNode</span><span class="p">([</span><span class="n">get_schema_tool</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;get_schema&quot;</span><span class="p">)</span>
+
+<span class="n">run_query_tool</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">tool</span> <span class="k">for</span> <span class="n">tool</span> <span class="ow">in</span> <span class="n">tools</span> <span class="k">if</span> <span class="n">tool</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;sql_db_query&quot;</span><span class="p">)</span>
+<span class="n">run_query_node</span> <span class="o">=</span> <span class="n">ToolNode</span><span class="p">([</span><span class="n">run_query_tool</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;run_query&quot;</span><span class="p">)</span>
+
+
+<span class="c1"># Example: create a predetermined tool call</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">list_tables</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">MessagesState</span><span class="p">):</span>
+    <span class="n">tool_call</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;sql_db_list_tables&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;args&quot;</span><span class="p">:</span> <span class="p">{},</span>
+        <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;abc123&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;tool_call&quot;</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">tool_call_message</span> <span class="o">=</span> <span class="n">AIMessage</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">tool_calls</span><span class="o">=</span><span class="p">[</span><span class="n">tool_call</span><span class="p">])</span>
+
+    <span class="n">list_tables_tool</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">tool</span> <span class="k">for</span> <span class="n">tool</span> <span class="ow">in</span> <span class="n">tools</span> <span class="k">if</span> <span class="n">tool</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;sql_db_list_tables&quot;</span><span class="p">)</span>
+    <span class="n">tool_message</span> <span class="o">=</span> <span class="n">list_tables_tool</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">tool_call</span><span class="p">)</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">AIMessage</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Available tables: </span><span class="si">{</span><span class="n">tool_message</span><span class="o">.</span><span class="n">content</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">tool_call_message</span><span class="p">,</span> <span class="n">tool_message</span><span class="p">,</span> <span class="n">response</span><span class="p">]}</span>
+
+
+<span class="c1"># Example: force a model to create a tool call</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">call_get_schema</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">MessagesState</span><span class="p">):</span>
+    <span class="c1"># Note that LangChain enforces that all models accept `tool_choice=&quot;any&quot;`</span>
+    <span class="c1"># as well as `tool_choice=&lt;string name of tool&gt;`.</span>
+    <span class="n">llm_with_tools</span> <span class="o">=</span> <span class="n">llm</span><span class="o">.</span><span class="n">bind_tools</span><span class="p">([</span><span class="n">get_schema_tool</span><span class="p">],</span> <span class="n">tool_choice</span><span class="o">=</span><span class="s2">&quot;any&quot;</span><span class="p">)</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">llm_with_tools</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">])</span>
+
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">response</span><span class="p">]}</span>
+
+
+<span class="n">generate_query_system_prompt</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">You are an agent designed to interact with a SQL database.</span>
+<span class="s2">Given an input question, create a syntactically correct </span><span class="si">{dialect}</span><span class="s2"> query to run,</span>
+<span class="s2">then look at the results of the query and return the answer. Unless the user</span>
+<span class="s2">specifies a specific number of examples they wish to obtain, always limit your</span>
+<span class="s2">query to at most </span><span class="si">{top_k}</span><span class="s2"> results.</span>
+
+<span class="s2">You can order the results by a relevant column to return the most interesting</span>
+<span class="s2">examples in the database. Never query for all the columns from a specific table,</span>
+<span class="s2">only ask for the relevant columns given the question.</span>
+
+<span class="s2">DO NOT make any DML statements (INSERT, UPDATE, DELETE, DROP etc.) to the database.</span>
+<span class="s2">&quot;&quot;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+    <span class="n">dialect</span><span class="o">=</span><span class="n">db</span><span class="o">.</span><span class="n">dialect</span><span class="p">,</span>
+    <span class="n">top_k</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_query</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">MessagesState</span><span class="p">):</span>
+    <span class="n">system_message</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">generate_query_system_prompt</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="c1"># We do not force a tool call here, to allow the model to</span>
+    <span class="c1"># respond naturally when it obtains the solution.</span>
+    <span class="n">llm_with_tools</span> <span class="o">=</span> <span class="n">llm</span><span class="o">.</span><span class="n">bind_tools</span><span class="p">([</span><span class="n">run_query_tool</span><span class="p">])</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">llm_with_tools</span><span class="o">.</span><span class="n">invoke</span><span class="p">([</span><span class="n">system_message</span><span class="p">]</span> <span class="o">+</span> <span class="n">state</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">])</span>
+
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">response</span><span class="p">]}</span>
+
+
+<span class="n">check_query_system_prompt</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">You are a SQL expert with a strong attention to detail.</span>
+<span class="s2">Double check the </span><span class="si">{dialect}</span><span class="s2"> query for common mistakes, including:</span>
+<span class="s2">- Using NOT IN with NULL values</span>
+<span class="s2">- Using UNION when UNION ALL should have been used</span>
+<span class="s2">- Using BETWEEN for exclusive ranges</span>
+<span class="s2">- Data type mismatch in predicates</span>
+<span class="s2">- Properly quoting identifiers</span>
+<span class="s2">- Using the correct number of arguments for functions</span>
+<span class="s2">- Casting to the correct data type</span>
+<span class="s2">- Using the proper columns for joins</span>
+
+<span class="s2">If there are any of the above mistakes, rewrite the query. If there are no mistakes,</span>
+<span class="s2">just reproduce the original query.</span>
+
+<span class="s2">You will call the appropriate tool to execute the query after running this check.</span>
+<span class="s2">&quot;&quot;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">dialect</span><span class="o">=</span><span class="n">db</span><span class="o">.</span><span class="n">dialect</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">check_query</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">MessagesState</span><span class="p">):</span>
+    <span class="n">system_message</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">check_query_system_prompt</span><span class="p">,</span>
+    <span class="p">}</span>
+
+    <span class="c1"># Generate an artificial user message to check</span>
+    <span class="n">tool_call</span> <span class="o">=</span> <span class="n">state</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">tool_calls</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">user_message</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">tool_call</span><span class="p">[</span><span class="s2">&quot;args&quot;</span><span class="p">][</span><span class="s2">&quot;query&quot;</span><span class="p">]}</span>
+    <span class="n">llm_with_tools</span> <span class="o">=</span> <span class="n">llm</span><span class="o">.</span><span class="n">bind_tools</span><span class="p">([</span><span class="n">run_query_tool</span><span class="p">],</span> <span class="n">tool_choice</span><span class="o">=</span><span class="s2">&quot;any&quot;</span><span class="p">)</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">llm_with_tools</span><span class="o">.</span><span class="n">invoke</span><span class="p">([</span><span class="n">system_message</span><span class="p">,</span> <span class="n">user_message</span><span class="p">])</span>
+    <span class="n">response</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="n">state</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">id</span>
+
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">response</span><span class="p">]}</span>
+</code></pre></details></section><section id="c26"><div class="pair"><article class="zh"><small>§26　中文译文</small><p>最后，我们使用 Graph API 将这些步骤组装到工作流中。我们在查询生成步骤定义一个 <a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/concepts/low_level.md#conditional-edges">条件边</a> ，如果生成查询，它将路由到查询检查器，或者如果不存在工具调用，则结束，以便大语言模型已传递对查询的响应。</p>
+</article><article lang="en" class="en"><small>§26　ORIGINAL</small><p>Finally, we assemble these steps into a workflow using the Graph API. We define a <a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/concepts/low_level.md#conditional-edges">conditional edge</a> at the query generation step that will route to the query checker if a query is generated, or end if there are no tool calls present, such that the LLM has delivered a response to the query.</p>
+</article></div></section><section id="c27"><details open><summary>§27　python · 29 行</summary><pre class="src"><code><span class="k">def</span><span class="w"> </span><span class="nf">should_continue</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">MessagesState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Literal</span><span class="p">[</span><span class="n">END</span><span class="p">,</span> <span class="s2">&quot;check_query&quot;</span><span class="p">]:</span>
+    <span class="n">messages</span> <span class="o">=</span> <span class="n">state</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">]</span>
+    <span class="n">last_message</span> <span class="o">=</span> <span class="n">messages</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">last_message</span><span class="o">.</span><span class="n">tool_calls</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">END</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;check_query&quot;</span>
+
+
+<span class="n">builder</span> <span class="o">=</span> <span class="n">StateGraph</span><span class="p">(</span><span class="n">MessagesState</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">list_tables</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">call_get_schema</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">get_schema_node</span><span class="p">,</span> <span class="s2">&quot;get_schema&quot;</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">generate_query</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">check_query</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">run_query_node</span><span class="p">,</span> <span class="s2">&quot;run_query&quot;</span><span class="p">)</span>
+
+<span class="n">builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">START</span><span class="p">,</span> <span class="s2">&quot;list_tables&quot;</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="s2">&quot;list_tables&quot;</span><span class="p">,</span> <span class="s2">&quot;call_get_schema&quot;</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="s2">&quot;call_get_schema&quot;</span><span class="p">,</span> <span class="s2">&quot;get_schema&quot;</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="s2">&quot;get_schema&quot;</span><span class="p">,</span> <span class="s2">&quot;generate_query&quot;</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_conditional_edges</span><span class="p">(</span>
+    <span class="s2">&quot;generate_query&quot;</span><span class="p">,</span>
+    <span class="n">should_continue</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="s2">&quot;check_query&quot;</span><span class="p">,</span> <span class="s2">&quot;run_query&quot;</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="s2">&quot;run_query&quot;</span><span class="p">,</span> <span class="s2">&quot;generate_query&quot;</span><span class="p">)</span>
+
+<span class="n">agent</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">compile</span><span class="p">()</span>
+</code></pre></details></section><section id="c28"><div class="pair"><article class="zh"><small>§28　中文译文</small><p>我们将应用程序可视化如下：</p>
+</article><article lang="en" class="en"><small>§28　ORIGINAL</small><p>We visualize the application below:</p>
+</article></div></section><section id="c29"><details open><summary>§29　python · 4 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span><span class="p">,</span> <span class="n">display</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.runnables.graph</span><span class="w"> </span><span class="kn">import</span> <span class="n">CurveStyle</span><span class="p">,</span> <span class="n">MermaidDrawMethod</span><span class="p">,</span> <span class="n">NodeStyles</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">Image</span><span class="p">(</span><span class="n">agent</span><span class="o">.</span><span class="n">get_graph</span><span class="p">()</span><span class="o">.</span><span class="n">draw_mermaid_png</span><span class="p">()))</span>
+</code></pre></details></section><section id="c30"><div class="pair"><article class="zh"><small>§30　中文译文</small><p><img src="data:image/png;base64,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" alt="Graph" /></p>
+<p><strong>注意：</strong> 当你运行此代码时，它将生成并显示 SQL 智能体图的可视化表示，显示不同节点之间的流（list_tables → call_get_schema → get_schema → generate_query → check_query → run_query）。</p>
+<p>我们现在可以像以前一样调用该图：</p>
+</article><article lang="en" class="en"><small>§30　ORIGINAL</small><p><img src="data:image/png;base64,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" alt="Graph" /></p>
+<p><strong>Note:</strong> When you run this code, it will generate and display a visual representation of the SQL agent graph showing the flow between the different nodes (list_tables → call_get_schema → get_schema → generate_query → check_query → run_query).</p>
+<p>We can now invoke the graph exactly as before:</p>
+</article></div></section><section id="c31"><details open><summary>§31　python · 7 行</summary><pre class="src"><code><span class="n">question</span> <span class="o">=</span> <span class="s2">&quot;Which genre on average has the longest tracks?&quot;</span>
+
+<span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">agent</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">question</span><span class="p">}]},</span>
+    <span class="n">stream_mode</span><span class="o">=</span><span class="s2">&quot;values&quot;</span><span class="p">,</span>
+<span class="p">):</span>
+    <span class="n">step</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">pretty_print</span><span class="p">()</span>
+</code></pre></details></section><section id="c32"><div class="pair"><article class="zh"><small>§32　中文译文</small><p><strong>输出：</strong></p>
+</article><article lang="en" class="en"><small>§32　ORIGINAL</small><p><strong>Output:</strong></p>
+</article></div></section><section id="c33"><details open><summary>§33　text · 83 行</summary><pre class="src"><code>================================ Human Message =================================
+
+Which genre on average has the longest tracks?
+================================== Ai Message ==================================
+
+Available tables: Album, Artist, Customer, Employee, Genre, Invoice, InvoiceLine, MediaType, Playlist, PlaylistTrack, Track
+================================== Ai Message ==================================
+Tool Calls:
+  sql_db_schema (call_qxKtYiHgf93AiTDin9ez5wFp)
+ Call ID: call_qxKtYiHgf93AiTDin9ez5wFp
+  Args:
+    table_names: Genre,Track
+================================= Tool Message =================================
+Name: sql_db_schema
+
+
+CREATE TABLE &quot;Genre&quot; (
+    &quot;GenreId&quot; INTEGER NOT NULL, 
+    &quot;Name&quot; NVARCHAR(120), 
+    PRIMARY KEY (&quot;GenreId&quot;)
+)
+
+/*
+3 rows from Genre table:
+GenreId Name
+1   Rock
+2   Jazz
+3   Metal
+*/
+
+
+CREATE TABLE &quot;Track&quot; (
+    &quot;TrackId&quot; INTEGER NOT NULL, 
+    &quot;Name&quot; NVARCHAR(200) NOT NULL, 
+    &quot;AlbumId&quot; INTEGER, 
+    &quot;MediaTypeId&quot; INTEGER NOT NULL, 
+    &quot;GenreId&quot; INTEGER, 
+    &quot;Composer&quot; NVARCHAR(220), 
+    &quot;Milliseconds&quot; INTEGER NOT NULL, 
+    &quot;Bytes&quot; INTEGER, 
+    &quot;UnitPrice&quot; NUMERIC(10, 2) NOT NULL, 
+    PRIMARY KEY (&quot;TrackId&quot;), 
+    FOREIGN KEY(&quot;MediaTypeId&quot;) REFERENCES &quot;MediaType&quot; (&quot;MediaTypeId&quot;), 
+    FOREIGN KEY(&quot;GenreId&quot;) REFERENCES &quot;Genre&quot; (&quot;GenreId&quot;), 
+    FOREIGN KEY(&quot;AlbumId&quot;) REFERENCES &quot;Album&quot; (&quot;AlbumId&quot;)
+)
+
+/*
+3 rows from Track table:
+TrackId Name    AlbumId MediaTypeId GenreId Composer    Milliseconds    Bytes   UnitPrice
+1   For Those About To Rock (We Salute You) 1   1   1   Angus Young, Malcolm Young, Brian Johnson   343719  11170334    0.99
+2   Balls to the Wall   2   2   1   None    342562  5510424 0.99
+3   Fast As a Shark 3   2   1   F. Baltes, S. Kaufman, U. Dirkscneider &amp; W. Hoffman 230619  3990994 0.99
+*/
+================================== Ai Message ==================================
+Tool Calls:
+  sql_db_query (call_RPN3GABMfb6DTaFTLlwnZxVN)
+ Call ID: call_RPN3GABMfb6DTaFTLlwnZxVN
+  Args:
+    query: SELECT Genre.Name, AVG(Track.Milliseconds) AS AvgTrackLength
+FROM Track
+JOIN Genre ON Track.GenreId = Genre.GenreId
+GROUP BY Genre.GenreId
+ORDER BY AvgTrackLength DESC
+LIMIT 1;
+================================== Ai Message ==================================
+Tool Calls:
+  sql_db_query (call_PR4s8ymiF3ZQLaoZADXtdqcl)
+ Call ID: call_PR4s8ymiF3ZQLaoZADXtdqcl
+  Args:
+    query: SELECT Genre.Name, AVG(Track.Milliseconds) AS AvgTrackLength
+FROM Track
+JOIN Genre ON Track.GenreId = Genre.GenreId
+GROUP BY Genre.GenreId
+ORDER BY AvgTrackLength DESC
+LIMIT 1;
+================================= Tool Message =================================
+Name: sql_db_query
+
+[(&#39;Sci Fi &amp; Fantasy&#39;, 2911783.0384615385)]
+================================== Ai Message ==================================
+
+The genre with the longest tracks on average is &quot;Sci Fi &amp; Fantasy,&quot; with an average track length of approximately 2,911,783 milliseconds.
+</code></pre></details></section><section id="c34"><div class="pair"><article class="zh"><small>§34　中文译文</small><p><strong>tip</strong></p>
+<p>上述运行请参见<a href="https://smith.langchain.com/public/94b8c9ac-12f7-4692-8706-836a1f30f1ea/r">LangSmith踪迹</a>。</p>
+</article><article lang="en" class="en"><small>§34　ORIGINAL</small><p><strong>tip</strong></p>
+<p>See <a href="https://smith.langchain.com/public/94b8c9ac-12f7-4692-8706-836a1f30f1ea/r">LangSmith trace</a> for the above run.</p>
+</article></div></section><section id="c35"><div class="pair"><article class="zh"><small>§35　中文译文</small><h2>后续步骤</h2>
+<p>查看 <a href="https://docs.smith.langchain.com/evaluation/how_to_guides/langgraph">本指南</a> 来评估 LangGraph 应用程序，包括使用 LangSmith 的 SQL 智能体。</p>
+</article><article lang="en" class="en"><small>§35　ORIGINAL</small><h2>Next steps</h2>
+<p>Check out <a href="https://docs.smith.langchain.com/evaluation/how_to_guides/langgraph">this guide</a> for evaluating LangGraph applications, including SQL agents like this one, using LangSmith.</p>
+</article></div></section><section id="c36"><h2>注释、提示词和输出对照</h2><details class="terms"><summary>图中标注与图意 · 1 张</summary>
+<p><b>output.png</b>　列出表 → 请求读取表结构 → 获取表结构 → 生成查询。若需要执行，先检查查询，再运行查询，结果回到生成节点。生成节点也可以直接结束。</p>
+</details><details class="terms"><summary>示例 3 · 4 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L8 · 注</td><td lang="en">Open a local file in binary write mode</td><td>以二进制写入模式打开本地文件</td></tr>
+<tr><td>L10 · 注</td><td lang="en">Write the content of the response (the file) to the local file</td><td>将响应内容（文件）写入本地文件</td></tr>
+<tr><td>L12 · 文</td><td lang="en">File downloaded and saved as Chinook.db</td><td>文件下载并保存为 Chinook.db</td></tr>
+<tr><td>L14 · 文</td><td lang="en">Failed to download the file. Status code: {response.status_code}</td><td>下载文件失败。状态码：{response.status_code}</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 4 · 3 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L5 · 文</td><td lang="en">Dialect: {db.dialect}</td><td>方言：{db.dialect}</td></tr>
+<tr><td>L6 · 文</td><td lang="en">Available tables: {db.get_usable_table_names()}</td><td>可用表：{db.get_usable_table_names()}</td></tr>
+<tr><td>L7 · 文</td><td lang="en">Sample output: {db.run(&quot;SELECT * FROM Artist LIMIT 5;&quot;)}</td><td>示例输出：{db.run(&quot;SELECT * FROM Artist LIMIT 5;&quot;)}</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 5 · 3 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">Dialect: sqlite</td><td>方言：sqlite</td></tr>
+<tr><td>L2 · 出</td><td lang="en">Available tables: [&#x27;Album&#x27;, &#x27;Artist&#x27;, &#x27;Customer&#x27;, &#x27;Employee&#x27;, &#x27;Genre&#x27;, &#x27;Invoice&#x27;, &#x27;InvoiceLine&#x27;, &#x27;MediaType&#x27;, &#x27;Playlist&#x27;, &#x27;PlaylistTrack&#x27;, &#x27;Track&#x27;]</td><td>可用表：[&#x27;专辑&#x27;、&#x27;艺术家&#x27;、&#x27;客户&#x27;、&#x27;员工&#x27;、&#x27;流派&#x27;、&#x27;发票&#x27;、&#x27;InvoiceLine&#x27;、&#x27;MediaType&#x27;、&#x27;播放列表&#x27;、&#x27;PlaylistTrack&#x27;、&#x27;曲目&#x27;]</td></tr>
+<tr><td>L3 · 出</td><td lang="en">Sample output: [(1, &#x27;AC/DC&#x27;), (2, &#x27;Accept&#x27;), (3, &#x27;Aerosmith&#x27;), (4, &#x27;Alanis Morissette&#x27;), (5, &#x27;Alice In Chains&#x27;)]</td><td>示例输出：[(1, &#x27;AC/DC&#x27;), (2, &#x27;接受&#x27;), (3, &#x27;Aerosmith&#x27;), (4, &#x27;Alanis Morissette&#x27;), (5, &#x27;爱丽丝锁链&#x27;)]</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 7 · 4 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">sql_db_query: Input to this tool is a detailed and correct SQL query, output is a result from the database. If the query is not correct, an error message will be returned. If an error is returned, rewrite the query, check the query, and try again. If you encounter an issue with Unknown column &#x27;xxxx&#x27; in &#x27;field list&#x27;, use sql_db_schema to query the correct table fields.</td><td>sql_db_query：该工具的输入是详细且正确的SQL查询，输出是数据库的结果。如果查询不正确，将返回错误信息。如果返回错误，请重写查询，检查查询，然后重试。如果你遇到“字段列表”中未知列“xxxx”的问题，请使用 sql_db_schema 查询正确的表字段。</td></tr>
+<tr><td>L3 · 出</td><td lang="en">sql_db_schema: Input to this tool is a comma-separated list of tables, output is the schema and sample rows for those tables. Be sure that the tables actually exist by calling sql_db_list_tables first! Example Input: table1, table2, table3</td><td>sql_db_schema：此工具的输入是以逗号分隔的表列表，输出是这些表的架构和示例行。首先调用 sql_db_list_tables 确保表确实存在！输入示例：表 1、表 2、表 3</td></tr>
+<tr><td>L5 · 出</td><td lang="en">sql_db_list_tables: Input is an empty string, output is a comma-separated list of tables in the database.</td><td>sql_db_list_tables：输入是一个空字符串，输出是数据库中以逗号分隔的表列表。</td></tr>
+<tr><td>L7 · 出</td><td lang="en">sql_db_query_checker: Use this tool to double check if your query is correct before executing it. Always use this tool before executing a query with sql_db_query!</td><td>sql_db_query_checker：使用此工具在执行查询之前仔细检查它是否正确。在使用 sql_db_query 执行查询之前，请务必使用此工具！</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 8 · 14 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L3 · 文</td><td lang="en">You are an agent designed to interact with a SQL database.</td><td>你是一个旨在与 SQL 数据库交互的智能体。</td></tr>
+<tr><td>L3 · 文</td><td lang="en">Given an input question, create a syntactically correct {dialect} query to run,</td><td>给定一个输入问题，创建一个语法正确的 {dialect} 查询来运行，</td></tr>
+<tr><td>L3 · 文</td><td lang="en">then look at the results of the query and return the answer. Unless the user</td><td>然后查看查询结果并返回答案。除非用户</td></tr>
+<tr><td>L3 · 文</td><td lang="en">specifies a specific number of examples they wish to obtain, always limit your</td><td>指定他们希望获得的具体示例数量，始终限制你的</td></tr>
+<tr><td>L3 · 文</td><td lang="en">query to at most {top_k} results.</td><td>最多查询{top_k}个结果。</td></tr>
+<tr><td>L3 · 文</td><td lang="en">You can order the results by a relevant column to return the most interesting</td><td>你可以按相关列对结果进行排序以返回最有趣的结果</td></tr>
+<tr><td>L3 · 文</td><td lang="en">examples in the database. Never query for all the columns from a specific table,</td><td>数据库中的示例。切勿查询特定表中的所有列，</td></tr>
+<tr><td>L3 · 文</td><td lang="en">only ask for the relevant columns given the question.</td><td>仅询问给定问题的相关列。</td></tr>
+<tr><td>L3 · 文</td><td lang="en">You MUST double check your query before executing it. If you get an error while</td><td>在执行查询之前，你必须仔细检查你的查询。如果你在执行时遇到错误</td></tr>
+<tr><td>L3 · 文</td><td lang="en">executing a query, rewrite the query and try again.</td><td>执行查询，重写查询并重试。</td></tr>
+<tr><td>L3 · 文</td><td lang="en">DO NOT make any DML statements (INSERT, UPDATE, DELETE, DROP etc.) to the</td><td>不要对数据库执行任何 DML 语句（INSERT、UPDATE、DELETE、DROP 等）</td></tr>
+<tr><td>L3 · 文</td><td lang="en">To start you should ALWAYS look at the tables in the database to see what you</td><td>首先，你应该始终查看数据库中的表以了解你的信息</td></tr>
+<tr><td>L3 · 文</td><td lang="en">can query. Do NOT skip this step.</td><td>可以查询。不要跳过此步骤。</td></tr>
+<tr><td>L3 · 文</td><td lang="en">Then you should query the schema of the most relevant tables.</td><td>然后你应该查询最相关的表的架构。</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 9 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 文</td><td lang="en">Which genre on average has the longest tracks?</td><td>哪种流派的平均曲目最长？</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 10 · 72 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">Human Message</td><td>用户消息</td></tr>
+<tr><td>L3 · 出</td><td lang="en">Which genre on average has the longest tracks?</td><td>哪种流派的平均曲目最长？</td></tr>
+<tr><td>L4 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L5 · 出</td><td lang="en">Tool Calls:</td><td>工具调用</td></tr>
+<tr><td>L7 · 出</td><td lang="en">Call ID: call_d8lCgywSroCgpVl558nmXKwA</td><td>来电号码：call_d8lCgywSroCgpVl558nmXKwA</td></tr>
+<tr><td>L9 · 出</td><td lang="en">Tool Message</td><td>工具消息</td></tr>
+<tr><td>L10 · 出</td><td lang="en">Name: sql_db_list_tables</td><td>姓名：sql_db_list_tables</td></tr>
+<tr><td>L12 · 出</td><td lang="en">Album, Artist, Customer, Employee, Genre, Invoice, InvoiceLine, MediaType, Playlist, PlaylistTrack, Track</td><td>专辑、艺术家、客户、员工、流派、发票、InvoiceLine、MediaType、播放列表、PlaylistTrack、曲目</td></tr>
+<tr><td>L13 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L14 · 出</td><td lang="en">Tool Calls:</td><td>工具调用</td></tr>
+<tr><td>L16 · 出</td><td lang="en">Call ID: call_nNf6IIUcwMYLIkE0l6uWkZHe</td><td>来电号码：call_nNf6IIUcwMYLIkE0l6uWkZHe</td></tr>
+<tr><td>L18 · 出</td><td lang="en">table_names: Genre, Track</td><td>table_names：流派、曲目</td></tr>
+<tr><td>L19 · 出</td><td lang="en">Tool Message</td><td>工具消息</td></tr>
+<tr><td>L20 · 出</td><td lang="en">Name: sql_db_schema</td><td>姓名：sql_db_schema</td></tr>
+<tr><td>L23 · 出</td><td lang="en">CREATE TABLE &quot;Genre&quot; (</td><td>创建表“流派”(</td></tr>
+<tr><td>L24 · 出</td><td lang="en">&quot;GenreId&quot; INTEGER NOT NULL,</td><td>“GenreId”整数不为空，</td></tr>
+<tr><td>L25 · 出</td><td lang="en">&quot;Name&quot; NVARCHAR(120),</td><td>“名称”NVARCHAR(120),</td></tr>
+<tr><td>L26 · 出</td><td lang="en">PRIMARY KEY (&quot;GenreId&quot;)</td><td>主键（“GenreId”）</td></tr>
+<tr><td>L30 · 出</td><td lang="en">3 rows from Genre table:</td><td>Genre 表中的 3 行：</td></tr>
+<tr><td>L31 · 出</td><td lang="en">GenreId Name</td><td>GenreId 姓名</td></tr>
+<tr><td>L32 · 出</td><td lang="en">1   Rock</td><td>1 摇滚</td></tr>
+<tr><td>L33 · 出</td><td lang="en">2   Jazz</td><td>2 爵士乐</td></tr>
+<tr><td>L34 · 出</td><td lang="en">3   Metal</td><td>3 金属</td></tr>
+<tr><td>L38 · 出</td><td lang="en">CREATE TABLE &quot;Track&quot; (</td><td>创建表“跟踪”(</td></tr>
+<tr><td>L39 · 出</td><td lang="en">&quot;TrackId&quot; INTEGER NOT NULL,</td><td>“TrackId”整数不为空，</td></tr>
+<tr><td>L40 · 出</td><td lang="en">&quot;Name&quot; NVARCHAR(200) NOT NULL,</td><td>“名称”NVARCHAR(200) NOT NULL,</td></tr>
+<tr><td>L41 · 出</td><td lang="en">&quot;AlbumId&quot; INTEGER,</td><td>“AlbumId”整数，</td></tr>
+<tr><td>L42 · 出</td><td lang="en">&quot;MediaTypeId&quot; INTEGER NOT NULL,</td><td>“MediaTypeId”整数不为空，</td></tr>
+<tr><td>L43 · 出</td><td lang="en">&quot;GenreId&quot; INTEGER,</td><td>“GenreId”整数，</td></tr>
+<tr><td>L44 · 出</td><td lang="en">&quot;Composer&quot; NVARCHAR(220),</td><td>“作曲家”NVARCHAR(220),</td></tr>
+<tr><td>L45 · 出</td><td lang="en">&quot;Milliseconds&quot; INTEGER NOT NULL,</td><td>“毫秒” INTEGER NOT NULL,</td></tr>
+<tr><td>L46 · 出</td><td lang="en">&quot;Bytes&quot; INTEGER,</td><td>“字节”整数，</td></tr>
+<tr><td>L48 · 出</td><td lang="en">PRIMARY KEY (&quot;TrackId&quot;),</td><td>主键（“TrackId”），</td></tr>
+<tr><td>L49 · 出</td><td lang="en">FOREIGN KEY(&quot;MediaTypeId&quot;) REFERENCES &quot;MediaType&quot; (&quot;MediaTypeId&quot;),</td><td>外键（“MediaTypeId”）引用“MediaType”（“MediaTypeId”），</td></tr>
+<tr><td>L50 · 出</td><td lang="en">FOREIGN KEY(&quot;GenreId&quot;) REFERENCES &quot;Genre&quot; (&quot;GenreId&quot;),</td><td>外键（“GenreId”）引用“流派”（“GenreId”），</td></tr>
+<tr><td>L51 · 出</td><td lang="en">FOREIGN KEY(&quot;AlbumId&quot;) REFERENCES &quot;Album&quot; (&quot;AlbumId&quot;)</td><td>外键（“AlbumId”）引用“专辑”（“AlbumId”）</td></tr>
+<tr><td>L55 · 出</td><td lang="en">3 rows from Track table:</td><td>Track 表中的 3 行：</td></tr>
+<tr><td>L56 · 出</td><td lang="en">TrackId Name    AlbumId MediaTypeId GenreId Composer    Milliseconds    Bytes   UnitPrice</td><td>TrackId 名称 AlbumIdMediaTypeIdGenreId 作曲家毫秒字节 UnitPrice</td></tr>
+<tr><td>L57 · 出</td><td lang="en">1   For Those About To Rock (We Salute You) 1   1   1   Angus Young, Malcolm Young, Brian Johnson   343719  11170334    0.99</td><td>1 致那些想要摇滚的人（我们向你致敬） 1 1 1 Angus Young、Malcolm Young、Brian Johnson 343719 11170334 0.99</td></tr>
+<tr><td>L58 · 出</td><td lang="en">2   Balls to the Wall   2   2   1   None    342562  5510424 0.99</td><td>2 个球撞墙 2 2 1 无 342562 5510424 0.99</td></tr>
+<tr><td>L59 · 出</td><td lang="en">3   Fast As a Shark 3   2   1   F. Baltes, S. Kaufman, U. Dirkscneider &amp; W. Hoffman 230619  3990994 0.99</td><td>3 像鲨鱼一样快 3 2 1 F. Baltes、S. Kaufman、U. Dirkscneider 和 W. Hoffman 230619 3990994 0.99</td></tr>
+<tr><td>L61 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L62 · 出</td><td lang="en">Tool Calls:</td><td>工具调用</td></tr>
+<tr><td>L64 · 出</td><td lang="en">Call ID: call_urTRmtiGtTxkwHtscec7Fd2K</td><td>来电号码：call_urTRmtiGtTxkwHtscec7Fd2K</td></tr>
+<tr><td>L66 · 出</td><td lang="en">query: SELECT Genre.Name, AVG(Track.Milliseconds) AS AvgMilliseconds</td><td>查询： SELECT Genre.Name, AVG(Track.Milliseconds) AS AvgMilliseconds</td></tr>
+<tr><td>L67 · 出</td><td lang="en">FROM Track</td><td>从轨道</td></tr>
+<tr><td>L68 · 出</td><td lang="en">JOIN Genre ON Track.GenreId = Genre.GenreId</td><td>加入类型 ON Track.GenreId = 类型.GenreId</td></tr>
+<tr><td>L69 · 出</td><td lang="en">GROUP BY Genre.Name</td><td>按流派名称分组</td></tr>
+<tr><td>L70 · 出</td><td lang="en">ORDER BY AvgMilliseconds DESC</td><td>按AvgMilliseconds描述排序</td></tr>
+<tr><td>L71 · 出</td><td lang="en">LIMIT 1;</td><td>限制 1；</td></tr>
+<tr><td>L72 · 出</td><td lang="en">Tool Message</td><td>工具消息</td></tr>
+<tr><td>L73 · 出</td><td lang="en">Name: sql_db_query_checker</td><td>姓名：sql_db_query_checker</td></tr>
+<tr><td>L76 · 出</td><td lang="en">SELECT Genre.Name, AVG(Track.Milliseconds) AS AvgMilliseconds</td><td>选择流派.名称, AVG(曲目.毫秒) AS AvgMilliseconds</td></tr>
+<tr><td>L77 · 出</td><td lang="en">FROM Track</td><td>从轨道</td></tr>
+<tr><td>L78 · 出</td><td lang="en">JOIN Genre ON Track.GenreId = Genre.GenreId</td><td>加入类型 ON Track.GenreId = 类型.GenreId</td></tr>
+<tr><td>L79 · 出</td><td lang="en">GROUP BY Genre.Name</td><td>按流派名称分组</td></tr>
+<tr><td>L80 · 出</td><td lang="en">ORDER BY AvgMilliseconds DESC</td><td>按AvgMilliseconds描述排序</td></tr>
+<tr><td>L81 · 出</td><td lang="en">LIMIT 1;</td><td>限制 1；</td></tr>
+<tr><td>L83 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L84 · 出</td><td lang="en">Tool Calls:</td><td>工具调用</td></tr>
+<tr><td>L86 · 出</td><td lang="en">Call ID: call_RNMqyUEMv0rvy0UxSwrXY2AV</td><td>来电号码：call_RNMqyUEMv0rvy0UxSwrXY2AV</td></tr>
+<tr><td>L88 · 出</td><td lang="en">query: SELECT Genre.Name, AVG(Track.Milliseconds) AS AvgMilliseconds</td><td>查询： SELECT Genre.Name, AVG(Track.Milliseconds) AS AvgMilliseconds</td></tr>
+<tr><td>L89 · 出</td><td lang="en">FROM Track</td><td>从轨道</td></tr>
+<tr><td>L90 · 出</td><td lang="en">JOIN Genre ON Track.GenreId = Genre.GenreId</td><td>加入类型 ON Track.GenreId = 类型.GenreId</td></tr>
+<tr><td>L91 · 出</td><td lang="en">GROUP BY Genre.Name</td><td>按流派名称分组</td></tr>
+<tr><td>L92 · 出</td><td lang="en">ORDER BY AvgMilliseconds DESC</td><td>按AvgMilliseconds描述排序</td></tr>
+<tr><td>L93 · 出</td><td lang="en">LIMIT 1;</td><td>限制 1；</td></tr>
+<tr><td>L94 · 出</td><td lang="en">Tool Message</td><td>工具消息</td></tr>
+<tr><td>L95 · 出</td><td lang="en">Name: sql_db_query</td><td>姓名：sql_db_query</td></tr>
+<tr><td>L97 · 出</td><td lang="en">[(&#x27;Sci Fi &amp; Fantasy&#x27;, 2911783.0384615385)]</td><td>[(&#x27;科幻与奇幻&#x27;, 2911783.0384615385)]</td></tr>
+<tr><td>L98 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L100 · 出</td><td lang="en">The genre with the longest average track length is &quot;Sci Fi &amp; Fantasy,&quot; with an average duration of about 2,911,783 milliseconds (approximately 48.5 minutes) per track.</td><td>平均曲目长度最长的类型是“科幻与幻想”，每首曲目的平均持续时间约为 2,911,783 毫秒（约 48.5 分钟）。</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 11 · 32 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L15 · 注</td><td lang="en">Example: create a predetermined tool call</td><td>示例：创建预定的工具调用</td></tr>
+<tr><td>L27 · 文</td><td lang="en">Available tables: {tool_message.content}</td><td>可用桌子：{tool_message.content}</td></tr>
+<tr><td>L32 · 注</td><td lang="en">Example: force a model to create a tool call</td><td>示例：强制模型创建工具调用</td></tr>
+<tr><td>L34 · 注</td><td lang="en">Note that LangChain enforces that all models accept `tool_choice=&quot;any&quot;`</td><td>请注意，LangChain强制所有模型接受`tool_choice=&quot;any&quot;`</td></tr>
+<tr><td>L35 · 注</td><td lang="en">as well as `tool_choice=&lt;string name of tool&gt;`.</td><td>以及`tool_choice=&lt;string name of tool&gt;`。</td></tr>
+<tr><td>L42 · 文</td><td lang="en">You are an agent designed to interact with a SQL database.</td><td>你是一个旨在与 SQL 数据库交互的智能体。</td></tr>
+<tr><td>L42 · 文</td><td lang="en">Given an input question, create a syntactically correct {dialect} query to run,</td><td>给定一个输入问题，创建一个语法正确的 {dialect} 查询来运行，</td></tr>
+<tr><td>L42 · 文</td><td lang="en">then look at the results of the query and return the answer. Unless the user</td><td>然后查看查询结果并返回答案。除非用户</td></tr>
+<tr><td>L42 · 文</td><td lang="en">specifies a specific number of examples they wish to obtain, always limit your</td><td>指定他们希望获得的具体示例数量，始终限制你的</td></tr>
+<tr><td>L42 · 文</td><td lang="en">query to at most {top_k} results.</td><td>最多查询{top_k}个结果。</td></tr>
+<tr><td>L42 · 文</td><td lang="en">You can order the results by a relevant column to return the most interesting</td><td>你可以按相关列对结果进行排序以返回最有趣的结果</td></tr>
+<tr><td>L42 · 文</td><td lang="en">examples in the database. Never query for all the columns from a specific table,</td><td>数据库中的示例。切勿查询特定表中的所有列，</td></tr>
+<tr><td>L42 · 文</td><td lang="en">only ask for the relevant columns given the question.</td><td>仅询问给定问题的相关列。</td></tr>
+<tr><td>L42 · 文</td><td lang="en">DO NOT make any DML statements (INSERT, UPDATE, DELETE, DROP etc.) to the database.</td><td>不要对数据库执行任何 DML 语句（INSERT、UPDATE、DELETE、DROP 等）。</td></tr>
+<tr><td>L62 · 文</td><td lang="en">system</td><td>系统</td></tr>
+<tr><td>L65 · 注</td><td lang="en">We do not force a tool call here, to allow the model to</td><td>我们不会在这里强制调用工具，以允许模型</td></tr>
+<tr><td>L66 · 注</td><td lang="en">respond naturally when it obtains the solution.</td><td>当它得到解决方案时自然地做出反应。</td></tr>
+<tr><td>L73 · 文</td><td lang="en">You are a SQL expert with a strong attention to detail.</td><td>你是一位非常注重细节的 SQL 专家。</td></tr>
+<tr><td>L73 · 文</td><td lang="en">Double check the {dialect} query for common mistakes, including:</td><td>仔细检查 {dialect} 查询是否存在常见错误，包括：</td></tr>
+<tr><td>L73 · 文</td><td lang="en">- Using NOT IN with NULL values</td><td>- 将 NOT IN 与 NULL 值一起使用</td></tr>
+<tr><td>L73 · 文</td><td lang="en">- Using UNION when UNION ALL should have been used</td><td>- 当应该使用 UNION ALL 时使用 UNION</td></tr>
+<tr><td>L73 · 文</td><td lang="en">- Using BETWEEN for exclusive ranges</td><td>- 使用 BETWEEN 表示专有范围</td></tr>
+<tr><td>L73 · 文</td><td lang="en">- Data type mismatch in predicates</td><td>- 谓词中的数据类型不匹配</td></tr>
+<tr><td>L73 · 文</td><td lang="en">- Properly quoting identifiers</td><td>- 正确引用标识符</td></tr>
+<tr><td>L73 · 文</td><td lang="en">- Using the correct number of arguments for functions</td><td>- 对函数使用正确数量的参数</td></tr>
+<tr><td>L73 · 文</td><td lang="en">- Casting to the correct data type</td><td>- 转换为正确的数据类型</td></tr>
+<tr><td>L73 · 文</td><td lang="en">- Using the proper columns for joins</td><td>- 使用正确的列进行连接</td></tr>
+<tr><td>L73 · 文</td><td lang="en">If there are any of the above mistakes, rewrite the query. If there are no mistakes,</td><td>如果存在上述任何错误，请重写查询。如果没有错误的话</td></tr>
+<tr><td>L73 · 文</td><td lang="en">just reproduce the original query.</td><td>只需重现原始查询。</td></tr>
+<tr><td>L73 · 文</td><td lang="en">You will call the appropriate tool to execute the query after running this check.</td><td>运行此检查后，你将调用适当的工具来执行查询。</td></tr>
+<tr><td>L94 · 文</td><td lang="en">system</td><td>系统</td></tr>
+<tr><td>L98 · 注</td><td lang="en">Generate an artificial user message to check</td><td>生成人工用户消息进行检查</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 14 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 文</td><td lang="en">Which genre on average has the longest tracks?</td><td>哪种流派的平均曲目最长？</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 15 · 60 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">Human Message</td><td>用户消息</td></tr>
+<tr><td>L3 · 出</td><td lang="en">Which genre on average has the longest tracks?</td><td>哪种流派的平均曲目最长？</td></tr>
+<tr><td>L4 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L6 · 出</td><td lang="en">Available tables: Album, Artist, Customer, Employee, Genre, Invoice, InvoiceLine, MediaType, Playlist, PlaylistTrack, Track</td><td>可用表：专辑、艺术家、客户、员工、流派、发票、InvoiceLine、MediaType、播放列表、PlaylistTrack、曲目</td></tr>
+<tr><td>L7 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L8 · 出</td><td lang="en">Tool Calls:</td><td>工具调用</td></tr>
+<tr><td>L10 · 出</td><td lang="en">Call ID: call_qxKtYiHgf93AiTDin9ez5wFp</td><td>来电号码：call_qxKtYiHgf93AiTDin9ez5wFp</td></tr>
+<tr><td>L12 · 出</td><td lang="en">table_names: Genre,Track</td><td>table_names：类型、曲目</td></tr>
+<tr><td>L13 · 出</td><td lang="en">Tool Message</td><td>工具消息</td></tr>
+<tr><td>L14 · 出</td><td lang="en">Name: sql_db_schema</td><td>姓名：sql_db_schema</td></tr>
+<tr><td>L17 · 出</td><td lang="en">CREATE TABLE &quot;Genre&quot; (</td><td>创建表“流派”(</td></tr>
+<tr><td>L18 · 出</td><td lang="en">&quot;GenreId&quot; INTEGER NOT NULL,</td><td>“GenreId”整数不为空，</td></tr>
+<tr><td>L19 · 出</td><td lang="en">&quot;Name&quot; NVARCHAR(120),</td><td>“名称”NVARCHAR(120),</td></tr>
+<tr><td>L20 · 出</td><td lang="en">PRIMARY KEY (&quot;GenreId&quot;)</td><td>主键（“GenreId”）</td></tr>
+<tr><td>L24 · 出</td><td lang="en">3 rows from Genre table:</td><td>Genre 表中的 3 行：</td></tr>
+<tr><td>L25 · 出</td><td lang="en">GenreId Name</td><td>GenreId 姓名</td></tr>
+<tr><td>L26 · 出</td><td lang="en">1   Rock</td><td>1 摇滚</td></tr>
+<tr><td>L27 · 出</td><td lang="en">2   Jazz</td><td>2 爵士乐</td></tr>
+<tr><td>L28 · 出</td><td lang="en">3   Metal</td><td>3 金属</td></tr>
+<tr><td>L32 · 出</td><td lang="en">CREATE TABLE &quot;Track&quot; (</td><td>创建表“跟踪”(</td></tr>
+<tr><td>L33 · 出</td><td lang="en">&quot;TrackId&quot; INTEGER NOT NULL,</td><td>“TrackId”整数不为空，</td></tr>
+<tr><td>L34 · 出</td><td lang="en">&quot;Name&quot; NVARCHAR(200) NOT NULL,</td><td>“名称”NVARCHAR(200) NOT NULL,</td></tr>
+<tr><td>L35 · 出</td><td lang="en">&quot;AlbumId&quot; INTEGER,</td><td>“AlbumId”整数，</td></tr>
+<tr><td>L36 · 出</td><td lang="en">&quot;MediaTypeId&quot; INTEGER NOT NULL,</td><td>“MediaTypeId”整数不为空，</td></tr>
+<tr><td>L37 · 出</td><td lang="en">&quot;GenreId&quot; INTEGER,</td><td>“GenreId”整数，</td></tr>
+<tr><td>L38 · 出</td><td lang="en">&quot;Composer&quot; NVARCHAR(220),</td><td>“作曲家”NVARCHAR(220),</td></tr>
+<tr><td>L39 · 出</td><td lang="en">&quot;Milliseconds&quot; INTEGER NOT NULL,</td><td>“毫秒” INTEGER NOT NULL,</td></tr>
+<tr><td>L40 · 出</td><td lang="en">&quot;Bytes&quot; INTEGER,</td><td>“字节”整数，</td></tr>
+<tr><td>L42 · 出</td><td lang="en">PRIMARY KEY (&quot;TrackId&quot;),</td><td>主键（“TrackId”），</td></tr>
+<tr><td>L43 · 出</td><td lang="en">FOREIGN KEY(&quot;MediaTypeId&quot;) REFERENCES &quot;MediaType&quot; (&quot;MediaTypeId&quot;),</td><td>外键（“MediaTypeId”）引用“MediaType”（“MediaTypeId”），</td></tr>
+<tr><td>L44 · 出</td><td lang="en">FOREIGN KEY(&quot;GenreId&quot;) REFERENCES &quot;Genre&quot; (&quot;GenreId&quot;),</td><td>外键（“GenreId”）引用“流派”（“GenreId”），</td></tr>
+<tr><td>L45 · 出</td><td lang="en">FOREIGN KEY(&quot;AlbumId&quot;) REFERENCES &quot;Album&quot; (&quot;AlbumId&quot;)</td><td>外键（“AlbumId”）引用“专辑”（“AlbumId”）</td></tr>
+<tr><td>L49 · 出</td><td lang="en">3 rows from Track table:</td><td>Track 表中的 3 行：</td></tr>
+<tr><td>L50 · 出</td><td lang="en">TrackId Name    AlbumId MediaTypeId GenreId Composer    Milliseconds    Bytes   UnitPrice</td><td>TrackId 名称 AlbumIdMediaTypeIdGenreId 作曲家毫秒字节 UnitPrice</td></tr>
+<tr><td>L51 · 出</td><td lang="en">1   For Those About To Rock (We Salute You) 1   1   1   Angus Young, Malcolm Young, Brian Johnson   343719  11170334    0.99</td><td>1 致那些想要摇滚的人（我们向你致敬） 1 1 1 Angus Young、Malcolm Young、Brian Johnson 343719 11170334 0.99</td></tr>
+<tr><td>L52 · 出</td><td lang="en">2   Balls to the Wall   2   2   1   None    342562  5510424 0.99</td><td>2 个球撞墙 2 2 1 无 342562 5510424 0.99</td></tr>
+<tr><td>L53 · 出</td><td lang="en">3   Fast As a Shark 3   2   1   F. Baltes, S. Kaufman, U. Dirkscneider &amp; W. Hoffman 230619  3990994 0.99</td><td>3 像鲨鱼一样快 3 2 1 F. Baltes、S. Kaufman、U. Dirkscneider 和 W. Hoffman 230619 3990994 0.99</td></tr>
+<tr><td>L55 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L56 · 出</td><td lang="en">Tool Calls:</td><td>工具调用</td></tr>
+<tr><td>L58 · 出</td><td lang="en">Call ID: call_RPN3GABMfb6DTaFTLlwnZxVN</td><td>来电号码：call_RPN3GABMfb6DTaFTLlwnZxVN</td></tr>
+<tr><td>L60 · 出</td><td lang="en">query: SELECT Genre.Name, AVG(Track.Milliseconds) AS AvgTrackLength</td><td>查询： SELECT Genre.Name, AVG(Track.Milliseconds) AS AvgTrackLength</td></tr>
+<tr><td>L61 · 出</td><td lang="en">FROM Track</td><td>从轨道</td></tr>
+<tr><td>L62 · 出</td><td lang="en">JOIN Genre ON Track.GenreId = Genre.GenreId</td><td>加入类型 ON Track.GenreId = 类型.GenreId</td></tr>
+<tr><td>L63 · 出</td><td lang="en">GROUP BY Genre.GenreId</td><td>按类型分组。GenreId</td></tr>
+<tr><td>L64 · 出</td><td lang="en">ORDER BY AvgTrackLength DESC</td><td>按AvgTrackLength描述排序</td></tr>
+<tr><td>L65 · 出</td><td lang="en">LIMIT 1;</td><td>限制 1；</td></tr>
+<tr><td>L66 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L67 · 出</td><td lang="en">Tool Calls:</td><td>工具调用</td></tr>
+<tr><td>L69 · 出</td><td lang="en">Call ID: call_PR4s8ymiF3ZQLaoZADXtdqcl</td><td>来电号码：call_PR4s8ymiF3ZQLaoZADXtdqcl</td></tr>
+<tr><td>L71 · 出</td><td lang="en">query: SELECT Genre.Name, AVG(Track.Milliseconds) AS AvgTrackLength</td><td>查询： SELECT Genre.Name, AVG(Track.Milliseconds) AS AvgTrackLength</td></tr>
+<tr><td>L72 · 出</td><td lang="en">FROM Track</td><td>从轨道</td></tr>
+<tr><td>L73 · 出</td><td lang="en">JOIN Genre ON Track.GenreId = Genre.GenreId</td><td>加入类型 ON Track.GenreId = 类型.GenreId</td></tr>
+<tr><td>L74 · 出</td><td lang="en">GROUP BY Genre.GenreId</td><td>按类型分组。GenreId</td></tr>
+<tr><td>L75 · 出</td><td lang="en">ORDER BY AvgTrackLength DESC</td><td>按AvgTrackLength描述排序</td></tr>
+<tr><td>L76 · 出</td><td lang="en">LIMIT 1;</td><td>限制 1；</td></tr>
+<tr><td>L77 · 出</td><td lang="en">Tool Message</td><td>工具消息</td></tr>
+<tr><td>L78 · 出</td><td lang="en">Name: sql_db_query</td><td>姓名：sql_db_query</td></tr>
+<tr><td>L80 · 出</td><td lang="en">[(&#x27;Sci Fi &amp; Fantasy&#x27;, 2911783.0384615385)]</td><td>[(&#x27;科幻与奇幻&#x27;, 2911783.0384615385)]</td></tr>
+<tr><td>L81 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L83 · 出</td><td lang="en">The genre with the longest tracks on average is &quot;Sci Fi &amp; Fantasy,&quot; with an average track length of approximately 2,911,783 milliseconds.</td><td>平均曲目最长的类型是“科幻与奇幻”，平均曲目长度约为 2,911,783 毫秒。</td></tr>
+</tbody></table>
+</details></section><footer><a href="#top">回到顶部 ↑</a>　<a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/tutorials/sql/sql-agent.md">GitHub 原始文件</a><p>中文采用机器辅助翻译并校订。输出来自上游保存的记录，离线实验请打开 003 和 004。</p><pre>MIT License
+
+Copyright (c) 2024 LangChain, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></footer></div></main></body></html>

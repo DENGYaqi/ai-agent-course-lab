@@ -1,0 +1,975 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><title>时间旅行 · 中英对照</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:85px;background:#faf9f6;color:#162d31;font:16px/1.8 'Segoe UI','Microsoft YaHei',sans-serif}body{margin:0}a{color:#086957;text-underline-offset:4px}header{padding:15px 4%;background:#123637;color:white;position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header a{color:#fff;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.04em}label{white-space:nowrap;font-size:14px;cursor:pointer;padding:6px 12px;border-radius:5px}label:has(input:checked){background:#f1d69d;color:#133536}input{margin-right:5px;accent-color:#17604f}
+main{max-width:1600px;margin:auto;padding:0 4% 80px;display:grid;grid-template-columns:188px minmax(0,1fr);gap:40px}
+nav{position:sticky;top:85px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px}nav a{display:block;color:#385353;padding:5px 3px;text-decoration:none}nav a:hover,nav a:focus{color:#026653;text-decoration:underline}nav span{font:12px Consolas,monospace;color:#668480;margin-right:14px}nav h3{font-size:15px}
+.reader{min-width:0}.intro{padding:42px 0 22px;border-bottom:2px solid #224743}.intro h1{font-size:clamp(28px,3vw,42px);line-height:1.3;margin:10px 0 15px;letter-spacing:-.03em}.intro p{margin:10px 0}.intro small,article small{font:bold 12px Consolas,'Microsoft YaHei',sans-serif;letter-spacing:.08em;color:#247660}
+.pair{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:3.5%;padding:22px 0 12px}article{min-width:0;overflow-wrap:anywhere}.en{color:#405357}.en small{color:#6b7975}body:has(#cn:checked) .en,body:has(#us:checked) .zh{display:none}body:has(#cn:checked,#us:checked) .pair{grid-template-columns:100%}body:has(#cn:checked,#us:checked) main{max-width:1270px}
+h1,h2,h3,h4{line-height:1.45;margin:15px 0}h1{font-size:25px}h2{font-size:23px}h3{font-size:19px}h4{font-size:17px}article img{display:block;max-width:100%;max-height:540px;margin:18px auto;background:#fff;border-radius:5px}blockquote,.admonition{border-left:3px solid #4a8b7e;background:#eaf2ed;padding:2px 17px;margin:1em 0;font-size:14px}.admonition-title{font-weight:700}
+li+li{margin-top:.55em}ol,ul{padding-left:1.55em}code,pre{font:14px/1.65 Consolas,'Cascadia Mono','Microsoft YaHei',monospace}article code{background:#e5ede9;padding:.08em .3em;border-radius:3px;overflow-wrap:anywhere}pre{margin:0;overflow:auto}article pre{padding:12px;background:#f0eee7}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px;border-bottom:1px solid #c6d6d0;vertical-align:top;text-align:left}th{background:#e0ede8}td:first-child{min-width:5em}
+details{margin:12px 0;border-radius:8px;overflow:hidden;background:#142930;color:#f3f6f5}summary{cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.03em;padding:9px 16px;background:#234047}summary:hover{filter:brightness(1.12)}.src,.output{padding:16px 22px}.results{background:#f0eee7;color:#21353a}.results summary{background:#e4e1d7}.output{white-space:pre-wrap;overflow-wrap:anywhere}.graph{display:block;margin:16px auto}section:target{outline:2px solid #85b9ae;outline-offset:5px;border-radius:5px}footer{margin-top:32px;border-top:1px solid #cdd9d2;padding-top:20px}footer pre{white-space:pre-wrap;font-size:13px}
+@media(max-width:1060px){main{display:block}nav{position:static;display:flex;flex-wrap:wrap;gap:0 12px;margin-top:12px;font-size:12px}nav h3,nav span{display:none}.pair{grid-template-columns:100%;gap:12px}.en{border-top:1px dashed #bacbc6;padding-top:15px}}
+@media(max-width:650px){header{position:static}label{padding:5px;font-size:13px}.intro{padding-top:16px}nav{max-height:none}code,pre{font-size:13px}}
+@media print{header,nav{display:none}main{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{break-inside:auto}.pair{display:block}body{background:white}}
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.src .hll { background-color: #6e7681 }
+.src { background: #0d1117; color: #E6EDF3 }
+.src .c { color: #8B949E; font-style: italic } /* Comment */
+.src .err { color: #F85149 } /* Error */
+.src .esc { color: #E6EDF3 } /* Escape */
+.src .g { color: #E6EDF3 } /* Generic */
+.src .k { color: #FF7B72 } /* Keyword */
+.src .l { color: #A5D6FF } /* Literal */
+.src .n { color: #E6EDF3 } /* Name */
+.src .o { color: #FF7B72; font-weight: bold } /* Operator */
+.src .x { color: #E6EDF3 } /* Other */
+.src .p { color: #E6EDF3 } /* Punctuation */
+.src .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.src .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.src .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.src .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.src .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.src .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.src .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.src .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.src .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.src .gr { color: #FFA198 } /* Generic.Error */
+.src .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.src .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.src .go { color: #8B949E } /* Generic.Output */
+.src .gp { color: #8B949E } /* Generic.Prompt */
+.src .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.src .gu { color: #79C0FF } /* Generic.Subheading */
+.src .gt { color: #FF7B72 } /* Generic.Traceback */
+.src .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.src .kc { color: #79C0FF } /* Keyword.Constant */
+.src .kd { color: #FF7B72 } /* Keyword.Declaration */
+.src .kn { color: #FF7B72 } /* Keyword.Namespace */
+.src .kp { color: #79C0FF } /* Keyword.Pseudo */
+.src .kr { color: #FF7B72 } /* Keyword.Reserved */
+.src .kt { color: #FF7B72 } /* Keyword.Type */
+.src .ld { color: #79C0FF } /* Literal.Date */
+.src .m { color: #A5D6FF } /* Literal.Number */
+.src .s { color: #A5D6FF } /* Literal.String */
+.src .na { color: #E6EDF3 } /* Name.Attribute */
+.src .nb { color: #E6EDF3 } /* Name.Builtin */
+.src .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.src .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.src .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.src .ni { color: #FFA657 } /* Name.Entity */
+.src .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.src .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.src .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.src .nn { color: #FF7B72 } /* Name.Namespace */
+.src .nx { color: #E6EDF3 } /* Name.Other */
+.src .py { color: #79C0FF } /* Name.Property */
+.src .nt { color: #7EE787 } /* Name.Tag */
+.src .nv { color: #79C0FF } /* Name.Variable */
+.src .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.src .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.src .w { color: #6E7681 } /* Text.Whitespace */
+.src .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.src .mf { color: #A5D6FF } /* Literal.Number.Float */
+.src .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.src .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.src .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.src .sa { color: #79C0FF } /* Literal.String.Affix */
+.src .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.src .sc { color: #A5D6FF } /* Literal.String.Char */
+.src .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.src .sd { color: #A5D6FF } /* Literal.String.Doc */
+.src .s2 { color: #A5D6FF } /* Literal.String.Double */
+.src .se { color: #79C0FF } /* Literal.String.Escape */
+.src .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.src .si { color: #A5D6FF } /* Literal.String.Interpol */
+.src .sx { color: #A5D6FF } /* Literal.String.Other */
+.src .sr { color: #79C0FF } /* Literal.String.Regex */
+.src .s1 { color: #A5D6FF } /* Literal.String.Single */
+.src .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.src .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.src .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.src .vc { color: #79C0FF } /* Name.Variable.Class */
+.src .vg { color: #79C0FF } /* Name.Variable.Global */
+.src .vi { color: #79C0FF } /* Name.Variable.Instance */
+.src .vm { color: #79C0FF } /* Name.Variable.Magic */
+.src .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+
+.terms{background:white;color:#203c3e;border:1px solid #cedcd8;overflow:auto}.terms summary{background:#e1eeeb;color:#15493f}.terms td{vertical-align:top;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.terms td:first-child{font-family:Consolas,monospace;font-size:13px;width:78px;color:#627c7b}.terms th{position:sticky;top:0}.terms p{padding:0 18px}.terms table{table-layout:fixed;width:100%}.terms th:first-child{width:78px}img{max-width:100%;height:auto;object-fit:contain}section{margin:0 0 9px}main{grid-template-columns:210px minmax(0,1fr)}.graph{background:#fff;max-height:620px}.output{font-size:13px}.intro a{margin-right:16px}.intro h1{letter-spacing:0}.intro small{display:block}.pair{border-top:1px solid #e5e7dd;padding-top:15px;gap:2.6%}h1,h2,h3{overflow-wrap:anywhere}article pre{white-space:pre-wrap}td{overflow-wrap:anywhere}.warning{background:#fff3e1;border-left:3px solid #c45720;padding:10px 16px}.src{tab-size:4}.flag{font-size:13px;padding:.28em .65em;border-radius:4px;background:#e6efe8;color:#176154;font-weight:600;display:inline-block}body:has(#us:checked) .terms{display:none}.original{margin-left:8px;font:13px Consolas,monospace;color:#b2d8d1}footer{overflow-wrap:anywhere}header{gap:12px}.reader{min-width:0}.intro p{font-size:15px}.intro{padding-top:30px}.results[open]{max-height:36rem;overflow:auto}.results summary{position:sticky;top:0}.terms[open]{max-height:32rem}nav a{overflow-wrap:anywhere}details>summary:focus-visible{outline:3px solid orange;outline-offset:-3px}.terms:target{border:2px solid #196354}@media(max-width:1060px){main{display:block;grid-template-columns:unset}.pair{grid-template-columns:100%}nav{padding:10px 0}header{position:relative}}@media(max-width:650px){.terms td{font-size:13px}.terms th:first-child{width:45px}label{padding:5px}.intro h1{font-size:26px}}@media print{.terms[open],.results[open]{max-height:none;overflow:visible}}
+</style><body id="top"><header><a href="#top">AI AGENT COURSE LAB　/　时间旅行</a><div role="radiogroup" aria-label="选择正文语言"><label><input type="radio" id="cn" name="view">中文</label><label><input type="radio" name="view" checked>中英对照</label><label><input type="radio" id="us" name="view">English</label></div></header><main><nav aria-label="章节目录"><h3>按章节跳转</h3><a href="#c1"><span>01</span>时间旅行</a><a href="#c2"><span>02</span>1. 回到执行图的历史状态</a><a href="#c3"><span>03</span>模型配置选项</a><a href="#c24"><span>24</span>2. 添加步骤</a><a href="#c32"><span>32</span>3. 重播完整的状态历史记录</a><a href="#c39"><span>39</span>从检查点恢复</a><a href="#c45"><span>45</span>4. 加载某个时刻的状态</a><a href="#c52"><span>52</span>了解更多</a><a href="#c53"><span>53</span>注释、提示词和输出对照</a></nav><div class="reader"><div class="intro"><small>LANGGRAPH　 /　23961cff　 /　中英对照</small><h1>时间旅行</h1><p>怎样从历史检查点重放，保留原来的执行记录？</p><p>原文 Markdown　·　21 处代码或输出示例</p><p>按单元阅读原作与中文译文。代码和历史输出沿用上游内容，浅绿色折叠栏可查看图示、注释及输出的中文对照。本页不会执行代码。</p><p><a href="../../index.html">全部教程</a> <a href="002%2006-时间旅行官方教程中文版.md">中文版源文件</a> <a href="003%2006-时间旅行代码逐段精讲.ipynb">003 代码精讲</a> <a href="004%2006-时间旅行执行流程验证.ipynb">004 离线验证</a></p></div><section id="c1"><div class="pair"><article class="zh"><small>§01　中文译文</small><h1>时间旅行</h1>
+<p>在典型的聊天机器人工作流中，用户与机器人交互一次或多次以完成一项任务。 <a href="../03-%E6%B7%BB%E5%8A%A0%E8%AE%B0%E5%BF%86/03-%E6%B7%BB%E5%8A%A0%E8%AE%B0%E5%BF%86%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">记忆</a>和<a href="../04-%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5/04-%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">人工介入</a>启用图状态中的检查点并控制未来的响应。</p>
+<p>如果你希望用户能够从之前的响应开始并探索不同的结果，该怎么办？或者，如果你希望用户能够倒回聊天机器人的工作以修复错误或尝试不同的策略（这在自主软件工程师等应用程序中很常见），该怎么办？</p>
+<p>你可以使用 LangGraph 的内置 <strong>时间旅行</strong> 功能创建这些类型的体验。</p>
+<p><strong>note</strong></p>
+<p>本教程建立在 <a href="../05-%E8%87%AA%E5%AE%9A%E4%B9%89%E7%8A%B6%E6%80%81/05-%E8%87%AA%E5%AE%9A%E4%B9%89%E7%8A%B6%E6%80%81%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">自定义状态</a> 的基础上。</p>
+</article><article lang="en" class="en"><small>§01　ORIGINAL</small><h1>Time travel</h1>
+<p>In a typical chatbot workflow, the user interacts with the bot one or more times to accomplish a task. <a href="../03-%E6%B7%BB%E5%8A%A0%E8%AE%B0%E5%BF%86/03-%E6%B7%BB%E5%8A%A0%E8%AE%B0%E5%BF%86%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">Memory</a> and a <a href="../04-%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5/04-%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">human-in-the-loop</a> enable checkpoints in the graph state and control future responses.</p>
+<p>What if you want a user to be able to start from a previous response and explore a different outcome? Or what if you want users to be able to rewind your chatbot's work to fix mistakes or try a different strategy, something that is common in applications like autonomous software engineers?</p>
+<p>You can create these types of experiences using LangGraph's built-in <strong>time travel</strong> functionality.</p>
+<p><strong>note</strong></p>
+<p>This tutorial builds on <a href="../05-%E8%87%AA%E5%AE%9A%E4%B9%89%E7%8A%B6%E6%80%81/05-%E8%87%AA%E5%AE%9A%E4%B9%89%E7%8A%B6%E6%80%81%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">Customize state</a>.</p>
+</article></div></section><section id="c2"><div class="pair"><article class="zh"><small>§02　中文译文</small><h2>1. 回到执行图的历史状态</h2>
+<p><span class="flag">Python</span></p>
+<p>通过使用图的 <code>get_state_history</code> 方法获取检查点来倒回图。然后你可以在之前的时间点恢复执行。</p>
+<p><span class="flag">JavaScript / TypeScript</span></p>
+<p>通过使用图的 <code>getStateHistory</code> 方法获取检查点来倒回图。然后你可以在之前的时间点恢复执行。</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§02　ORIGINAL</small><h2>1. Rewind your graph</h2>
+<p><span class="flag">Python</span></p>
+<p>Rewind your graph by fetching a checkpoint using the graph's <code>get_state_history</code> method. You can then resume execution at this previous point in time.</p>
+<p><span class="flag">JavaScript / TypeScript</span></p>
+<p>Rewind your graph by fetching a checkpoint using the graph's <code>getStateHistory</code> method. You can then resume execution at this previous point in time.</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c3"><p class="flag">上游引用 · chat_model_tabs.md</p></section><section id="c4"><div class="pair"><article class="zh"><small>§04　中文译文</small><p><strong>OpenAI</strong></p>
+</article><article lang="en" class="en"><small>§04　ORIGINAL</small><p><strong>OpenAI</strong></p>
+</article></div></section><section id="c5"><details open><summary>§05　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[openai]&quot;</span>
+</code></pre></details></section><section id="c6"><details open><summary>§06　python · 6 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;OPENAI_API_KEY&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;sk-...&quot;</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;openai:gpt-4.1&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c7"><div class="pair"><article class="zh"><small>§07　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/openai/">OpenAI 集成文档</a></p>
+<p><strong>Anthropic</strong></p>
+</article><article lang="en" class="en"><small>§07　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/openai/">OpenAI integration docs</a></p>
+<p><strong>Anthropic</strong></p>
+</article></div></section><section id="c8"><details open><summary>§08　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[anthropic]&quot;</span>
+</code></pre></details></section><section id="c9"><details open><summary>§09　python · 6 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;ANTHROPIC_API_KEY&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;sk-...&quot;</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;anthropic:claude-3-5-sonnet-latest&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c10"><div class="pair"><article class="zh"><small>§10　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/anthropic/">Anthropic 集成文档</a></p>
+<p><strong>Azure</strong></p>
+</article><article lang="en" class="en"><small>§10　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/anthropic/">Anthropic integration docs</a></p>
+<p><strong>Azure</strong></p>
+</article></div></section><section id="c11"><details open><summary>§11　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[openai]&quot;</span>
+</code></pre></details></section><section id="c12"><details open><summary>§12　python · 11 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;AZURE_OPENAI_API_KEY&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;...&quot;</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;AZURE_OPENAI_ENDPOINT&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;...&quot;</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;OPENAI_API_VERSION&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;2025-03-01-preview&quot;</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span>
+    <span class="s2">&quot;azure_openai:gpt-4.1&quot;</span><span class="p">,</span>
+    <span class="n">azure_deployment</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;AZURE_OPENAI_DEPLOYMENT_NAME&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+</code></pre></details></section><section id="c13"><div class="pair"><article class="zh"><small>§13　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/azure_chat_openai/">Azure 集成文档</a></p>
+<p><strong>Google Gemini</strong></p>
+</article><article lang="en" class="en"><small>§13　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/azure_chat_openai/">Azure integration docs</a></p>
+<p><strong>Google Gemini</strong></p>
+</article></div></section><section id="c14"><details open><summary>§14　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[google-genai]&quot;</span>
+</code></pre></details></section><section id="c15"><details open><summary>§15　python · 6 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;GOOGLE_API_KEY&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;...&quot;</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;google_genai:gemini-2.0-flash&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c16"><div class="pair"><article class="zh"><small>§16　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/google_generative_ai/">Google GenAI 集成文档</a></p>
+<p><strong>AWS Bedrock</strong></p>
+</article><article lang="en" class="en"><small>§16　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/google_generative_ai/">Google GenAI integration docs</a></p>
+<p><strong>AWS Bedrock</strong></p>
+</article></div></section><section id="c17"><details open><summary>§17　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[aws]&quot;</span>
+</code></pre></details></section><section id="c18"><details open><summary>§18　python · 9 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="c1"># Follow the steps here to configure your credentials:</span>
+<span class="c1"># https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started.html</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span>
+    <span class="s2">&quot;anthropic.claude-3-5-sonnet-20240620-v1:0&quot;</span><span class="p">,</span>
+    <span class="n">model_provider</span><span class="o">=</span><span class="s2">&quot;bedrock_converse&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></details></section><section id="c19"><div class="pair"><article class="zh"><small>§19　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/bedrock/">AWS Bedrock 集成文档</a></p>
+</article><article lang="en" class="en"><small>§19　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/bedrock/">AWS Bedrock integration docs</a></p>
+</article></div></section><section id="c20"><details open><summary>§20　python · 3 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;anthropic:claude-3-5-sonnet-latest&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c21"><details open><summary>§21　python · 37 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotated</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_tavily</span><span class="w"> </span><span class="kn">import</span> <span class="n">TavilySearch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.messages</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseMessage</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.checkpoint.memory</span><span class="w"> </span><span class="kn">import</span> <span class="n">InMemorySaver</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.graph</span><span class="w"> </span><span class="kn">import</span> <span class="n">StateGraph</span><span class="p">,</span> <span class="n">START</span><span class="p">,</span> <span class="n">END</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.graph.message</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_messages</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.prebuilt</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolNode</span><span class="p">,</span> <span class="n">tools_condition</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">State</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+    <span class="n">messages</span><span class="p">:</span> <span class="n">Annotated</span><span class="p">[</span><span class="nb">list</span><span class="p">,</span> <span class="n">add_messages</span><span class="p">]</span>
+
+<span class="n">graph_builder</span> <span class="o">=</span> <span class="n">StateGraph</span><span class="p">(</span><span class="n">State</span><span class="p">)</span>
+
+<span class="n">tool</span> <span class="o">=</span> <span class="n">TavilySearch</span><span class="p">(</span><span class="n">max_results</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">tools</span> <span class="o">=</span> <span class="p">[</span><span class="n">tool</span><span class="p">]</span>
+<span class="n">llm_with_tools</span> <span class="o">=</span> <span class="n">llm</span><span class="o">.</span><span class="n">bind_tools</span><span class="p">(</span><span class="n">tools</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">chatbot</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">State</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">llm_with_tools</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">])]}</span>
+
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span> <span class="n">chatbot</span><span class="p">)</span>
+
+<span class="n">tool_node</span> <span class="o">=</span> <span class="n">ToolNode</span><span class="p">(</span><span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="n">tool</span><span class="p">])</span>
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span> <span class="n">tool_node</span><span class="p">)</span>
+
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_conditional_edges</span><span class="p">(</span>
+    <span class="s2">&quot;chatbot&quot;</span><span class="p">,</span>
+    <span class="n">tools_condition</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span> <span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">START</span><span class="p">,</span> <span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+
+<span class="n">memory</span> <span class="o">=</span> <span class="n">InMemorySaver</span><span class="p">()</span>
+<span class="n">graph</span> <span class="o">=</span> <span class="n">graph_builder</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">checkpointer</span><span class="o">=</span><span class="n">memory</span><span class="p">)</span>
+</code></pre></details></section><section id="c22"><div class="pair"><article class="zh"><small>§22　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§22　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c23"><details open><summary>§23　typescript · 27 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">StateGraph</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">START</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">END</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">MessagesZodState</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">MemorySaver</span><span class="p">,</span>
+<span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ToolNode</span><span class="p">,</span><span class="w"> </span><span class="nx">toolsCondition</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph/prebuilt&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">TavilySearch</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/tavily&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ChatOpenAI</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/openai&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">z</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;zod&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">State</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">z</span><span class="p">.</span><span class="nx">object</span><span class="p">({</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="kt">MessagesZodState.shape.messages</span><span class="w"> </span><span class="p">});</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">tools</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="ow">new</span><span class="w"> </span><span class="nx">TavilySearch</span><span class="p">({</span><span class="w"> </span><span class="nx">maxResults</span><span class="o">:</span><span class="w"> </span><span class="kt">2</span><span class="w"> </span><span class="p">})];</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">llmWithTools</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ChatOpenAI</span><span class="p">({</span><span class="w"> </span><span class="nx">model</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="w"> </span><span class="p">}).</span><span class="nx">bindTools</span><span class="p">(</span><span class="nx">tools</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">memory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">MemorySaver</span><span class="p">();</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">graph</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">(</span><span class="nx">State</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addNode</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">state</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
+<span class="w">    </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="k">await</span><span class="w"> </span><span class="nx">llmWithTools</span><span class="p">.</span><span class="nx">invoke</span><span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">messages</span><span class="p">)],</span>
+<span class="w">  </span><span class="p">}))</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addNode</span><span class="p">(</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ToolNode</span><span class="p">(</span><span class="nx">tools</span><span class="p">))</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addConditionalEdges</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">toolsCondition</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">END</span><span class="p">])</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addEdge</span><span class="p">(</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addEdge</span><span class="p">(</span><span class="nx">START</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">compile</span><span class="p">({</span><span class="w"> </span><span class="nx">checkpointer</span><span class="o">:</span><span class="w"> </span><span class="kt">memory</span><span class="w"> </span><span class="p">});</span>
+</code></pre></details></section><section id="c24"><div class="pair"><article class="zh"><small>§24　中文译文</small><h2>2. 添加步骤</h2>
+<p>将步骤添加到图中。每个步骤都将在其状态历史记录中进行检查点：</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§24　ORIGINAL</small><h2>2. Add steps</h2>
+<p>Add steps to your graph. Every step will be checkpointed in its state history:</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c25"><details open><summary>§25　python · 19 行</summary><pre class="src"><code><span class="n">config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;configurable&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;thread_id&quot;</span><span class="p">:</span> <span class="s2">&quot;1&quot;</span><span class="p">}}</span>
+<span class="n">events</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span>
+                <span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="p">(</span>
+                    <span class="s2">&quot;I&#39;m learning LangGraph. &quot;</span>
+                    <span class="s2">&quot;Could you do some research on it for me?&quot;</span>
+                <span class="p">),</span>
+            <span class="p">},</span>
+        <span class="p">],</span>
+    <span class="p">},</span>
+    <span class="n">config</span><span class="p">,</span>
+    <span class="n">stream_mode</span><span class="o">=</span><span class="s2">&quot;values&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">events</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">&quot;messages&quot;</span> <span class="ow">in</span> <span class="n">event</span><span class="p">:</span>
+        <span class="n">event</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">pretty_print</span><span class="p">()</span>
+</code></pre></details></section><section id="c26"><details open><summary>§26　text · 30 行</summary><pre class="src"><code>================================ Human Message =================================
+
+I&#39;m learning LangGraph. Could you do some research on it for me?
+================================== Ai Message ==================================
+
+[{&#39;text&#39;: &quot;Certainly! I&#39;d be happy to research LangGraph for you. To get the most up-to-date and accurate information, I&#39;ll use the Tavily search engine to look this up. Let me do that for you now.&quot;, &#39;type&#39;: &#39;text&#39;}, {&#39;id&#39;: &#39;toolu_01BscbfJJB9EWJFqGrN6E54e&#39;, &#39;input&#39;: {&#39;query&#39;: &#39;LangGraph latest information and features&#39;}, &#39;name&#39;: &#39;tavily_search_results_json&#39;, &#39;type&#39;: &#39;tool_use&#39;}]
+Tool Calls:
+  tavily_search_results_json (toolu_01BscbfJJB9EWJFqGrN6E54e)
+ Call ID: toolu_01BscbfJJB9EWJFqGrN6E54e
+  Args:
+    query: LangGraph latest information and features
+================================= Tool Message =================================
+Name: tavily_search_results_json
+
+[{&quot;url&quot;: &quot;https://blockchain.news/news/langchain-new-features-upcoming-events-update&quot;, &quot;content&quot;: &quot;LangChain, a leading platform in the AI development space, has released its latest updates, showcasing new use cases and enhancements across its ecosystem. According to the LangChain Blog, the updates cover advancements in LangGraph Platform, LangSmith&#39;s self-improving evaluators, and revamped documentation for LangGraph.&quot;}, {&quot;url&quot;: &quot;https://blog.langchain.dev/langgraph-platform-announce/&quot;, &quot;content&quot;: &quot;With these learnings under our belt, we decided to couple some of our latest offerings under LangGraph Platform. LangGraph Platform today includes LangGraph Server, LangGraph Studio, plus the CLI and SDK. ... we added features in LangGraph Server to deliver on a few key value areas. Below, we&#39;ll focus on these aspects of LangGraph Platform.&quot;}]
+================================== Ai Message ==================================
+
+Thank you for your patience. I&#39;ve found some recent information about LangGraph for you. Let me summarize the key points:
+
+1. LangGraph is part of the LangChain ecosystem, which is a leading platform in AI development.
+
+2. Recent updates and features of LangGraph include:
+
+   a. LangGraph Platform: This seems to be a cloud-based version of LangGraph, though specific details weren&#39;t provided in the search results.
+...
+3. Keep an eye on LangGraph Platform developments, as cloud-based solutions often provide an easier starting point for learners.
+4. Consider how LangGraph fits into the broader LangChain ecosystem, especially its interaction with tools like LangSmith.
+
+Is there any specific aspect of LangGraph you&#39;d like to know more about? I&#39;d be happy to do a more focused search on particular features or use cases.
+Output is truncated. View as a scrollable element or open in a text editor. Adjust cell output settings...
+</code></pre></details></section><section id="c27"><details open><summary>§27　python · 18 行</summary><pre class="src"><code><span class="n">events</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span>
+                <span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="p">(</span>
+                    <span class="s2">&quot;Ya that&#39;s helpful. Maybe I&#39;ll &quot;</span>
+                    <span class="s2">&quot;build an autonomous agent with it!&quot;</span>
+                <span class="p">),</span>
+            <span class="p">},</span>
+        <span class="p">],</span>
+    <span class="p">},</span>
+    <span class="n">config</span><span class="p">,</span>
+    <span class="n">stream_mode</span><span class="o">=</span><span class="s2">&quot;values&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">events</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">&quot;messages&quot;</span> <span class="ow">in</span> <span class="n">event</span><span class="p">:</span>
+        <span class="n">event</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">pretty_print</span><span class="p">()</span>
+</code></pre></details></section><section id="c28"><details open><summary>§28　text · 30 行</summary><pre class="src"><code>================================ Human Message =================================
+
+Ya that&#39;s helpful. Maybe I&#39;ll build an autonomous agent with it!
+================================== Ai Message ==================================
+
+[{&#39;text&#39;: &quot;That&#39;s an exciting idea! Building an autonomous agent with LangGraph is indeed a great application of this technology. LangGraph is particularly well-suited for creating complex, multi-step AI workflows, which is perfect for autonomous agents. Let me gather some more specific information about using LangGraph for building autonomous agents.&quot;, &#39;type&#39;: &#39;text&#39;}, {&#39;id&#39;: &#39;toolu_01QWNHhUaeeWcGXvA4eHT7Zo&#39;, &#39;input&#39;: {&#39;query&#39;: &#39;Building autonomous agents with LangGraph examples and tutorials&#39;}, &#39;name&#39;: &#39;tavily_search_results_json&#39;, &#39;type&#39;: &#39;tool_use&#39;}]
+Tool Calls:
+  tavily_search_results_json (toolu_01QWNHhUaeeWcGXvA4eHT7Zo)
+ Call ID: toolu_01QWNHhUaeeWcGXvA4eHT7Zo
+  Args:
+    query: Building autonomous agents with LangGraph examples and tutorials
+================================= Tool Message =================================
+Name: tavily_search_results_json
+
+[{&quot;url&quot;: &quot;https://towardsdatascience.com/building-autonomous-multi-tool-agents-with-gemini-2-0-and-langgraph-ad3d7bd5e79d&quot;, &quot;content&quot;: &quot;Building Autonomous Multi-Tool Agents with Gemini 2.0 and LangGraph | by Youness Mansar | Jan, 2025 | Towards Data Science Building Autonomous Multi-Tool Agents with Gemini 2.0 and LangGraph A practical tutorial with full code examples for building and running multi-tool agents Towards Data Science LLMs are remarkable — they can memorize vast amounts of information, answer general knowledge questions, write code, generate stories, and even fix your grammar. In this tutorial, we are going to build a simple LLM agent that is equipped with four tools that it can use to answer a user&#39;s question. This Agent will have the following specifications: Follow Published in Towards Data Science --------------------------------- Your home for data science and AI. Follow Follow Follow&quot;}, {&quot;url&quot;: &quot;https://github.com/anmolaman20/Tools_and_Agents&quot;, &quot;content&quot;: &quot;GitHub - anmolaman20/Tools_and_Agents: This repository provides resources for building AI agents using Langchain and Langgraph. This repository provides resources for building AI agents using Langchain and Langgraph. This repository provides resources for building AI agents using Langchain and Langgraph. This repository serves as a comprehensive guide for building AI-powered agents using Langchain and Langgraph. It provides hands-on examples, practical tutorials, and resources for developers and AI enthusiasts to master building intelligent systems and workflows. AI Agent Development: Gain insights into creating intelligent systems that think, reason, and adapt in real time. This repository is ideal for AI practitioners, developers exploring language models, or anyone interested in building intelligent systems. This repository provides resources for building AI agents using Langchain and Langgraph.&quot;}]
+================================== Ai Message ==================================
+
+Great idea! Building an autonomous agent with LangGraph is definitely an exciting project. Based on the latest information I&#39;ve found, here are some insights and tips for building autonomous agents with LangGraph:
+
+1. Multi-Tool Agents: LangGraph is particularly well-suited for creating autonomous agents that can use multiple tools. This allows your agent to have a diverse set of capabilities and choose the right tool for each task.
+
+2. Integration with Large Language Models (LLMs): You can combine LangGraph with powerful LLMs like Gemini 2.0 to create more intelligent and capable agents. The LLM can serve as the &quot;brain&quot; of your agent, making decisions and generating responses.
+
+3. Workflow Management: LangGraph excels at managing complex, multi-step AI workflows. This is crucial for autonomous agents that need to break down tasks into smaller steps and execute them in the right order.
+...
+6. Pay attention to how you structure the agent&#39;s decision-making process and workflow.
+7. Don&#39;t forget to implement proper error handling and safety measures, especially if your agent will be interacting with external systems or making important decisions.
+
+Building an autonomous agent is an iterative process, so be prepared to refine and improve your agent over time. Good luck with your project! If you need any more specific information as you progress, feel free to ask.
+Output is truncated. View as a scrollable element or open in a text editor. Adjust cell output settings...
+</code></pre></details></section><section id="c29"><div class="pair"><article class="zh"><small>§29　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§29　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c30"><details open><summary>§30　typescript · 30 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">randomUUID</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;node:crypto&quot;</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">threadId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">randomUUID</span><span class="p">();</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nx">iter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">userInput</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">&quot;I&#39;m learning LangGraph. Could you do some research on it for me?&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">&quot;Ya that&#39;s helpful. Maybe I&#39;ll build an autonomous agent with it!&quot;</span><span class="p">,</span>
+<span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">iter</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`\n--- Conversation Turn </span><span class="si">${</span><span class="nx">iter</span><span class="si">}</span><span class="sb"> ---\n`</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">graph</span><span class="p">.</span><span class="nx">stream</span><span class="p">(</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">role</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;user&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="kt">userInput</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">configurable</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">thread_id</span><span class="o">:</span><span class="w"> </span><span class="kt">threadId</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">streamMode</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;values&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">events</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="s2">&quot;messages&quot;</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">lastMessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">messages</span><span class="p">.</span><span class="nx">at</span><span class="p">(</span><span class="o">-</span><span class="mf">1</span><span class="p">);</span>
+
+<span class="w">      </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span>
+<span class="w">        </span><span class="s2">&quot;=&quot;</span><span class="p">.</span><span class="nx">repeat</span><span class="p">(</span><span class="mf">32</span><span class="p">),</span>
+<span class="w">        </span><span class="sb">`</span><span class="si">${</span><span class="nx">lastMessage</span><span class="o">?</span><span class="p">.</span><span class="nx">getType</span><span class="p">()</span><span class="si">}</span><span class="sb"> Message`</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">&quot;=&quot;</span><span class="p">.</span><span class="nx">repeat</span><span class="p">(</span><span class="mf">32</span><span class="p">)</span>
+<span class="w">      </span><span class="p">);</span>
+<span class="w">      </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">lastMessage</span><span class="o">?</span><span class="p">.</span><span class="nx">text</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></details></section><section id="c31"><details open><summary>§31　text · 84 行</summary><pre class="src"><code>--- Conversation Turn 1 ---
+
+================================ human Message ================================
+I&#39;m learning LangGraph.js. Could you do some research on it for me?
+================================ ai Message ================================
+I&#39;ll search for information about LangGraph.js for you.
+================================ tool Message ================================
+{
+  &quot;query&quot;: &quot;LangGraph.js framework TypeScript langchain what is it tutorial guide&quot;,
+  &quot;follow_up_questions&quot;: null,
+  &quot;answer&quot;: null,
+  &quot;images&quot;: [],
+  &quot;results&quot;: [
+    {
+      &quot;url&quot;: &quot;https://techcommunity.microsoft.com/blog/educatordeveloperblog/an-absolute-beginners-guide-to-langgraph-js/4212496&quot;,
+      &quot;title&quot;: &quot;An Absolute Beginner&#39;s Guide to LangGraph.js&quot;,
+      &quot;content&quot;: &quot;(...)&quot;,
+      &quot;score&quot;: 0.79369855,
+      &quot;raw_content&quot;: null
+    },
+    {
+      &quot;url&quot;: &quot;https://langchain-ai.github.io/langgraphjs/&quot;,
+      &quot;title&quot;: &quot;LangGraph.js&quot;,
+      &quot;content&quot;: &quot;(...)&quot;,
+      &quot;score&quot;: 0.78154784,
+      &quot;raw_content&quot;: null
+    }
+  ],
+  &quot;response_time&quot;: 2.37
+}
+================================ ai Message ================================
+Let me provide you with an overview of LangGraph.js based on the search results:
+
+LangGraph.js is a JavaScript/TypeScript library that&#39;s part of the LangChain ecosystem, specifically designed for creating and managing complex LLM (Large Language Model) based workflows. Here are the key points about LangGraph.js:
+
+1. Purpose:
+- It&#39;s a low-level orchestration framework for building controllable agents
+- Particularly useful for creating agentic workflows where LLMs decide the course of action based on current state
+- Helps model workflows as graphs with nodes and edges
+
+(...)
+
+--- Conversation Turn 2 ---
+
+================================ human Message ================================
+Ya that&#39;s helpful. Maybe I&#39;ll build an autonomous agent with it!
+================================ ai Message ================================
+Let me search for specific information about building autonomous agents with LangGraph.js.
+================================ tool Message ================================
+{
+  &quot;query&quot;: &quot;how to build autonomous agents with LangGraph.js examples tutorial react agent&quot;,
+  &quot;follow_up_questions&quot;: null,
+  &quot;answer&quot;: null,
+  &quot;images&quot;: [],
+  &quot;results&quot;: [
+    {
+      &quot;url&quot;: &quot;https://ai.google.dev/gemini-api/docs/langgraph-example&quot;,
+      &quot;title&quot;: &quot;ReAct agent from scratch with Gemini 2.5 and LangGraph&quot;,
+      &quot;content&quot;: &quot;(...)&quot;,
+      &quot;score&quot;: 0.7602419,
+      &quot;raw_content&quot;: null
+    },
+    {
+      &quot;url&quot;: &quot;https://www.youtube.com/watch?v=ZfjaIshGkmk&quot;,
+      &quot;title&quot;: &quot;Build Autonomous AI Agents with ReAct and LangGraph Tools&quot;,
+      &quot;content&quot;: &quot;(...)&quot;,
+      &quot;score&quot;: 0.7471924,
+      &quot;raw_content&quot;: null
+    }
+  ],
+  &quot;response_time&quot;: 1.98
+}
+================================ ai Message ================================
+Based on the search results, I can provide you with a practical overview of how to build an autonomous agent with LangGraph.js. Here&#39;s what you need to know:
+
+1. Basic Structure for Building an Agent:
+- LangGraph.js provides a ReAct (Reason + Act) pattern implementation
+- The basic components include:
+  - State management for conversation history
+  - Nodes for different actions
+  - Edges for decision-making flow
+  - Tools for specific functionalities
+
+(...)
+</code></pre></details></section><section id="c32"><div class="pair"><article class="zh"><small>§32　中文译文</small><h2>3. 重播完整的状态历史记录</h2>
+<p>现在你已向聊天机器人添加了步骤，你可以 <code>replay</code> 完整的状态历史记录来查看发生的所有情况。</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§32　ORIGINAL</small><h2>3. Replay the full state history</h2>
+<p>Now that you have added steps to the chatbot, you can <code>replay</code> the full state history to see everything that occurred.</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c33"><details open><summary>§33　python · 7 行</summary><pre class="src"><code><span class="n">to_replay</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">for</span> <span class="n">state</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">get_state_history</span><span class="p">(</span><span class="n">config</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Num Messages: &quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">]),</span> <span class="s2">&quot;Next: &quot;</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">next</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">80</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">])</span> <span class="o">==</span> <span class="mi">6</span><span class="p">:</span>
+        <span class="c1"># We are somewhat arbitrarily selecting a specific state based on the number of chat messages in the state.</span>
+        <span class="n">to_replay</span> <span class="o">=</span> <span class="n">state</span>
+</code></pre></details></section><section id="c34"><details open><summary>§34　text · 20 行</summary><pre class="src"><code>Num Messages:  8 Next:  ()
+--------------------------------------------------------------------------------
+Num Messages:  7 Next:  (&#39;chatbot&#39;,)
+--------------------------------------------------------------------------------
+Num Messages:  6 Next:  (&#39;tools&#39;,)
+--------------------------------------------------------------------------------
+Num Messages:  5 Next:  (&#39;chatbot&#39;,)
+--------------------------------------------------------------------------------
+Num Messages:  4 Next:  (&#39;__start__&#39;,)
+--------------------------------------------------------------------------------
+Num Messages:  4 Next:  ()
+--------------------------------------------------------------------------------
+Num Messages:  3 Next:  (&#39;chatbot&#39;,)
+--------------------------------------------------------------------------------
+Num Messages:  2 Next:  (&#39;tools&#39;,)
+--------------------------------------------------------------------------------
+Num Messages:  1 Next:  (&#39;chatbot&#39;,)
+--------------------------------------------------------------------------------
+Num Messages:  0 Next:  (&#39;__start__&#39;,)
+--------------------------------------------------------------------------------
+</code></pre></details></section><section id="c35"><div class="pair"><article class="zh"><small>§35　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§35　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c36"><details open><summary>§36　typescript · 17 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">StateSnapshot</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph&quot;</span><span class="p">;</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nx">toReplay</span><span class="o">:</span><span class="w"> </span><span class="kt">StateSnapshot</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="p">;</span>
+<span class="k">for</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">state</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">graph</span><span class="p">.</span><span class="nx">getStateHistory</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">configurable</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">thread_id</span><span class="o">:</span><span class="w"> </span><span class="kt">threadId</span><span class="w"> </span><span class="p">},</span>
+<span class="p">}))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span>
+<span class="w">    </span><span class="sb">`Num Messages: </span><span class="si">${</span><span class="nx">state</span><span class="p">.</span><span class="nx">values</span><span class="p">.</span><span class="nx">messages</span><span class="p">.</span><span class="nx">length</span><span class="si">}</span><span class="sb">, Next: </span><span class="si">${</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span>
+<span class="w">      </span><span class="nx">state</span><span class="p">.</span><span class="nx">next</span>
+<span class="w">    </span><span class="p">)</span><span class="si">}</span><span class="sb">`</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">.</span><span class="nx">repeat</span><span class="p">(</span><span class="mf">80</span><span class="p">));</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">values</span><span class="p">.</span><span class="nx">messages</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">6</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// We are somewhat arbitrarily selecting a specific state based on the number of chat messages in the state.</span>
+<span class="w">    </span><span class="nx">toReplay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">state</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></details></section><section id="c37"><details open><summary>§37　text · 24 行</summary><pre class="src"><code>Num Messages: 8 Next:  []
+--------------------------------------------------------------------------------
+Num Messages: 7 Next:  [&quot;chatbot&quot;]
+--------------------------------------------------------------------------------
+Num Messages: 6 Next:  [&quot;tools&quot;]
+--------------------------------------------------------------------------------
+Num Messages: 7, Next: [&quot;chatbot&quot;]
+--------------------------------------------------------------------------------
+Num Messages: 6, Next: [&quot;tools&quot;]
+--------------------------------------------------------------------------------
+Num Messages: 5, Next: [&quot;chatbot&quot;]
+--------------------------------------------------------------------------------
+Num Messages: 4, Next: [&quot;__start__&quot;]
+--------------------------------------------------------------------------------
+Num Messages: 4, Next: []
+--------------------------------------------------------------------------------
+Num Messages: 3, Next: [&quot;chatbot&quot;]
+--------------------------------------------------------------------------------
+Num Messages: 2, Next: [&quot;tools&quot;]
+--------------------------------------------------------------------------------
+Num Messages: 1, Next: [&quot;chatbot&quot;]
+--------------------------------------------------------------------------------
+Num Messages: 0, Next: [&quot;__start__&quot;]
+--------------------------------------------------------------------------------
+</code></pre></details></section><section id="c38"><div class="pair"><article class="zh"><small>§38　中文译文</small><p>为图的每个步骤保存检查点。这个 <strong>跨越多次调用</strong> 这样你就可以倒回完整线程的历史记录。</p>
+</article><article lang="en" class="en"><small>§38　ORIGINAL</small><p>Checkpoints are saved for every step of the graph. This <strong>spans invocations</strong> so you can rewind across a full thread's history.</p>
+</article></div></section><section id="c39"><div class="pair"><article class="zh"><small>§39　中文译文</small><h2>从检查点恢复</h2>
+<p><span class="flag">Python</span></p>
+<p>从 <code>to_replay</code> 状态恢复，该状态位于第二次图调用中的 <code>chatbot</code> 节点之后。从这里继续，接下来将调用<strong>行动</strong>节点。</p>
+<p><span class="flag">JavaScript / TypeScript</span></p>
+<p>从 <code>toReplay</code> 状态恢复，该状态位于图调用之一中的特定节点之后。从该点恢复将调用下一个调度节点。</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§39　ORIGINAL</small><h2>Resume from a checkpoint</h2>
+<p><span class="flag">Python</span></p>
+<p>Resume from the <code>to_replay</code> state, which is after the <code>chatbot</code> node in the second graph invocation. Resuming from this point will call the <strong>action</strong> node next.</p>
+<p><span class="flag">JavaScript / TypeScript</span></p>
+<p>Resume from the <code>toReplay</code> state, which is after a specific node in one of the graph invocations. Resuming from this point will call the next scheduled node.</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c40"><details open><summary>§40　python · 2 行</summary><pre class="src"><code><span class="nb">print</span><span class="p">(</span><span class="n">to_replay</span><span class="o">.</span><span class="n">next</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">to_replay</span><span class="o">.</span><span class="n">config</span><span class="p">)</span>
+</code></pre></details></section><section id="c41"><details open><summary>§41　text · 2 行</summary><pre class="src"><code>(&#39;tools&#39;,)
+{&#39;configurable&#39;: {&#39;thread_id&#39;: &#39;1&#39;, &#39;checkpoint_ns&#39;: &#39;&#39;, &#39;checkpoint_id&#39;: &#39;1efd43e3-0c1f-6c4e-8006-891877d65740&#39;}}
+</code></pre></details></section><section id="c42"><div class="pair"><article class="zh"><small>§42　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p>从 <code>toReplay</code> 状态恢复，该状态位于图调用之一中的 <code>chatbot</code> 节点之后。从该点恢复将调用下一个调度节点。</p>
+</article><article lang="en" class="en"><small>§42　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p>Resume from the <code>toReplay</code> state, which is after the <code>chatbot</code> node in one of the graph invocations. Resuming from this point will call the next scheduled node.</p>
+</article></div></section><section id="c43"><details open><summary>§43　typescript · 2 行</summary><pre class="src"><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">toReplay</span><span class="p">.</span><span class="nx">next</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">toReplay</span><span class="p">.</span><span class="nx">config</span><span class="p">);</span>
+</code></pre></details></section><section id="c44"><details open><summary>§44　text · 8 行</summary><pre class="src"><code>[&quot;tools&quot;]
+{
+  configurable: {
+    thread_id: &quot;007708b8-ea9b-4ff7-a7ad-3843364dbf75&quot;,
+    checkpoint_ns: &quot;&quot;,
+    checkpoint_id: &quot;1efd43e3-0c1f-6c4e-8006-891877d65740&quot;
+  }
+}
+</code></pre></details></section><section id="c45"><div class="pair"><article class="zh"><small>§45　中文译文</small><h2>4. 加载某个时刻的状态</h2>
+<p><span class="flag">Python</span></p>
+<p>检查点的 <code>to_replay.config</code> 包含<code>checkpoint_id</code> 时间戳。提供此 <code>checkpoint_id</code> 值将 LangGraph 的检查指针告知 <strong>加载</strong> 从该时刻开始的状态。</p>
+</article><article lang="en" class="en"><small>§45　ORIGINAL</small><h2>4. Load a state from a moment-in-time</h2>
+<p><span class="flag">Python</span></p>
+<p>The checkpoint's <code>to_replay.config</code> contains a <code>checkpoint_id</code> timestamp. Providing this <code>checkpoint_id</code> value tells LangGraph's checkpointer to <strong>load</strong> the state from that moment in time.</p>
+</article></div></section><section id="c46"><details open><summary>§46　python · 4 行</summary><pre class="src"><code><span class="c1"># The `checkpoint_id` in the `to_replay.config` corresponds to a state we&#39;ve persisted to our checkpointer.</span>
+<span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">to_replay</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="n">stream_mode</span><span class="o">=</span><span class="s2">&quot;values&quot;</span><span class="p">):</span>
+    <span class="k">if</span> <span class="s2">&quot;messages&quot;</span> <span class="ow">in</span> <span class="n">event</span><span class="p">:</span>
+        <span class="n">event</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">pretty_print</span><span class="p">()</span>
+</code></pre></details></section><section id="c47"><details open><summary>§47　text · 27 行</summary><pre class="src"><code>================================== Ai Message ==================================
+
+[{&#39;text&#39;: &quot;That&#39;s an exciting idea! Building an autonomous agent with LangGraph is indeed a great application of this technology. LangGraph is particularly well-suited for creating complex, multi-step AI workflows, which is perfect for autonomous agents. Let me gather some more specific information about using LangGraph for building autonomous agents.&quot;, &#39;type&#39;: &#39;text&#39;}, {&#39;id&#39;: &#39;toolu_01QWNHhUaeeWcGXvA4eHT7Zo&#39;, &#39;input&#39;: {&#39;query&#39;: &#39;Building autonomous agents with LangGraph examples and tutorials&#39;}, &#39;name&#39;: &#39;tavily_search_results_json&#39;, &#39;type&#39;: &#39;tool_use&#39;}]
+Tool Calls:
+  tavily_search_results_json (toolu_01QWNHhUaeeWcGXvA4eHT7Zo)
+ Call ID: toolu_01QWNHhUaeeWcGXvA4eHT7Zo
+  Args:
+    query: Building autonomous agents with LangGraph examples and tutorials
+================================= Tool Message =================================
+Name: tavily_search_results_json
+
+[{&quot;url&quot;: &quot;https://towardsdatascience.com/building-autonomous-multi-tool-agents-with-gemini-2-0-and-langgraph-ad3d7bd5e79d&quot;, &quot;content&quot;: &quot;Building Autonomous Multi-Tool Agents with Gemini 2.0 and LangGraph | by Youness Mansar | Jan, 2025 | Towards Data Science Building Autonomous Multi-Tool Agents with Gemini 2.0 and LangGraph A practical tutorial with full code examples for building and running multi-tool agents Towards Data Science LLMs are remarkable — they can memorize vast amounts of information, answer general knowledge questions, write code, generate stories, and even fix your grammar. In this tutorial, we are going to build a simple LLM agent that is equipped with four tools that it can use to answer a user&#39;s question. This Agent will have the following specifications: Follow Published in Towards Data Science --------------------------------- Your home for data science and AI. Follow Follow Follow&quot;}, {&quot;url&quot;: &quot;https://github.com/anmolaman20/Tools_and_Agents&quot;, &quot;content&quot;: &quot;GitHub - anmolaman20/Tools_and_Agents: This repository provides resources for building AI agents using Langchain and Langgraph. This repository provides resources for building AI agents using Langchain and Langgraph. This repository provides resources for building AI agents using Langchain and Langgraph. This repository serves as a comprehensive guide for building AI-powered agents using Langchain and Langgraph. It provides hands-on examples, practical tutorials, and resources for developers and AI enthusiasts to master building intelligent systems and workflows. AI Agent Development: Gain insights into creating intelligent systems that think, reason, and adapt in real time. This repository is ideal for AI practitioners, developers exploring language models, or anyone interested in building intelligent systems. This repository provides resources for building AI agents using Langchain and Langgraph.&quot;}]
+================================== Ai Message ==================================
+
+Great idea! Building an autonomous agent with LangGraph is definitely an exciting project. Based on the latest information I&#39;ve found, here are some insights and tips for building autonomous agents with LangGraph:
+
+1. Multi-Tool Agents: LangGraph is particularly well-suited for creating autonomous agents that can use multiple tools. This allows your agent to have a diverse set of capabilities and choose the right tool for each task.
+
+2. Integration with Large Language Models (LLMs): You can combine LangGraph with powerful LLMs like Gemini 2.0 to create more intelligent and capable agents. The LLM can serve as the &quot;brain&quot; of your agent, making decisions and generating responses.
+
+3. Workflow Management: LangGraph excels at managing complex, multi-step AI workflows. This is crucial for autonomous agents that need to break down tasks into smaller steps and execute them in the right order.
+...
+
+Remember, building an autonomous agent is an iterative process. Start simple and gradually increase complexity as you become more comfortable with LangGraph and its capabilities.
+
+Would you like more information on any specific aspect of building your autonomous agent with LangGraph?
+Output is truncated. View as a scrollable element or open in a text editor. Adjust cell output settings...
+</code></pre></details></section><section id="c48"><div class="pair"><article class="zh"><small>§48　中文译文</small><p>该图从 <code>tools</code> 节点恢复执行。你可以看出情况就是如此，因为上面打印的第一个值是我们搜索引擎工具的响应。</p>
+<p><span class="flag">JavaScript / TypeScript</span></p>
+<p>检查点的 <code>toReplay.config</code> 包含<code>checkpoint_id</code> 时间戳。提供此 <code>checkpoint_id</code> 值将 LangGraph 的检查指针告知 <strong>加载</strong> 从该时刻开始的状态。</p>
+</article><article lang="en" class="en"><small>§48　ORIGINAL</small><p>The graph resumed execution from the <code>tools</code> node. You can tell this is the case since the first value printed above is the response from our search engine tool.</p>
+<p><span class="flag">JavaScript / TypeScript</span></p>
+<p>The checkpoint's <code>toReplay.config</code> contains a <code>checkpoint_id</code> timestamp. Providing this <code>checkpoint_id</code> value tells LangGraph's checkpointer to <strong>load</strong> the state from that moment in time.</p>
+</article></div></section><section id="c49"><details open><summary>§49　typescript · 16 行</summary><pre class="src"><code><span class="c1">// The `checkpoint_id` in the `toReplay.config` corresponds to a state we&#39;ve persisted to our checkpointer.</span>
+<span class="k">for</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">graph</span><span class="p">.</span><span class="nx">stream</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">...</span><span class="nx">toReplay</span><span class="o">?</span><span class="p">.</span><span class="nx">config</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">streamMode</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;values&quot;</span><span class="p">,</span>
+<span class="p">}))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="s2">&quot;messages&quot;</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">lastMessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">messages</span><span class="p">.</span><span class="nx">at</span><span class="p">(</span><span class="o">-</span><span class="mf">1</span><span class="p">);</span>
+
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span>
+<span class="w">      </span><span class="s2">&quot;=&quot;</span><span class="p">.</span><span class="nx">repeat</span><span class="p">(</span><span class="mf">32</span><span class="p">),</span>
+<span class="w">      </span><span class="sb">`</span><span class="si">${</span><span class="nx">lastMessage</span><span class="o">?</span><span class="p">.</span><span class="nx">getType</span><span class="p">()</span><span class="si">}</span><span class="sb"> Message`</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">&quot;=&quot;</span><span class="p">.</span><span class="nx">repeat</span><span class="p">(</span><span class="mf">32</span><span class="p">)</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">lastMessage</span><span class="o">?</span><span class="p">.</span><span class="nx">text</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></details></section><section id="c50"><details open><summary>§50　text · 46 行</summary><pre class="src"><code>================================ ai Message ================================
+Let me search for specific information about building autonomous agents with LangGraph.js.
+================================ tool Message ================================
+{
+  &quot;query&quot;: &quot;how to build autonomous agents with LangGraph.js examples tutorial&quot;,
+  &quot;follow_up_questions&quot;: null,
+  &quot;answer&quot;: null,
+  &quot;images&quot;: [],
+  &quot;results&quot;: [
+    {
+      &quot;url&quot;: &quot;https://www.mongodb.com/developer/languages/typescript/build-javascript-ai-agent-langgraphjs-mongodb/&quot;,
+      &quot;title&quot;: &quot;Build a JavaScript AI Agent With LangGraph.js and MongoDB&quot;,
+      &quot;content&quot;: &quot;(...)&quot;,
+      &quot;score&quot;: 0.7672197,
+      &quot;raw_content&quot;: null
+    },
+    {
+      &quot;url&quot;: &quot;https://medium.com/@lorevanoudenhove/how-to-build-ai-agents-with-langgraph-a-step-by-step-guide-5d84d9c7e832&quot;,
+      &quot;title&quot;: &quot;How to Build AI Agents with LangGraph: A Step-by-Step Guide&quot;,
+      &quot;content&quot;: &quot;(...)&quot;,
+      &quot;score&quot;: 0.7407191,
+      &quot;raw_content&quot;: null
+    }
+  ],
+  &quot;response_time&quot;: 0.82
+}
+================================ ai Message ================================
+Based on the search results, I can share some practical information about building autonomous agents with LangGraph.js. Here are some concrete examples and approaches:
+
+1. Example HR Assistant Agent:
+- Can handle HR-related queries using employee information
+- Features include:
+  - Starting and continuing conversations
+  - Looking up information using vector search
+  - Persisting conversation state using checkpoints
+  - Managing threaded conversations
+
+2. Energy Savings Calculator Agent:
+- Functions as a lead generation tool for solar panel sales
+- Capabilities include:
+  - Calculating potential energy savings
+  - Handling multi-step conversations
+  - Processing user inputs for personalized estimates
+  - Managing conversation state
+
+(...)
+</code></pre></details></section><section id="c51"><div class="pair"><article class="zh"><small>§51　中文译文</small><p>该图从 <code>tools</code> 节点恢复执行。你可以看出情况就是如此，因为上面打印的第一个值是我们搜索引擎工具的响应。</p>
+<p><strong>恭喜！</strong> 你现在已经在 LangGraph 中使用了时间旅行检查点遍历。能够倒回并探索替代路径，为调试、实验和交互式应用程序打开了一个充满可能性的世界。</p>
+</article><article lang="en" class="en"><small>§51　ORIGINAL</small><p>The graph resumed execution from the <code>tools</code> node. You can tell this is the case since the first value printed above is the response from our search engine tool.</p>
+<p><strong>Congratulations!</strong> You've now used time-travel checkpoint traversal in LangGraph. Being able to rewind and explore alternative paths opens up a world of possibilities for debugging, experimentation, and interactive applications.</p>
+</article></div></section><section id="c52"><div class="pair"><article class="zh"><small>§52　中文译文</small><h2>了解更多</h2>
+<p>通过探索部署和高级功能，进一步推进你的 LangGraph 之旅：</p>
+<ul>
+<li><strong><a href="../../08-%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%9D%83%E9%99%90/00-%E6%9C%AC%E5%9C%B0%E6%9C%8D%E5%8A%A1/00-%E6%9C%AC%E5%9C%B0%E6%9C%8D%E5%8A%A1%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">LangGraph 服务器快速入门</a></strong>：在本地启动 LangGraph 服务器并使用 REST API 和 LangGraph Studio Web UI 与其交互。</li>
+<li><strong><a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/cloud/quick_start.md">LangGraph 平台快速入门</a></strong>：使用LangGraph 平台部署LangGraph 应用程序。</li>
+<li><strong><a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/concepts/langgraph_platform.md">LangGraph 平台概念</a></strong>：了解LangGraph平台的基本概念。</li>
+</ul>
+</article><article lang="en" class="en"><small>§52　ORIGINAL</small><h2>Learn more</h2>
+<p>Take your LangGraph journey further by exploring deployment and advanced features:</p>
+<ul>
+<li><strong><a href="../../08-%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%9D%83%E9%99%90/00-%E6%9C%AC%E5%9C%B0%E6%9C%8D%E5%8A%A1/00-%E6%9C%AC%E5%9C%B0%E6%9C%8D%E5%8A%A1%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">LangGraph Server quickstart</a></strong>: Launch a LangGraph server locally and interact with it using the REST API and LangGraph Studio Web UI.</li>
+<li><strong><a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/cloud/quick_start.md">LangGraph Platform quickstart</a></strong>: Deploy your LangGraph app using LangGraph Platform.</li>
+<li><strong><a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/concepts/langgraph_platform.md">LangGraph Platform concepts</a></strong>: Understand the foundational concepts of the LangGraph Platform.</li>
+</ul>
+</article></div></section><section id="c53"><h2>注释、提示词和输出对照</h2><details class="terms"><summary>示例 2 · 2 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L27 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+<tr><td>L33 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 3 · 3 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L23 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+<tr><td>L24 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+<tr><td>L25 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 4 · 2 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L8 · 文</td><td lang="en">I&#x27;m learning LangGraph.</td><td>我正在学习LangGraph。</td></tr>
+<tr><td>L9 · 文</td><td lang="en">Could you do some research on it for me?</td><td>你能为我做一些研究吗？</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 5 · 21 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">Human Message</td><td>用户消息</td></tr>
+<tr><td>L3 · 出</td><td lang="en">I&#x27;m learning LangGraph. Could you do some research on it for me?</td><td>我正在学习LangGraph。你能为我做一些研究吗？</td></tr>
+<tr><td>L4 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L6 · 出</td><td lang="en">Certainly! I&#x27;d be happy to research LangGraph for you. To get the most up-to-date and accurate information, I&#x27;ll use the Tavily search engine to look this up. Let me do that for you now.</td><td>当然！我很乐意为你研究LangGraph。为了获得最新、最准确的信息，我将使用 Tavily 搜索引擎进行查找。现在让我为你做这件事。</td></tr>
+<tr><td>L6 · 出</td><td lang="en">LangGraph latest information and features</td><td>LangGraph最新信息和功能</td></tr>
+<tr><td>L7 · 出</td><td lang="en">Tool Calls:</td><td>工具调用</td></tr>
+<tr><td>L9 · 出</td><td lang="en">Call ID: toolu_01BscbfJJB9EWJFqGrN6E54e</td><td>来电号码：toolu_01BscbfJJB9EWJFqGrN6E54e</td></tr>
+<tr><td>L11 · 出</td><td lang="en">query: LangGraph latest information and features</td><td>查询：LangGraph最新信息及功能</td></tr>
+<tr><td>L12 · 出</td><td lang="en">Tool Message</td><td>工具消息</td></tr>
+<tr><td>L13 · 出</td><td lang="en">Name: tavily_search_results_json</td><td>姓名：tavily_search_results_json</td></tr>
+<tr><td>L15 · 出</td><td lang="en">LangChain, a leading platform in the AI development space, has released its latest updates, showcasing new use cases and enhancements across its ecosystem. According to the LangChain Blog, the updates cover advancements in LangGraph Platform, LangSmith&#x27;s self-improving evaluators, and revamped documentation for LangGraph.</td><td>人工智能开发领域的领先平台LangChain发布了最新更新，展示了整个生态系统的新用例和增强功能。根据LangChain博客，更新涵盖LangGraph平台的进步、LangSmith的自我改进评估器以及LangGraph的修改文档。</td></tr>
+<tr><td>L15 · 出</td><td lang="en">With these learnings under our belt, we decided to couple some of our latest offerings under LangGraph Platform. LangGraph Platform today includes LangGraph Server, LangGraph Studio, plus the CLI and SDK. ... we added features in LangGraph Server to deliver on a few key value areas. Below, we&#x27;ll focus on these aspects of LangGraph Platform.</td><td>有了这些经验，我们决定将我们的一些最新产品结合到 LangGraph 平台下。 LangGraph 平台目前包括 LangGraph 服务器、LangGraph Studio，以及 CLI 和 SDK。 ...我们在 LangGraph 服务器中添加了功能，以实现一些关键价值领域。下面，我们重点关注LangGraph平台的这几个方面。</td></tr>
+<tr><td>L16 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L18 · 出</td><td lang="en">Thank you for your patience. I&#x27;ve found some recent information about LangGraph for you. Let me summarize the key points:</td><td>感谢你的耐心等待。我为你找到了一些关于LangGraph的最新信息。我总结一下要点：</td></tr>
+<tr><td>L20 · 出</td><td lang="en">1. LangGraph is part of the LangChain ecosystem, which is a leading platform in AI development.</td><td>1. LangGraph 属于 LangChain 生态系统，后者是 AI 开发领域的领先平台。</td></tr>
+<tr><td>L22 · 出</td><td lang="en">2. Recent updates and features of LangGraph include:</td><td>2. LangGraph近期更新及功能包括：</td></tr>
+<tr><td>L24 · 出</td><td lang="en">a. LangGraph Platform: This seems to be a cloud-based version of LangGraph, though specific details weren&#x27;t provided in the search results.</td><td>a. LangGraph平台：这似乎是LangGraph的基于云的版本，但搜索结果中没有提供具体细节。</td></tr>
+<tr><td>L26 · 出</td><td lang="en">3. Keep an eye on LangGraph Platform developments, as cloud-based solutions often provide an easier starting point for learners.</td><td>3. 密切关注LangGraph 平台开发，因为基于云的解决方案通常为学习者提供更简单的起点。</td></tr>
+<tr><td>L27 · 出</td><td lang="en">4. Consider how LangGraph fits into the broader LangChain ecosystem, especially its interaction with tools like LangSmith.</td><td>4. 考虑LangGraph如何适应更广泛的LangChain生态系统，尤其是它与LangSmith等工具的交互。</td></tr>
+<tr><td>L29 · 出</td><td lang="en">Is there any specific aspect of LangGraph you&#x27;d like to know more about? I&#x27;d be happy to do a more focused search on particular features or use cases.</td><td>你想进一步了解 LangGraph 的任何具体方面吗？我很乐意对特定功能或用例进行更集中的搜索。</td></tr>
+<tr><td>L30 · 出</td><td lang="en">Output is truncated. View as a scrollable element or open in a text editor. Adjust cell output settings...</td><td>输出被截断。作为可滚动元素查看或在文本编辑器中打开。调整单元格输出设置...</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 6 · 2 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L7 · 文</td><td lang="en">Ya that&#x27;s helpful. Maybe I&#x27;ll</td><td>是的，这很有帮助。也许我会</td></tr>
+<tr><td>L8 · 文</td><td lang="en">build an autonomous agent with it!</td><td>用它构建一个自主的智能体！</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 7 · 22 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">Human Message</td><td>用户消息</td></tr>
+<tr><td>L3 · 出</td><td lang="en">Ya that&#x27;s helpful. Maybe I&#x27;ll build an autonomous agent with it!</td><td>是的，这很有帮助。也许我会用它构建一个自主的智能体！</td></tr>
+<tr><td>L4 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L6 · 出</td><td lang="en">That&#x27;s an exciting idea! Building an autonomous agent with LangGraph is indeed a great application of this technology. LangGraph is particularly well-suited for creating complex, multi-step AI workflows, which is perfect for autonomous agents. Let me gather some more specific information about using LangGraph for building autonomous agents.</td><td>这是一个令人兴奋的想法！构建一个具有LangGraph的自主智能体确实是这项技术的一个很好的应用。 LangGraph 特别适合创建复杂的多步骤人工智能工作流，非常适合自主智能体。让我收集一些有关使用 LangGraph 构建自主 智能体的更具体信息。</td></tr>
+<tr><td>L6 · 出</td><td lang="en">Building autonomous agents with LangGraph examples and tutorials</td><td>使用 LangGraph 示例和教程构建自主 智能体</td></tr>
+<tr><td>L7 · 出</td><td lang="en">Tool Calls:</td><td>工具调用</td></tr>
+<tr><td>L9 · 出</td><td lang="en">Call ID: toolu_01QWNHhUaeeWcGXvA4eHT7Zo</td><td>来电号码：toolu_01QWNHhUaeeWcGXvA4eHT7Zo</td></tr>
+<tr><td>L11 · 出</td><td lang="en">query: Building autonomous agents with LangGraph examples and tutorials</td><td>查询：使用 LangGraph 示例和教程构建自主 智能体</td></tr>
+<tr><td>L12 · 出</td><td lang="en">Tool Message</td><td>工具消息</td></tr>
+<tr><td>L13 · 出</td><td lang="en">Name: tavily_search_results_json</td><td>姓名：tavily_search_results_json</td></tr>
+<tr><td>L15 · 出</td><td lang="en">Building Autonomous Multi-Tool Agents with Gemini 2.0 and LangGraph | by Youness Mansar | Jan, 2025 | Towards Data Science Building Autonomous Multi-Tool Agents with Gemini 2.0 and LangGraph A practical tutorial with full code examples for building and running multi-tool agents Towards Data Science LLMs are remarkable — they can memorize vast amounts of information, answer general knowledge questions, write code, generate stories, and even fix your grammar. In this tutorial, we are going to build a simple LLM agent that is equipped with four tools that it can use to answer a user&#x27;s question. This Agent will have the following specifications: Follow Published in Towards Data Science   Your home for data science and AI. Follow Follow Follow</td><td>使用 Gemini 2.0 和 LangGraph 构建自主多工具 智能体 |作者：Youness Mansar | 2025 年 1 月 | Towards Data Science 使用 Gemini 2.0 和 LangGraph 构建自主多工具 智能体 实用教程，包含用于构建和运行多工具 智能体的完整代码示例 Towards Data Science 大语言模型非常出色 - 它们可以记住大量信息，回答一般知识问题，编写代码，生成故事，甚至修复语法。在本教程中，我们将构建一个简单的大语言模型智能体，它配备了四种工具，可用于回答用户的问题。该智能体将具有以下规格： 关注 发表于《迈向数据科学》 你的数据科学和人工智能之家。关注 关注 关注</td></tr>
+<tr><td>L15 · 出</td><td lang="en">GitHub - anmolaman20/Tools_and_Agents: This repository provides resources for building AI agents using Langchain and Langgraph. This repository provides resources for building AI agents using Langchain and Langgraph. This repository provides resources for building AI agents using Langchain and Langgraph. This repository serves as a comprehensive guide for building AI-powered agents using Langchain and Langgraph. It provides hands-on examples, practical tutorials, and resources for developers and AI enthusiasts to master building intelligent systems and workflows. AI Agent Development: Gain insights into creating intelligent systems that think, reason, and adapt in real time.</td><td>GitHub - anmolaman20/Tools_and_Agents：该存储库提供了使用 Langchain 和 Langgraph 构建 智能体的资源。该存储库提供了使用 Langchain 和 Langgraph 构建 智能体的资源。该存储库提供了使用 Langchain 和 Langgraph 构建 智能体的资源。该存储库可作为使用 Langchain 和 Langgraph 构建人工智能驱动的智能体的综合指南。它为开发人员和人工智能爱好者提供实践示例、实用教程和资源，帮助他们掌握构建智能系统和工作流。 智能体开发：深入了解创建实时思考、推理和适应的智能系统。</td></tr>
+<tr><td>L15 · 出</td><td lang="en">This repository is ideal for AI practitioners, developers exploring language models, or anyone interested in building intelligent systems. This repository provides resources for building AI agents using Langchain and Langgraph.</td><td>该存储库非常适合人工智能从业者、探索语言模型的开发人员或任何对构建智能系统感兴趣的人。该存储库提供了使用 Langchain 和 Langgraph 构建 智能体的资源。</td></tr>
+<tr><td>L16 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L18 · 出</td><td lang="en">Great idea! Building an autonomous agent with LangGraph is definitely an exciting project. Based on the latest information I&#x27;ve found, here are some insights and tips for building autonomous agents with LangGraph:</td><td>好主意！构建具有LangGraph的自主智能体绝对是一个令人兴奋的项目。根据我找到的最新信息，以下是使用 LangGraph 构建自主 智能体的一些见解和技巧：</td></tr>
+<tr><td>L20 · 出</td><td lang="en">1. Multi-Tool Agents: LangGraph is particularly well-suited for creating autonomous agents that can use multiple tools. This allows your agent to have a diverse set of capabilities and choose the right tool for each task.</td><td>1. 多工具智能体：LangGraph特别适合创建可以使用多种工具的自主智能体。这使得你的智能体能够拥有多种功能，并为每项任务选择正确的工具。</td></tr>
+<tr><td>L22 · 出</td><td lang="en">2. Integration with Large Language Models (LLMs): You can combine LangGraph with powerful LLMs like Gemini 2.0 to create more intelligent and capable agents. The LLM can serve as the &quot;brain&quot; of your agent, making decisions and generating responses.</td><td>2. 与Large Language Models（大语言模型）集成：你可以将LangGraph与Gemini 2.0等强大的大语言模型结合起来，创建更智能、更有能力的智能体。大语言模型可以充当智能体的“大脑”，做出决策并生成响应。</td></tr>
+<tr><td>L24 · 出</td><td lang="en">3. Workflow Management: LangGraph excels at managing complex, multi-step AI workflows. This is crucial for autonomous agents that need to break down tasks into smaller steps and execute them in the right order.</td><td>3. 工作流管理：LangGraph擅长管理复杂、多步骤的人工智能工作流。这对于需要将任务分解为更小的步骤并以正确的顺序执行的自主智能体来说至关重要。</td></tr>
+<tr><td>L26 · 出</td><td lang="en">6. Pay attention to how you structure the agent&#x27;s decision-making process and workflow.</td><td>6. 注意如何构建智能体的决策过程和工作流。</td></tr>
+<tr><td>L27 · 出</td><td lang="en">7. Don&#x27;t forget to implement proper error handling and safety measures, especially if your agent will be interacting with external systems or making important decisions.</td><td>7. 不要忘记实施适当的错误处理和安全措施，特别是当你的智能体将与外部系统交互或做出重要决策时。</td></tr>
+<tr><td>L29 · 出</td><td lang="en">Building an autonomous agent is an iterative process, so be prepared to refine and improve your agent over time. Good luck with your project! If you need any more specific information as you progress, feel free to ask.</td><td>构建自主 智能体是一个迭代过程，因此请准备好随着时间的推移完善和改进你的智能体。祝你的项目好运！如果你在进步过程中需要任何更具体的信息，请随时询问。</td></tr>
+<tr><td>L30 · 出</td><td lang="en">Output is truncated. View as a scrollable element or open in a text editor. Adjust cell output settings...</td><td>输出被截断。作为可滚动元素查看或在文本编辑器中打开。调整单元格输出设置...</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 8 · 4 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L7 · 文</td><td lang="en">I&#x27;m learning LangGraph. Could you do some research on it for me?</td><td>我正在学习LangGraph。你能为我做一些研究吗？</td></tr>
+<tr><td>L8 · 文</td><td lang="en">Ya that&#x27;s helpful. Maybe I&#x27;ll build an autonomous agent with it!</td><td>是的，这很有帮助。也许我会用它构建一个自主的智能体！</td></tr>
+<tr><td>L12 · 文</td><td lang="en">--- Conversation Turn ${iter} ---</td><td>--- 对话转向${iter} ---</td></tr>
+<tr><td>L24 · 文</td><td lang="en">${lastMessage?.getType()} Message</td><td>${lastMessage?.getType()} 留言</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 9 · 54 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">--- Conversation Turn 1 ---</td><td>--- 对话第 1 回合 ---</td></tr>
+<tr><td>L3 · 出</td><td lang="en">human Message</td><td>人类讯息</td></tr>
+<tr><td>L4 · 出</td><td lang="en">I&#x27;m learning LangGraph.js. Could you do some research on it for me?</td><td>我正在学习 LangGraph.js。你能为我做一些研究吗？</td></tr>
+<tr><td>L5 · 出</td><td lang="en">ai Message</td><td>艾留言</td></tr>
+<tr><td>L6 · 出</td><td lang="en">I&#x27;ll search for information about LangGraph.js for you.</td><td>我帮你搜索一下LangGraph.js的信息。</td></tr>
+<tr><td>L7 · 出</td><td lang="en">tool Message</td><td>工具留言</td></tr>
+<tr><td>L9 · 出</td><td lang="en">&quot;query&quot;: &quot;LangGraph.js framework TypeScript langchain what is it tutorial guide&quot;,</td><td>&quot;query&quot;: &quot;LangGraph.js框架TypeScript langchain是什么教程指南&quot;,</td></tr>
+<tr><td>L10 · 出</td><td lang="en">&quot;follow_up_questions&quot;: null,</td><td>“follow_up_questions”：空，</td></tr>
+<tr><td>L11 · 出</td><td lang="en">&quot;answer&quot;: null,</td><td>“答案”：空，</td></tr>
+<tr><td>L12 · 出</td><td lang="en">&quot;images&quot;: [],</td><td>“图像”：[]，</td></tr>
+<tr><td>L13 · 出</td><td lang="en">&quot;results&quot;: [</td><td>“结果”：[</td></tr>
+<tr><td>L16 · 出</td><td lang="en">&quot;title&quot;: &quot;An Absolute Beginner&#x27;s Guide to LangGraph.js&quot;,</td><td>&quot;title&quot;: &quot;LangGraph.js 绝对初学者指南&quot;,</td></tr>
+<tr><td>L17 · 出</td><td lang="en">&quot;content&quot;: &quot;(...)&quot;,</td><td>“内容”：“（...）”，</td></tr>
+<tr><td>L18 · 出</td><td lang="en">&quot;score&quot;: 0.79369855,</td><td>“分数”：0.79369855，</td></tr>
+<tr><td>L19 · 出</td><td lang="en">&quot;raw_content&quot;: null</td><td>“raw_content”：空</td></tr>
+<tr><td>L23 · 出</td><td lang="en">&quot;title&quot;: &quot;LangGraph.js&quot;,</td><td>&quot;标题&quot;: &quot;LangGraph.js&quot;,</td></tr>
+<tr><td>L24 · 出</td><td lang="en">&quot;content&quot;: &quot;(...)&quot;,</td><td>“内容”：“（...）”，</td></tr>
+<tr><td>L25 · 出</td><td lang="en">&quot;score&quot;: 0.78154784,</td><td>“分数”：0.78154784，</td></tr>
+<tr><td>L26 · 出</td><td lang="en">&quot;raw_content&quot;: null</td><td>“raw_content”：空</td></tr>
+<tr><td>L31 · 出</td><td lang="en">ai Message</td><td>艾留言</td></tr>
+<tr><td>L32 · 出</td><td lang="en">Let me provide you with an overview of LangGraph.js based on the search results:</td><td>我根据搜索结果给大家介绍一下LangGraph.js的概况：</td></tr>
+<tr><td>L34 · 出</td><td lang="en">LangGraph.js is a JavaScript/TypeScript library that&#x27;s part of the LangChain ecosystem, specifically designed for creating and managing complex LLM (Large Language Model) based workflows. Here are the key points about LangGraph.js:</td><td>LangGraph.js 是JavaScript/TypeScript 库，是LangChain 生态系统的一部分，专为创建和管理基于复杂大语言模型（Large Language Model）的工作流而设计。以下是LangGraph.js的要点：</td></tr>
+<tr><td>L36 · 出</td><td lang="en">1. Purpose:</td><td>1. 目的：</td></tr>
+<tr><td>L37 · 出</td><td lang="en">- It&#x27;s a low-level orchestration framework for building controllable agents</td><td>- 这是一个用于构建可控智能体的低级编排框架</td></tr>
+<tr><td>L38 · 出</td><td lang="en">- Particularly useful for creating agentic workflows where LLMs decide the course of action based on current state</td><td>- 对于创建智能体工作流特别有用，其中大语言模型根据当前状态决定行动过程</td></tr>
+<tr><td>L39 · 出</td><td lang="en">- Helps model workflows as graphs with nodes and edges</td><td>- 帮助将工作流建模为具有节点和边的图</td></tr>
+<tr><td>L43 · 出</td><td lang="en">--- Conversation Turn 2 ---</td><td>--- 对话第二轮 ---</td></tr>
+<tr><td>L45 · 出</td><td lang="en">human Message</td><td>人类讯息</td></tr>
+<tr><td>L46 · 出</td><td lang="en">Ya that&#x27;s helpful. Maybe I&#x27;ll build an autonomous agent with it!</td><td>是的，这很有帮助。也许我会用它构建一个自主的智能体！</td></tr>
+<tr><td>L47 · 出</td><td lang="en">ai Message</td><td>艾留言</td></tr>
+<tr><td>L48 · 出</td><td lang="en">Let me search for specific information about building autonomous agents with LangGraph.js.</td><td>让我搜索一下关于使用LangGraph.js构建自主智能体的具体信息。</td></tr>
+<tr><td>L49 · 出</td><td lang="en">tool Message</td><td>工具留言</td></tr>
+<tr><td>L51 · 出</td><td lang="en">&quot;query&quot;: &quot;how to build autonomous agents with LangGraph.js examples tutorial react agent&quot;,</td><td>&quot;query&quot;: &quot;如何使用 LangGraph.js 示例教程 React 智能体构建自主 智能体&quot;,</td></tr>
+<tr><td>L52 · 出</td><td lang="en">&quot;follow_up_questions&quot;: null,</td><td>“follow_up_questions”：空，</td></tr>
+<tr><td>L53 · 出</td><td lang="en">&quot;answer&quot;: null,</td><td>“答案”：空，</td></tr>
+<tr><td>L54 · 出</td><td lang="en">&quot;images&quot;: [],</td><td>“图像”：[]，</td></tr>
+<tr><td>L55 · 出</td><td lang="en">&quot;results&quot;: [</td><td>“结果”：[</td></tr>
+<tr><td>L58 · 出</td><td lang="en">&quot;title&quot;: &quot;ReAct agent from scratch with Gemini 2.5 and LangGraph&quot;,</td><td>&quot;title&quot;: &quot;使用 Gemini 2.5 和 LangGraph 从头开始构建ReAct 智能体&quot;,</td></tr>
+<tr><td>L59 · 出</td><td lang="en">&quot;content&quot;: &quot;(...)&quot;,</td><td>“内容”：“（...）”，</td></tr>
+<tr><td>L60 · 出</td><td lang="en">&quot;score&quot;: 0.7602419,</td><td>“分数”：0.7602419，</td></tr>
+<tr><td>L61 · 出</td><td lang="en">&quot;raw_content&quot;: null</td><td>“raw_content”：空</td></tr>
+<tr><td>L65 · 出</td><td lang="en">&quot;title&quot;: &quot;Build Autonomous AI Agents with ReAct and LangGraph Tools&quot;,</td><td>&quot;title&quot;: &quot;使用 ReAct 和 LangGraph 工具构建自主智能体&quot;,</td></tr>
+<tr><td>L66 · 出</td><td lang="en">&quot;content&quot;: &quot;(...)&quot;,</td><td>“内容”：“（...）”，</td></tr>
+<tr><td>L67 · 出</td><td lang="en">&quot;score&quot;: 0.7471924,</td><td>“分数”：0.7471924，</td></tr>
+<tr><td>L68 · 出</td><td lang="en">&quot;raw_content&quot;: null</td><td>“raw_content”：空</td></tr>
+<tr><td>L73 · 出</td><td lang="en">ai Message</td><td>艾留言</td></tr>
+<tr><td>L74 · 出</td><td lang="en">Based on the search results, I can provide you with a practical overview of how to build an autonomous agent with LangGraph.js. Here&#x27;s what you need to know:</td><td>根据搜索结果，我可以为你提供如何使用 LangGraph.js 构建自主 智能体的实用概述。以下是你需要了解的内容：</td></tr>
+<tr><td>L76 · 出</td><td lang="en">1. Basic Structure for Building an Agent:</td><td>1. 构建智能体的基本结构：</td></tr>
+<tr><td>L77 · 出</td><td lang="en">- LangGraph.js provides a ReAct (Reason + Act) pattern implementation</td><td>- LangGraph.js 提供ReAct（理性 + 行动）模式实现</td></tr>
+<tr><td>L78 · 出</td><td lang="en">- The basic components include:</td><td>- 基本组件包括：</td></tr>
+<tr><td>L79 · 出</td><td lang="en">- State management for conversation history</td><td>- 对话历史的状态管理</td></tr>
+<tr><td>L80 · 出</td><td lang="en">- Nodes for different actions</td><td>- 不同动作的节点</td></tr>
+<tr><td>L81 · 出</td><td lang="en">- Edges for decision-making flow</td><td>- 决策流程的优势</td></tr>
+<tr><td>L82 · 出</td><td lang="en">- Tools for specific functionalities</td><td>- 用于特定功能的工具</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 10 · 2 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L3 · 文</td><td lang="en">Num Messages:</td><td>消息数：</td></tr>
+<tr><td>L6 · 注</td><td lang="en">We are somewhat arbitrarily selecting a specific state based on the number of chat messages in the state.</td><td>我们根据某个状态中的聊天消息数量来任意选择一个特定的状态。</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 11 · 10 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">Num Messages:  8 Next:  ()</td><td>消息数：8 下一条：()</td></tr>
+<tr><td>L3 · 出</td><td lang="en">Num Messages:  7 Next:  (&#x27;chatbot&#x27;,)</td><td>消息数：7 下一条：(&#x27;chatbot&#x27;,)</td></tr>
+<tr><td>L5 · 出</td><td lang="en">Num Messages:  6 Next:  (&#x27;tools&#x27;,)</td><td>消息数：6 下一条：(&#x27;工具&#x27;,)</td></tr>
+<tr><td>L7 · 出</td><td lang="en">Num Messages:  5 Next:  (&#x27;chatbot&#x27;,)</td><td>消息数：5 下一条：(&#x27;chatbot&#x27;,)</td></tr>
+<tr><td>L9 · 出</td><td lang="en">Num Messages:  4 Next:  (&#x27;__start__&#x27;,)</td><td>消息数：4 下一条：(&#x27;__start__&#x27;,)</td></tr>
+<tr><td>L11 · 出</td><td lang="en">Num Messages:  4 Next:  ()</td><td>消息数：4 下一条：()</td></tr>
+<tr><td>L13 · 出</td><td lang="en">Num Messages:  3 Next:  (&#x27;chatbot&#x27;,)</td><td>消息数：3 下一条：(&#x27;chatbot&#x27;,)</td></tr>
+<tr><td>L15 · 出</td><td lang="en">Num Messages:  2 Next:  (&#x27;tools&#x27;,)</td><td>消息数：2 下一条：(&#x27;工具&#x27;,)</td></tr>
+<tr><td>L17 · 出</td><td lang="en">Num Messages:  1 Next:  (&#x27;chatbot&#x27;,)</td><td>消息数：1 下一条：(&#x27;chatbot&#x27;,)</td></tr>
+<tr><td>L19 · 出</td><td lang="en">Num Messages:  0 Next:  (&#x27;__start__&#x27;,)</td><td>消息数: 0 下一条: (&#x27;__start__&#x27;,)</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 12 · 2 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L8 · 文</td><td lang="en">Num Messages: ${state.values.messages.length}, Next: ${JSON.stringify(</td><td>消息数：${state.values.messages.length}，下一条：${JSON.stringify(</td></tr>
+<tr><td>L14 · 注</td><td lang="en">We are somewhat arbitrarily selecting a specific state based on the number of chat messages in the state.</td><td>我们根据某个状态中的聊天消息数量来任意选择一个特定的状态。</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 13 · 12 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">Num Messages: 8 Next:  []</td><td>消息数：8 下一条：[]</td></tr>
+<tr><td>L3 · 出</td><td lang="en">Num Messages: 7 Next:  [&quot;chatbot&quot;]</td><td>消息数：7 下一条：[“聊天机器人”]</td></tr>
+<tr><td>L5 · 出</td><td lang="en">Num Messages: 6 Next:  [&quot;tools&quot;]</td><td>消息数：6 下一条：[“工具”]</td></tr>
+<tr><td>L7 · 出</td><td lang="en">Num Messages: 7, Next: [&quot;chatbot&quot;]</td><td>消息数：7，下一条：[“聊天机器人”]</td></tr>
+<tr><td>L9 · 出</td><td lang="en">Num Messages: 6, Next: [&quot;tools&quot;]</td><td>消息数：6，下一条：[“工具”]</td></tr>
+<tr><td>L11 · 出</td><td lang="en">Num Messages: 5, Next: [&quot;chatbot&quot;]</td><td>消息数：5，下一条：[“聊天机器人”]</td></tr>
+<tr><td>L13 · 出</td><td lang="en">Num Messages: 4, Next: [&quot;__start__&quot;]</td><td>消息数: 4, 下一条: [&quot;__start__&quot;]</td></tr>
+<tr><td>L15 · 出</td><td lang="en">Num Messages: 4, Next: []</td><td>消息数：4，下一条：[]</td></tr>
+<tr><td>L17 · 出</td><td lang="en">Num Messages: 3, Next: [&quot;chatbot&quot;]</td><td>消息数：3，下一条：[“聊天机器人”]</td></tr>
+<tr><td>L19 · 出</td><td lang="en">Num Messages: 2, Next: [&quot;tools&quot;]</td><td>消息数：2，下一条：[“工具”]</td></tr>
+<tr><td>L21 · 出</td><td lang="en">Num Messages: 1, Next: [&quot;chatbot&quot;]</td><td>消息数：1，下一条：[“聊天机器人”]</td></tr>
+<tr><td>L23 · 出</td><td lang="en">Num Messages: 0, Next: [&quot;__start__&quot;]</td><td>消息数: 0, 下一条: [&quot;__start__&quot;]</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 15 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">(&#x27;tools&#x27;,)</td><td>(&#x27;工具&#x27;,)</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 17 · 2 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L4 · 出</td><td lang="en">thread_id: &quot;007708b8-ea9b-4ff7-a7ad-3843364dbf75&quot;,</td><td>thread_id：“007708b8-ea9b-4ff7-a7ad-3843364dbf75”，</td></tr>
+<tr><td>L6 · 出</td><td lang="en">checkpoint_id: &quot;1efd43e3-0c1f-6c4e-8006-891877d65740&quot;</td><td>checkpoint_id：“1efd43e3-0c1f-6c4e-8006-891877d65740”</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 18 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 注</td><td lang="en">The `checkpoint_id` in the `to_replay.config` corresponds to a state we&#x27;ve persisted to our checkpointer.</td><td>`to_replay.config` 中的`checkpoint_id` 对应于我们已保存到检查点的状态。</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 19 · 19 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L3 · 出</td><td lang="en">That&#x27;s an exciting idea! Building an autonomous agent with LangGraph is indeed a great application of this technology. LangGraph is particularly well-suited for creating complex, multi-step AI workflows, which is perfect for autonomous agents. Let me gather some more specific information about using LangGraph for building autonomous agents.</td><td>这是一个令人兴奋的想法！构建一个具有LangGraph的自主智能体确实是这项技术的一个很好的应用。 LangGraph 特别适合创建复杂的多步骤人工智能工作流，非常适合自主智能体。让我收集一些有关使用 LangGraph 构建自主 智能体的更具体信息。</td></tr>
+<tr><td>L3 · 出</td><td lang="en">Building autonomous agents with LangGraph examples and tutorials</td><td>使用 LangGraph 示例和教程构建自主 智能体</td></tr>
+<tr><td>L4 · 出</td><td lang="en">Tool Calls:</td><td>工具调用</td></tr>
+<tr><td>L6 · 出</td><td lang="en">Call ID: toolu_01QWNHhUaeeWcGXvA4eHT7Zo</td><td>来电号码：toolu_01QWNHhUaeeWcGXvA4eHT7Zo</td></tr>
+<tr><td>L8 · 出</td><td lang="en">query: Building autonomous agents with LangGraph examples and tutorials</td><td>查询：使用 LangGraph 示例和教程构建自主 智能体</td></tr>
+<tr><td>L9 · 出</td><td lang="en">Tool Message</td><td>工具消息</td></tr>
+<tr><td>L10 · 出</td><td lang="en">Name: tavily_search_results_json</td><td>姓名：tavily_search_results_json</td></tr>
+<tr><td>L12 · 出</td><td lang="en">Building Autonomous Multi-Tool Agents with Gemini 2.0 and LangGraph | by Youness Mansar | Jan, 2025 | Towards Data Science Building Autonomous Multi-Tool Agents with Gemini 2.0 and LangGraph A practical tutorial with full code examples for building and running multi-tool agents Towards Data Science LLMs are remarkable — they can memorize vast amounts of information, answer general knowledge questions, write code, generate stories, and even fix your grammar. In this tutorial, we are going to build a simple LLM agent that is equipped with four tools that it can use to answer a user&#x27;s question. This Agent will have the following specifications: Follow Published in Towards Data Science   Your home for data science and AI. Follow Follow Follow</td><td>使用 Gemini 2.0 和 LangGraph 构建自主多工具 智能体 |作者：Youness Mansar | 2025 年 1 月 | Towards Data Science 使用 Gemini 2.0 和 LangGraph 构建自主多工具 智能体 实用教程，包含用于构建和运行多工具 智能体的完整代码示例 Towards Data Science 大语言模型非常出色 - 它们可以记住大量信息，回答一般知识问题，编写代码，生成故事，甚至修复语法。在本教程中，我们将构建一个简单的大语言模型智能体，它配备了四种工具，可用于回答用户的问题。该智能体将具有以下规格： 关注 发表于《迈向数据科学》 你的数据科学和人工智能之家。关注 关注 关注</td></tr>
+<tr><td>L12 · 出</td><td lang="en">GitHub - anmolaman20/Tools_and_Agents: This repository provides resources for building AI agents using Langchain and Langgraph. This repository provides resources for building AI agents using Langchain and Langgraph. This repository provides resources for building AI agents using Langchain and Langgraph. This repository serves as a comprehensive guide for building AI-powered agents using Langchain and Langgraph. It provides hands-on examples, practical tutorials, and resources for developers and AI enthusiasts to master building intelligent systems and workflows. AI Agent Development: Gain insights into creating intelligent systems that think, reason, and adapt in real time.</td><td>GitHub - anmolaman20/Tools_and_Agents：该存储库提供了使用 Langchain 和 Langgraph 构建 智能体的资源。该存储库提供了使用 Langchain 和 Langgraph 构建 智能体的资源。该存储库提供了使用 Langchain 和 Langgraph 构建 智能体的资源。该存储库可作为使用 Langchain 和 Langgraph 构建人工智能驱动的智能体的综合指南。它为开发人员和人工智能爱好者提供实践示例、实用教程和资源，帮助他们掌握构建智能系统和工作流。 智能体开发：深入了解创建实时思考、推理和适应的智能系统。</td></tr>
+<tr><td>L12 · 出</td><td lang="en">This repository is ideal for AI practitioners, developers exploring language models, or anyone interested in building intelligent systems. This repository provides resources for building AI agents using Langchain and Langgraph.</td><td>该存储库非常适合人工智能从业者、探索语言模型的开发人员或任何对构建智能系统感兴趣的人。该存储库提供了使用 Langchain 和 Langgraph 构建 智能体的资源。</td></tr>
+<tr><td>L13 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L15 · 出</td><td lang="en">Great idea! Building an autonomous agent with LangGraph is definitely an exciting project. Based on the latest information I&#x27;ve found, here are some insights and tips for building autonomous agents with LangGraph:</td><td>好主意！构建具有LangGraph的自主智能体绝对是一个令人兴奋的项目。根据我找到的最新信息，以下是使用 LangGraph 构建自主 智能体的一些见解和技巧：</td></tr>
+<tr><td>L17 · 出</td><td lang="en">1. Multi-Tool Agents: LangGraph is particularly well-suited for creating autonomous agents that can use multiple tools. This allows your agent to have a diverse set of capabilities and choose the right tool for each task.</td><td>1. 多工具智能体：LangGraph特别适合创建可以使用多种工具的自主智能体。这使得你的智能体能够拥有多种功能，并为每项任务选择正确的工具。</td></tr>
+<tr><td>L19 · 出</td><td lang="en">2. Integration with Large Language Models (LLMs): You can combine LangGraph with powerful LLMs like Gemini 2.0 to create more intelligent and capable agents. The LLM can serve as the &quot;brain&quot; of your agent, making decisions and generating responses.</td><td>2. 与Large Language Models（大语言模型）集成：你可以将LangGraph与Gemini 2.0等强大的大语言模型结合起来，创建更智能、更有能力的智能体。大语言模型可以充当智能体的“大脑”，做出决策并生成响应。</td></tr>
+<tr><td>L21 · 出</td><td lang="en">3. Workflow Management: LangGraph excels at managing complex, multi-step AI workflows. This is crucial for autonomous agents that need to break down tasks into smaller steps and execute them in the right order.</td><td>3. 工作流管理：LangGraph擅长管理复杂、多步骤的人工智能工作流。这对于需要将任务分解为更小的步骤并以正确的顺序执行的自主智能体来说至关重要。</td></tr>
+<tr><td>L24 · 出</td><td lang="en">Remember, building an autonomous agent is an iterative process. Start simple and gradually increase complexity as you become more comfortable with LangGraph and its capabilities.</td><td>请记住，构建自主智能体是一个迭代过程。从简单开始，随着你对 LangGraph 及其功能更加熟悉，逐渐增加复杂性。</td></tr>
+<tr><td>L26 · 出</td><td lang="en">Would you like more information on any specific aspect of building your autonomous agent with LangGraph?</td><td>你想了解有关使用 LangGraph 构建自主 智能体的任何具体方面的更多信息吗？</td></tr>
+<tr><td>L27 · 出</td><td lang="en">Output is truncated. View as a scrollable element or open in a text editor. Adjust cell output settings...</td><td>输出被截断。作为可滚动元素查看或在文本编辑器中打开。调整单元格输出设置...</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 20 · 2 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 注</td><td lang="en">The `checkpoint_id` in the `toReplay.config` corresponds to a state we&#x27;ve persisted to our checkpointer.</td><td>`toReplay.config` 中的`checkpoint_id` 对应于我们已保存到检查点的状态。</td></tr>
+<tr><td>L11 · 文</td><td lang="en">${lastMessage?.getType()} Message</td><td>${lastMessage?.getType()} 留言</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 21 · 32 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">ai Message</td><td>艾留言</td></tr>
+<tr><td>L2 · 出</td><td lang="en">Let me search for specific information about building autonomous agents with LangGraph.js.</td><td>让我搜索一下关于使用LangGraph.js构建自主智能体的具体信息。</td></tr>
+<tr><td>L3 · 出</td><td lang="en">tool Message</td><td>工具留言</td></tr>
+<tr><td>L5 · 出</td><td lang="en">&quot;query&quot;: &quot;how to build autonomous agents with LangGraph.js examples tutorial&quot;,</td><td>&quot;query&quot;: &quot;如何使用 LangGraph.js 示例教程构建自主 智能体&quot;,</td></tr>
+<tr><td>L6 · 出</td><td lang="en">&quot;follow_up_questions&quot;: null,</td><td>“follow_up_questions”：空，</td></tr>
+<tr><td>L7 · 出</td><td lang="en">&quot;answer&quot;: null,</td><td>“答案”：空，</td></tr>
+<tr><td>L8 · 出</td><td lang="en">&quot;images&quot;: [],</td><td>“图像”：[]，</td></tr>
+<tr><td>L9 · 出</td><td lang="en">&quot;results&quot;: [</td><td>“结果”：[</td></tr>
+<tr><td>L12 · 出</td><td lang="en">&quot;title&quot;: &quot;Build a JavaScript AI Agent With LangGraph.js and MongoDB&quot;,</td><td>&quot;title&quot;: &quot;使用 LangGraph.js 和 MongoDB 构建一个 JavaScript 智能体&quot;,</td></tr>
+<tr><td>L13 · 出</td><td lang="en">&quot;content&quot;: &quot;(...)&quot;,</td><td>“内容”：“（...）”，</td></tr>
+<tr><td>L14 · 出</td><td lang="en">&quot;score&quot;: 0.7672197,</td><td>“分数”：0.7672197，</td></tr>
+<tr><td>L15 · 出</td><td lang="en">&quot;raw_content&quot;: null</td><td>“raw_content”：空</td></tr>
+<tr><td>L19 · 出</td><td lang="en">&quot;title&quot;: &quot;How to Build AI Agents with LangGraph: A Step-by-Step Guide&quot;,</td><td>&quot;title&quot;: &quot;如何使用 LangGraph 构建 智能体：分步指南&quot;,</td></tr>
+<tr><td>L20 · 出</td><td lang="en">&quot;content&quot;: &quot;(...)&quot;,</td><td>“内容”：“（...）”，</td></tr>
+<tr><td>L21 · 出</td><td lang="en">&quot;score&quot;: 0.7407191,</td><td>“分数”：0.7407191，</td></tr>
+<tr><td>L22 · 出</td><td lang="en">&quot;raw_content&quot;: null</td><td>“raw_content”：空</td></tr>
+<tr><td>L27 · 出</td><td lang="en">ai Message</td><td>艾留言</td></tr>
+<tr><td>L28 · 出</td><td lang="en">Based on the search results, I can share some practical information about building autonomous agents with LangGraph.js. Here are some concrete examples and approaches:</td><td>根据搜索结果，我可以分享一些关于使用LangGraph.js构建自主智能体的实用信息。下面是一些具体的例子和方法：</td></tr>
+<tr><td>L30 · 出</td><td lang="en">1. Example HR Assistant Agent:</td><td>1. HR Assistant 智能体示例：</td></tr>
+<tr><td>L31 · 出</td><td lang="en">- Can handle HR-related queries using employee information</td><td>- 可以使用员工信息处理与人力资源相关的查询</td></tr>
+<tr><td>L32 · 出</td><td lang="en">- Features include:</td><td>- 特点包括：</td></tr>
+<tr><td>L33 · 出</td><td lang="en">- Starting and continuing conversations</td><td>- 开始和继续对话</td></tr>
+<tr><td>L34 · 出</td><td lang="en">- Looking up information using vector search</td><td>- 使用向量搜索查找信息</td></tr>
+<tr><td>L35 · 出</td><td lang="en">- Persisting conversation state using checkpoints</td><td>- 使用检查点保持对话状态</td></tr>
+<tr><td>L36 · 出</td><td lang="en">- Managing threaded conversations</td><td>- 管理线程对话</td></tr>
+<tr><td>L38 · 出</td><td lang="en">2. Energy Savings Calculator Agent:</td><td>2. 节能计算器智能体：</td></tr>
+<tr><td>L39 · 出</td><td lang="en">- Functions as a lead generation tool for solar panel sales</td><td>- 作为太阳能电池板销售的潜在客户生成工具</td></tr>
+<tr><td>L40 · 出</td><td lang="en">- Capabilities include:</td><td>- 能力包括：</td></tr>
+<tr><td>L41 · 出</td><td lang="en">- Calculating potential energy savings</td><td>- 计算潜在的能源节省</td></tr>
+<tr><td>L42 · 出</td><td lang="en">- Handling multi-step conversations</td><td>- 处理多步骤对话</td></tr>
+<tr><td>L43 · 出</td><td lang="en">- Processing user inputs for personalized estimates</td><td>- 处理用户输入以进行个性化估计</td></tr>
+<tr><td>L44 · 出</td><td lang="en">- Managing conversation state</td><td>- 管理对话状态</td></tr>
+</tbody></table>
+</details></section><footer><a href="#top">回到顶部 ↑</a>　<a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/tutorials/get-started/6-time-travel.md">GitHub 原始文件</a><p>中文采用机器辅助翻译并校订。输出来自上游保存的记录，离线实验请打开 003 和 004。</p><pre>MIT License
+
+Copyright (c) 2024 LangChain, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></footer></div></main></body></html>

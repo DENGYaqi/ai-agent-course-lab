@@ -1,0 +1,630 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><title>添加记忆 · 中英对照</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:85px;background:#faf9f6;color:#162d31;font:16px/1.8 'Segoe UI','Microsoft YaHei',sans-serif}body{margin:0}a{color:#086957;text-underline-offset:4px}header{padding:15px 4%;background:#123637;color:white;position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header a{color:#fff;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.04em}label{white-space:nowrap;font-size:14px;cursor:pointer;padding:6px 12px;border-radius:5px}label:has(input:checked){background:#f1d69d;color:#133536}input{margin-right:5px;accent-color:#17604f}
+main{max-width:1600px;margin:auto;padding:0 4% 80px;display:grid;grid-template-columns:188px minmax(0,1fr);gap:40px}
+nav{position:sticky;top:85px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px}nav a{display:block;color:#385353;padding:5px 3px;text-decoration:none}nav a:hover,nav a:focus{color:#026653;text-decoration:underline}nav span{font:12px Consolas,monospace;color:#668480;margin-right:14px}nav h3{font-size:15px}
+.reader{min-width:0}.intro{padding:42px 0 22px;border-bottom:2px solid #224743}.intro h1{font-size:clamp(28px,3vw,42px);line-height:1.3;margin:10px 0 15px;letter-spacing:-.03em}.intro p{margin:10px 0}.intro small,article small{font:bold 12px Consolas,'Microsoft YaHei',sans-serif;letter-spacing:.08em;color:#247660}
+.pair{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:3.5%;padding:22px 0 12px}article{min-width:0;overflow-wrap:anywhere}.en{color:#405357}.en small{color:#6b7975}body:has(#cn:checked) .en,body:has(#us:checked) .zh{display:none}body:has(#cn:checked,#us:checked) .pair{grid-template-columns:100%}body:has(#cn:checked,#us:checked) main{max-width:1270px}
+h1,h2,h3,h4{line-height:1.45;margin:15px 0}h1{font-size:25px}h2{font-size:23px}h3{font-size:19px}h4{font-size:17px}article img{display:block;max-width:100%;max-height:540px;margin:18px auto;background:#fff;border-radius:5px}blockquote,.admonition{border-left:3px solid #4a8b7e;background:#eaf2ed;padding:2px 17px;margin:1em 0;font-size:14px}.admonition-title{font-weight:700}
+li+li{margin-top:.55em}ol,ul{padding-left:1.55em}code,pre{font:14px/1.65 Consolas,'Cascadia Mono','Microsoft YaHei',monospace}article code{background:#e5ede9;padding:.08em .3em;border-radius:3px;overflow-wrap:anywhere}pre{margin:0;overflow:auto}article pre{padding:12px;background:#f0eee7}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px;border-bottom:1px solid #c6d6d0;vertical-align:top;text-align:left}th{background:#e0ede8}td:first-child{min-width:5em}
+details{margin:12px 0;border-radius:8px;overflow:hidden;background:#142930;color:#f3f6f5}summary{cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.03em;padding:9px 16px;background:#234047}summary:hover{filter:brightness(1.12)}.src,.output{padding:16px 22px}.results{background:#f0eee7;color:#21353a}.results summary{background:#e4e1d7}.output{white-space:pre-wrap;overflow-wrap:anywhere}.graph{display:block;margin:16px auto}section:target{outline:2px solid #85b9ae;outline-offset:5px;border-radius:5px}footer{margin-top:32px;border-top:1px solid #cdd9d2;padding-top:20px}footer pre{white-space:pre-wrap;font-size:13px}
+@media(max-width:1060px){main{display:block}nav{position:static;display:flex;flex-wrap:wrap;gap:0 12px;margin-top:12px;font-size:12px}nav h3,nav span{display:none}.pair{grid-template-columns:100%;gap:12px}.en{border-top:1px dashed #bacbc6;padding-top:15px}}
+@media(max-width:650px){header{position:static}label{padding:5px;font-size:13px}.intro{padding-top:16px}nav{max-height:none}code,pre{font-size:13px}}
+@media print{header,nav{display:none}main{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{break-inside:auto}.pair{display:block}body{background:white}}
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.src .hll { background-color: #6e7681 }
+.src { background: #0d1117; color: #E6EDF3 }
+.src .c { color: #8B949E; font-style: italic } /* Comment */
+.src .err { color: #F85149 } /* Error */
+.src .esc { color: #E6EDF3 } /* Escape */
+.src .g { color: #E6EDF3 } /* Generic */
+.src .k { color: #FF7B72 } /* Keyword */
+.src .l { color: #A5D6FF } /* Literal */
+.src .n { color: #E6EDF3 } /* Name */
+.src .o { color: #FF7B72; font-weight: bold } /* Operator */
+.src .x { color: #E6EDF3 } /* Other */
+.src .p { color: #E6EDF3 } /* Punctuation */
+.src .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.src .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.src .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.src .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.src .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.src .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.src .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.src .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.src .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.src .gr { color: #FFA198 } /* Generic.Error */
+.src .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.src .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.src .go { color: #8B949E } /* Generic.Output */
+.src .gp { color: #8B949E } /* Generic.Prompt */
+.src .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.src .gu { color: #79C0FF } /* Generic.Subheading */
+.src .gt { color: #FF7B72 } /* Generic.Traceback */
+.src .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.src .kc { color: #79C0FF } /* Keyword.Constant */
+.src .kd { color: #FF7B72 } /* Keyword.Declaration */
+.src .kn { color: #FF7B72 } /* Keyword.Namespace */
+.src .kp { color: #79C0FF } /* Keyword.Pseudo */
+.src .kr { color: #FF7B72 } /* Keyword.Reserved */
+.src .kt { color: #FF7B72 } /* Keyword.Type */
+.src .ld { color: #79C0FF } /* Literal.Date */
+.src .m { color: #A5D6FF } /* Literal.Number */
+.src .s { color: #A5D6FF } /* Literal.String */
+.src .na { color: #E6EDF3 } /* Name.Attribute */
+.src .nb { color: #E6EDF3 } /* Name.Builtin */
+.src .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.src .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.src .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.src .ni { color: #FFA657 } /* Name.Entity */
+.src .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.src .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.src .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.src .nn { color: #FF7B72 } /* Name.Namespace */
+.src .nx { color: #E6EDF3 } /* Name.Other */
+.src .py { color: #79C0FF } /* Name.Property */
+.src .nt { color: #7EE787 } /* Name.Tag */
+.src .nv { color: #79C0FF } /* Name.Variable */
+.src .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.src .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.src .w { color: #6E7681 } /* Text.Whitespace */
+.src .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.src .mf { color: #A5D6FF } /* Literal.Number.Float */
+.src .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.src .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.src .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.src .sa { color: #79C0FF } /* Literal.String.Affix */
+.src .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.src .sc { color: #A5D6FF } /* Literal.String.Char */
+.src .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.src .sd { color: #A5D6FF } /* Literal.String.Doc */
+.src .s2 { color: #A5D6FF } /* Literal.String.Double */
+.src .se { color: #79C0FF } /* Literal.String.Escape */
+.src .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.src .si { color: #A5D6FF } /* Literal.String.Interpol */
+.src .sx { color: #A5D6FF } /* Literal.String.Other */
+.src .sr { color: #79C0FF } /* Literal.String.Regex */
+.src .s1 { color: #A5D6FF } /* Literal.String.Single */
+.src .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.src .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.src .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.src .vc { color: #79C0FF } /* Name.Variable.Class */
+.src .vg { color: #79C0FF } /* Name.Variable.Global */
+.src .vi { color: #79C0FF } /* Name.Variable.Instance */
+.src .vm { color: #79C0FF } /* Name.Variable.Magic */
+.src .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+
+.terms{background:white;color:#203c3e;border:1px solid #cedcd8;overflow:auto}.terms summary{background:#e1eeeb;color:#15493f}.terms td{vertical-align:top;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.terms td:first-child{font-family:Consolas,monospace;font-size:13px;width:78px;color:#627c7b}.terms th{position:sticky;top:0}.terms p{padding:0 18px}.terms table{table-layout:fixed;width:100%}.terms th:first-child{width:78px}img{max-width:100%;height:auto;object-fit:contain}section{margin:0 0 9px}main{grid-template-columns:210px minmax(0,1fr)}.graph{background:#fff;max-height:620px}.output{font-size:13px}.intro a{margin-right:16px}.intro h1{letter-spacing:0}.intro small{display:block}.pair{border-top:1px solid #e5e7dd;padding-top:15px;gap:2.6%}h1,h2,h3{overflow-wrap:anywhere}article pre{white-space:pre-wrap}td{overflow-wrap:anywhere}.warning{background:#fff3e1;border-left:3px solid #c45720;padding:10px 16px}.src{tab-size:4}.flag{font-size:13px;padding:.28em .65em;border-radius:4px;background:#e6efe8;color:#176154;font-weight:600;display:inline-block}body:has(#us:checked) .terms{display:none}.original{margin-left:8px;font:13px Consolas,monospace;color:#b2d8d1}footer{overflow-wrap:anywhere}header{gap:12px}.reader{min-width:0}.intro p{font-size:15px}.intro{padding-top:30px}.results[open]{max-height:36rem;overflow:auto}.results summary{position:sticky;top:0}.terms[open]{max-height:32rem}nav a{overflow-wrap:anywhere}details>summary:focus-visible{outline:3px solid orange;outline-offset:-3px}.terms:target{border:2px solid #196354}@media(max-width:1060px){main{display:block;grid-template-columns:unset}.pair{grid-template-columns:100%}nav{padding:10px 0}header{position:relative}}@media(max-width:650px){.terms td{font-size:13px}.terms th:first-child{width:45px}label{padding:5px}.intro h1{font-size:26px}}@media print{.terms[open],.results[open]{max-height:none;overflow:visible}}
+</style><body id="top"><header><a href="#top">AI AGENT COURSE LAB　/　添加记忆</a><div role="radiogroup" aria-label="选择正文语言"><label><input type="radio" id="cn" name="view">中文</label><label><input type="radio" name="view" checked>中英对照</label><label><input type="radio" id="us" name="view">English</label></div></header><main><nav aria-label="章节目录"><h3>按章节跳转</h3><a href="#c1"><span>01</span>添加记忆</a><a href="#c2"><span>02</span>1. 创建一个MemorySaver检查点</a><a href="#c7"><span>07</span>2. 编译图</a><a href="#c11"><span>11</span>3. 与你的聊天机器人互动</a><a href="#c22"><span>22</span>4. 提出后续问题</a><a href="#c35"><span>35</span>5. 检查状态</a><a href="#c44"><span>44</span>模型配置选项</a><a href="#c65"><span>65</span>后续步骤</a><a href="#c66"><span>66</span>注释、提示词和输出对照</a></nav><div class="reader"><div class="intro"><small>LANGGRAPH　 /　23961cff　 /　中英对照</small><h1>添加记忆</h1><p>同一个问题换了会话线程，为什么答案会改变？</p><p>原文 Markdown　·　27 处代码或输出示例</p><p>按单元阅读原作与中文译文。代码和历史输出沿用上游内容，浅绿色折叠栏可查看图示、注释及输出的中文对照。本页不会执行代码。</p><p><a href="../../index.html">全部教程</a> <a href="002%2003-添加记忆官方教程中文版.md">中文版源文件</a> <a href="003%2003-添加记忆代码逐段精讲.ipynb">003 代码精讲</a> <a href="004%2003-添加记忆执行流程验证.ipynb">004 离线验证</a></p></div><section id="c1"><div class="pair"><article class="zh"><small>§01　中文译文</small><h1>添加记忆</h1>
+<p>聊天机器人现在可以<a href="../02-%E6%B7%BB%E5%8A%A0%E5%B7%A5%E5%85%B7/02-%E6%B7%BB%E5%8A%A0%E5%B7%A5%E5%85%B7%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">使用工具</a>回答用户问题，但它不记得之前交互的上下文。这限制了它进行连贯、多轮对话的能力。</p>
+<p>LangGraph通过<strong>持久化检查点</strong>解决了这个问题。如果你在编译图时提供 <code>checkpointer</code> 并在调用图时提供 <code>thread_id</code>，则 LangGraph 在每个步骤后自动保存状态。当你使用相同的 <code>thread_id</code> 再次调用该图时，该图会加载其保存的状态，从而允许聊天机器人从中断处继续。</p>
+<p>稍后我们将看到，<strong>检查点</strong> 比简单的聊天记忆强大得多 - 它可以让你随时保存和恢复复杂的状态，以进行错误恢复、人机交互工作流、时间旅行交互等。但首先，让我们添加检查点以启用多轮对话。</p>
+<p><strong>note</strong></p>
+<p>本教程建立在 <a href="../02-%E6%B7%BB%E5%8A%A0%E5%B7%A5%E5%85%B7/02-%E6%B7%BB%E5%8A%A0%E5%B7%A5%E5%85%B7%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">添加工具</a> 的基础上。</p>
+</article><article lang="en" class="en"><small>§01　ORIGINAL</small><h1>Add memory</h1>
+<p>The chatbot can now <a href="../02-%E6%B7%BB%E5%8A%A0%E5%B7%A5%E5%85%B7/02-%E6%B7%BB%E5%8A%A0%E5%B7%A5%E5%85%B7%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">use tools</a> to answer user questions, but it does not remember the context of previous interactions. This limits its ability to have coherent, multi-turn conversations.</p>
+<p>LangGraph solves this problem through <strong>persistent checkpointing</strong>. If you provide a <code>checkpointer</code> when compiling the graph and a <code>thread_id</code> when calling your graph, LangGraph automatically saves the state after each step. When you invoke the graph again using the same <code>thread_id</code>, the graph loads its saved state, allowing the chatbot to pick up where it left off.</p>
+<p>We will see later that <strong>checkpointing</strong> is <em>much</em> more powerful than simple chat memory - it lets you save and resume complex state at any time for error recovery, human-in-the-loop workflows, time travel interactions, and more. But first, let's add checkpointing to enable multi-turn conversations.</p>
+<p><strong>note</strong></p>
+<p>This tutorial builds on <a href="../02-%E6%B7%BB%E5%8A%A0%E5%B7%A5%E5%85%B7/02-%E6%B7%BB%E5%8A%A0%E5%B7%A5%E5%85%B7%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">Add tools</a>.</p>
+</article></div></section><section id="c2"><div class="pair"><article class="zh"><small>§02　中文译文</small><h2>1. 创建一个<code>MemorySaver</code>检查点</h2>
+<p>创建一个 <code>MemorySaver</code> 检查指针：</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§02　ORIGINAL</small><h2>1. Create a <code>MemorySaver</code> checkpointer</h2>
+<p>Create a <code>MemorySaver</code> checkpointer:</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c3"><details open><summary>§03　python · 3 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.checkpoint.memory</span><span class="w"> </span><span class="kn">import</span> <span class="n">InMemorySaver</span>
+
+<span class="n">memory</span> <span class="o">=</span> <span class="n">InMemorySaver</span><span class="p">()</span>
+</code></pre></details></section><section id="c4"><div class="pair"><article class="zh"><small>§04　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§04　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c5"><details open><summary>§05　typescript · 3 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">MemorySaver</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">memory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">MemorySaver</span><span class="p">();</span>
+</code></pre></details></section><section id="c6"><div class="pair"><article class="zh"><small>§06　中文译文</small><p>这是内存中的检查点，对于教程来说很方便。但是，在生产应用程序中，你可能会将其更改为使用 <code>SqliteSaver</code> 或 <code>PostgresSaver</code> 并连接数据库。</p>
+</article><article lang="en" class="en"><small>§06　ORIGINAL</small><p>This is in-memory checkpointer, which is convenient for the tutorial. However, in a production application, you would likely change this to use <code>SqliteSaver</code> or <code>PostgresSaver</code> and connect a database.</p>
+</article></div></section><section id="c7"><div class="pair"><article class="zh"><small>§07　中文译文</small><h2>2. 编译图</h2>
+<p>使用提供的检查点编译图，当图通过每个节点时，它将检查<code>State</code>：</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§07　ORIGINAL</small><h2>2. Compile the graph</h2>
+<p>Compile the graph with the provided checkpointer, which will checkpoint the <code>State</code> as the graph works through each node:</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c8"><details open><summary>§08　python · 1 行</summary><pre class="src"><code><span class="n">graph</span> <span class="o">=</span> <span class="n">graph_builder</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">checkpointer</span><span class="o">=</span><span class="n">memory</span><span class="p">)</span>
+</code></pre></details></section><section id="c9"><div class="pair"><article class="zh"><small>§09　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§09　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c10"><details open><summary>§10　typescript hl_lines=&quot;7&quot; · 7 行</summary><pre class="src"><code><span class="kd">const</span><span class="w"> </span><span class="nx">graph</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">(</span><span class="nx">State</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addNode</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">chatbot</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addNode</span><span class="p">(</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ToolNode</span><span class="p">(</span><span class="nx">tools</span><span class="p">))</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addConditionalEdges</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">toolsCondition</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">END</span><span class="p">])</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addEdge</span><span class="p">(</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addEdge</span><span class="p">(</span><span class="nx">START</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">compile</span><span class="p">({</span><span class="w"> </span><span class="nx">checkpointer</span><span class="o">:</span><span class="w"> </span><span class="kt">memory</span><span class="w"> </span><span class="p">});</span>
+</code></pre></details></section><section id="c11"><div class="pair"><article class="zh"><small>§11　中文译文</small><h2>3. 与你的聊天机器人互动</h2>
+<p>现在你可以与你的机器人互动了！</p>
+<ol>
+<li>选择一个线程作为此对话的关键。</li>
+</ol>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§11　ORIGINAL</small><h2>3. Interact with your chatbot</h2>
+<p>Now you can interact with your bot!</p>
+<ol>
+<li>Pick a thread to use as the key for this conversation.</li>
+</ol>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c12"><details open><summary>§12　python · 1 行</summary><pre class="src"><code><span class="n">config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;configurable&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;thread_id&quot;</span><span class="p">:</span> <span class="s2">&quot;1&quot;</span><span class="p">}}</span>
+</code></pre></details></section><section id="c13"><div class="pair"><article class="zh"><small>§13　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§13　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c14"><details open><summary>§14　typescript · 1 行</summary><pre class="src"><code><span class="kd">const</span><span class="w"> </span><span class="nx">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">configurable</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">thread_id</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+</code></pre></details></section><section id="c15"><div class="pair"><article class="zh"><small>§15　中文译文</small><ol start="2">
+<li>调用聊天机器人。</li>
+</ol>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§15　ORIGINAL</small><ol start="2">
+<li>Call your chatbot:</li>
+</ol>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c16"><details open><summary>§16　python · 10 行</summary><pre class="src"><code><span class="n">user_input</span> <span class="o">=</span> <span class="s2">&quot;Hi there! My name is Will.&quot;</span>
+
+<span class="c1"># The config is the **second positional argument** to stream() or invoke()!</span>
+<span class="n">events</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">user_input</span><span class="p">}]},</span>
+    <span class="n">config</span><span class="p">,</span>
+    <span class="n">stream_mode</span><span class="o">=</span><span class="s2">&quot;values&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">events</span><span class="p">:</span>
+    <span class="n">event</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">pretty_print</span><span class="p">()</span>
+</code></pre></details></section><section id="c17"><details open><summary>§17　text · 6 行</summary><pre class="src"><code>================================ Human Message =================================
+
+Hi there! My name is Will.
+================================== Ai Message ==================================
+
+Hello Will! It&#39;s nice to meet you. How can I assist you today? Is there anything specific you&#39;d like to know or discuss?
+</code></pre></details></section><section id="c18"><div class="pair"><article class="zh"><small>§18　中文译文</small><p><strong>note</strong></p>
+<pre><code>    调用我们的图时，配置作为 **第二个位置参数** 提供。重要的是它_不_嵌套在图输入中（`{'messages': []}`）。</code></pre>
+<p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§18　ORIGINAL</small><p><strong>note</strong></p>
+<pre><code>    The config was provided as the **second positional argument** when calling our graph. It importantly is _not_ nested within the graph inputs (`{'messages': []}`).</code></pre>
+<p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c19"><details open><summary>§19　typescript · 11 行</summary><pre class="src"><code><span class="kd">const</span><span class="w"> </span><span class="nx">userInput</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Hi there! My name is Will.&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">graph</span><span class="p">.</span><span class="nx">stream</span><span class="p">(</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;human&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="kt">userInput</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">configurable</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">thread_id</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">streamMode</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;values&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">);</span>
+
+<span class="k">for</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">events</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">lastMessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">messages</span><span class="p">.</span><span class="nx">at</span><span class="p">(</span><span class="o">-</span><span class="mf">1</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">lastMessage</span><span class="o">?</span><span class="p">.</span><span class="nx">getType</span><span class="p">()</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="nx">lastMessage</span><span class="o">?</span><span class="p">.</span><span class="nx">text</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></details></section><section id="c20"><details open><summary>§20　text · 2 行</summary><pre class="src"><code>human: Hi there! My name is Will.
+ai: Hello Will! It&#39;s nice to meet you. How can I assist you today? Is there anything specific you&#39;d like to know or discuss?
+</code></pre></details></section><section id="c21"><div class="pair"><article class="zh"><small>§21　中文译文</small><p><strong>note</strong></p>
+<p><strong>note</strong></p>
+<pre><code>    调用我们的图时，配置作为 **第二个参数** 提供。重要的是它_不_嵌套在图输入中（`{&quot;messages&quot;: []}`）。</code></pre>
+</article><article lang="en" class="en"><small>§21　ORIGINAL</small><p><strong>note</strong></p>
+<p><strong>note</strong></p>
+<pre><code>    The config was provided as the **second parameter** when calling our graph. It importantly is _not_ nested within the graph inputs (`{&quot;messages&quot;: []}`).</code></pre>
+</article></div></section><section id="c22"><div class="pair"><article class="zh"><small>§22　中文译文</small><h2>4. 提出后续问题</h2>
+<p>问一个后续问题：</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§22　ORIGINAL</small><h2>4. Ask a follow up question</h2>
+<p>Ask a follow up question:</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c23"><details open><summary>§23　python · 10 行</summary><pre class="src"><code><span class="n">user_input</span> <span class="o">=</span> <span class="s2">&quot;Remember my name?&quot;</span>
+
+<span class="c1"># The config is the **second positional argument** to stream() or invoke()!</span>
+<span class="n">events</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">user_input</span><span class="p">}]},</span>
+    <span class="n">config</span><span class="p">,</span>
+    <span class="n">stream_mode</span><span class="o">=</span><span class="s2">&quot;values&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">events</span><span class="p">:</span>
+    <span class="n">event</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">pretty_print</span><span class="p">()</span>
+</code></pre></details></section><section id="c24"><details open><summary>§24　text · 6 行</summary><pre class="src"><code>================================ Human Message =================================
+
+Remember my name?
+================================== Ai Message ==================================
+
+Of course, I remember your name, Will. I always try to pay attention to important details that users share with me. Is there anything else you&#39;d like to talk about or any questions you have? I&#39;m here to help with a wide range of topics or tasks.
+</code></pre></details></section><section id="c25"><div class="pair"><article class="zh"><small>§25　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§25　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c26"><details open><summary>§26　typescript · 11 行</summary><pre class="src"><code><span class="kd">const</span><span class="w"> </span><span class="nx">userInput2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Remember my name?&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">events2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">graph</span><span class="p">.</span><span class="nx">stream</span><span class="p">(</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;human&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="kt">userInput2</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">configurable</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">thread_id</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">streamMode</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;values&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">);</span>
+
+<span class="k">for</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">events2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">lastMessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">messages</span><span class="p">.</span><span class="nx">at</span><span class="p">(</span><span class="o">-</span><span class="mf">1</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">lastMessage</span><span class="o">?</span><span class="p">.</span><span class="nx">getType</span><span class="p">()</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="nx">lastMessage</span><span class="o">?</span><span class="p">.</span><span class="nx">text</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></details></section><section id="c27"><details open><summary>§27　text · 2 行</summary><pre class="src"><code>human: Remember my name?
+ai: Yes, your name is Will. How can I help you today?
+</code></pre></details></section><section id="c28"><div class="pair"><article class="zh"><small>§28　中文译文</small><p><strong>注意</strong> 我们没有使用外部列表作为记忆：它都是由检查指针处理的！你可以在这个<a href="https://smith.langchain.com/public/29ba22b5-6d40-4fbe-8d27-b369e3329c84/r">LangSmith踪迹</a>中检查完整的执行情况，看看发生了什么。</p>
+<p>不相信我？使用不同的配置尝试此操作。</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§28　ORIGINAL</small><p><strong>Notice</strong> that we aren't using an external list for memory: it's all handled by the checkpointer! You can inspect the full execution in this <a href="https://smith.langchain.com/public/29ba22b5-6d40-4fbe-8d27-b369e3329c84/r">LangSmith trace</a> to see what's going on.</p>
+<p>Don't believe me? Try this using a different config.</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c29"><details open><summary>§29　python · 9 行</summary><pre class="src"><code><span class="c1"># The only difference is we change the `thread_id` here to &quot;2&quot; instead of &quot;1&quot;</span>
+<span class="n">events</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">user_input</span><span class="p">}]},</span>
+    <span class="c1"># highlight-next-line</span>
+    <span class="p">{</span><span class="s2">&quot;configurable&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;thread_id&quot;</span><span class="p">:</span> <span class="s2">&quot;2&quot;</span><span class="p">}},</span>
+    <span class="n">stream_mode</span><span class="o">=</span><span class="s2">&quot;values&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">events</span><span class="p">:</span>
+    <span class="n">event</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">pretty_print</span><span class="p">()</span>
+</code></pre></details></section><section id="c30"><details open><summary>§30　text · 6 行</summary><pre class="src"><code>================================ Human Message =================================
+
+Remember my name?
+================================== Ai Message ==================================
+
+I apologize, but I don&#39;t have any previous context or memory of your name. As an AI assistant, I don&#39;t retain information from past conversations. Each interaction starts fresh. Could you please tell me your name so I can address you properly in this conversation?
+</code></pre></details></section><section id="c31"><div class="pair"><article class="zh"><small>§31　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§31　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c32"><details open><summary>§32　typescript hl_lines=&quot;3-4&quot; · 10 行</summary><pre class="src"><code><span class="kd">const</span><span class="w"> </span><span class="nx">events3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">graph</span><span class="p">.</span><span class="nx">stream</span><span class="p">(</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;human&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="kt">userInput2</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="c1">// The only difference is we change the `thread_id` here to &quot;2&quot; instead of &quot;1&quot;</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">configurable</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">thread_id</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;2&quot;</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">streamMode</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;values&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">);</span>
+
+<span class="k">for</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">events3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">lastMessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">messages</span><span class="p">.</span><span class="nx">at</span><span class="p">(</span><span class="o">-</span><span class="mf">1</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">lastMessage</span><span class="o">?</span><span class="p">.</span><span class="nx">getType</span><span class="p">()</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="nx">lastMessage</span><span class="o">?</span><span class="p">.</span><span class="nx">text</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></details></section><section id="c33"><details open><summary>§33　text · 2 行</summary><pre class="src"><code>human: Remember my name?
+ai: I don&#39;t have the ability to remember personal information about users between interactions. However, I&#39;m here to help you with any questions or topics you want to discuss!
+</code></pre></details></section><section id="c34"><div class="pair"><article class="zh"><small>§34　中文译文</small><p><strong>注意</strong>我们所做的<strong>仅</strong>更改是修改config中的<code>thread_id</code>。请参阅此调用的 <a href="https://smith.langchain.com/public/51a62351-2f0a-4058-91cc-9996c5561428/r">LangSmith踪迹</a> 进行比较。</p>
+</article><article lang="en" class="en"><small>§34　ORIGINAL</small><p><strong>Notice</strong> that the <strong>only</strong> change we've made is to modify the <code>thread_id</code> in the config. See this call's <a href="https://smith.langchain.com/public/51a62351-2f0a-4058-91cc-9996c5561428/r">LangSmith trace</a> for comparison.</p>
+</article></div></section><section id="c35"><div class="pair"><article class="zh"><small>§35　中文译文</small><h2>5. 检查状态</h2>
+<p><span class="flag">Python</span></p>
+<p>到目前为止，我们已经在两个不同的线程上创建了一些检查点。但是什么会进入检查点呢？要随时检查给定配置的图的 <code>state</code>，请调用 <code>get_state(config)</code>。</p>
+</article><article lang="en" class="en"><small>§35　ORIGINAL</small><h2>5. Inspect the state</h2>
+<p><span class="flag">Python</span></p>
+<p>By now, we have made a few checkpoints across two different threads. But what goes into a checkpoint? To inspect a graph's <code>state</code> for a given config at any time, call <code>get_state(config)</code>.</p>
+</article></div></section><section id="c36"><details open><summary>§36　python · 2 行</summary><pre class="src"><code><span class="n">snapshot</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">get_state</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+<span class="n">snapshot</span>
+</code></pre></details></section><section id="c37"><details open><summary>§37　text · 1 行</summary><pre class="src"><code>StateSnapshot(values={&#39;messages&#39;: [HumanMessage(content=&#39;Hi there! My name is Will.&#39;, additional_kwargs={}, response_metadata={}, id=&#39;8c1ca919-c553-4ebf-95d4-b59a2d61e078&#39;), AIMessage(content=&quot;Hello Will! It&#39;s nice to meet you. How can I assist you today? Is there anything specific you&#39;d like to know or discuss?&quot;, additional_kwargs={}, response_metadata={&#39;id&#39;: &#39;msg_01WTQebPhNwmMrmmWojJ9KXJ&#39;, &#39;model&#39;: &#39;claude-3-5-sonnet-20240620&#39;, &#39;stop_reason&#39;: &#39;end_turn&#39;, &#39;stop_sequence&#39;: None, &#39;usage&#39;: {&#39;input_tokens&#39;: 405, &#39;output_tokens&#39;: 32}}, id=&#39;run-58587b77-8c82-41e6-8a90-d62c444a261d-0&#39;, usage_metadata={&#39;input_tokens&#39;: 405, &#39;output_tokens&#39;: 32, &#39;total_tokens&#39;: 437}), HumanMessage(content=&#39;Remember my name?&#39;, additional_kwargs={}, response_metadata={}, id=&#39;daba7df6-ad75-4d6b-8057-745881cea1ca&#39;), AIMessage(content=&quot;Of course, I remember your name, Will. I always try to pay attention to important details that users share with me. Is there anything else you&#39;d like to talk about or any questions you have? I&#39;m here to help with a wide range of topics or tasks.&quot;, additional_kwargs={}, response_metadata={&#39;id&#39;: &#39;msg_01E41KitY74HpENRgXx94vag&#39;, &#39;model&#39;: &#39;claude-3-5-sonnet-20240620&#39;, &#39;stop_reason&#39;: &#39;end_turn&#39;, &#39;stop_sequence&#39;: None, &#39;usage&#39;: {&#39;input_tokens&#39;: 444, &#39;output_tokens&#39;: 58}}, id=&#39;run-ffeaae5c-4d2d-4ddb-bd59-5d5cbf2a5af8-0&#39;, usage_metadata={&#39;input_tokens&#39;: 444, &#39;output_tokens&#39;: 58, &#39;total_tokens&#39;: 502})]}, next=(), config={&#39;configurable&#39;: {&#39;thread_id&#39;: &#39;1&#39;, &#39;checkpoint_ns&#39;: &#39;&#39;, &#39;checkpoint_id&#39;: &#39;1ef7d06e-93e0-6acc-8004-f2ac846575d2&#39;}}, metadata={&#39;source&#39;: &#39;loop&#39;, &#39;writes&#39;: {&#39;chatbot&#39;: {&#39;messages&#39;: [AIMessage(content=&quot;Of course, I remember your name, Will. I always try to pay attention to important details that users share with me. Is there anything else you&#39;d like to talk about or any questions you have? I&#39;m here to help with a wide range of topics or tasks.&quot;, additional_kwargs={}, response_metadata={&#39;id&#39;: &#39;msg_01E41KitY74HpENRgXx94vag&#39;, &#39;model&#39;: &#39;claude-3-5-sonnet-20240620&#39;, &#39;stop_reason&#39;: &#39;end_turn&#39;, &#39;stop_sequence&#39;: None, &#39;usage&#39;: {&#39;input_tokens&#39;: 444, &#39;output_tokens&#39;: 58}}, id=&#39;run-ffeaae5c-4d2d-4ddb-bd59-5d5cbf2a5af8-0&#39;, usage_metadata={&#39;input_tokens&#39;: 444, &#39;output_tokens&#39;: 58, &#39;total_tokens&#39;: 502})]}}, &#39;step&#39;: 4, &#39;parents&#39;: {}}, created_at=&#39;2024-09-27T19:30:10.820758+00:00&#39;, parent_config={&#39;configurable&#39;: {&#39;thread_id&#39;: &#39;1&#39;, &#39;checkpoint_ns&#39;: &#39;&#39;, &#39;checkpoint_id&#39;: &#39;1ef7d06e-859f-6206-8003-e1bd3c264b8f&#39;}}, tasks=())
+</code></pre></details></section><section id="c38"><details open><summary>§38　text · 1 行</summary><pre class="src"><code>snapshot.next  # (since the graph ended this turn, `next` is empty. If you fetch a state from within a graph invocation, next tells which node will execute next)
+</code></pre></details></section><section id="c39"><div class="pair"><article class="zh"><small>§39　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p>到目前为止，我们已经在两个不同的线程上创建了一些检查点。但是什么会进入检查点呢？要随时检查给定配置的图的 <code>state</code>，请调用 <code>getState(config)</code>。</p>
+</article><article lang="en" class="en"><small>§39　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p>By now, we have made a few checkpoints across two different threads. But what goes into a checkpoint? To inspect a graph's <code>state</code> for a given config at any time, call <code>getState(config)</code>.</p>
+</article></div></section><section id="c40"><details open><summary>§40　typescript · 1 行</summary><pre class="src"><code><span class="k">await</span><span class="w"> </span><span class="nx">graph</span><span class="p">.</span><span class="nx">getState</span><span class="p">({</span><span class="w"> </span><span class="nx">configurable</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">thread_id</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
+</code></pre></details></section><section id="c41"><details open><summary>§41　typescript · 57 行</summary><pre class="src"><code><span class="p">{</span>
+<span class="w">  </span><span class="nx">values</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="nx">HumanMessage</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;32fabcef-b3b8-481f-8bcb-fd83399a5f8d&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">&quot;content&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Hi there! My name is Will.&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">&quot;additional_kwargs&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">        </span><span class="s2">&quot;response_metadata&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nx">AIMessage</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;chatcmpl-BrPbTsCJbVqBvXWySlYoTJvM75Kv8&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">&quot;content&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Hello Will! How can I assist you today?&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">&quot;additional_kwargs&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">        </span><span class="s2">&quot;response_metadata&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">        </span><span class="s2">&quot;tool_calls&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">        </span><span class="s2">&quot;invalid_tool_calls&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nx">HumanMessage</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;561c3aad-f8fc-4fac-94a6-54269a220856&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">&quot;content&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Remember my name?&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">&quot;additional_kwargs&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">        </span><span class="s2">&quot;response_metadata&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nx">AIMessage</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;chatcmpl-BrPbU4BhhsUikGbW37hYuF5vvnnE2&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">&quot;content&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Yes, I remember your name, Will! How can I help you today?&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">&quot;additional_kwargs&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">        </span><span class="s2">&quot;response_metadata&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">        </span><span class="s2">&quot;tool_calls&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">        </span><span class="s2">&quot;invalid_tool_calls&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">next</span><span class="o">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nx">tasks</span><span class="o">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nx">metadata</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">source</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;loop&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">step</span><span class="o">:</span><span class="w"> </span><span class="kt">4</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">parents</span><span class="o">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">    </span><span class="nx">thread_id</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;1&#39;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">config</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">configurable</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">thread_id</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;1&#39;</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">checkpoint_id</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;1f05cccc-9bb6-6270-8004-1d2108bcec77&#39;</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">checkpoint_ns</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;&#39;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">createdAt</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;2025-07-09T13:58:27.607Z&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">parentConfig</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">configurable</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">thread_id</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;1&#39;</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">checkpoint_ns</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">checkpoint_id</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;1f05cccc-78fa-68d0-8003-ffb01a76b599&#39;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></details></section><section id="c42"><details open><summary>§42　typescript · 5 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">assert</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;node:assert&quot;</span><span class="p">;</span>
+
+<span class="c1">// Since the graph ended this turn, `next` is empty.</span>
+<span class="c1">// If you fetch a state from within a graph invocation, next tells which node will execute next)</span>
+<span class="nx">assert</span><span class="p">.</span><span class="nx">deepEqual</span><span class="p">(</span><span class="nx">snapshot</span><span class="p">.</span><span class="nx">next</span><span class="p">,</span><span class="w"> </span><span class="p">[]);</span>
+</code></pre></details></section><section id="c43"><div class="pair"><article class="zh"><small>§43　中文译文</small><p>上面的快照包含当前状态值、相应的配置和要处理的 <code>next</code> 节点。在我们的例子中，图已达到 <code>END</code> 状态，因此 <code>next</code> 为空。</p>
+<p>借助 LangGraph 的检查点系统，<strong>恭喜！</strong> 你的聊天机器人现在可以跨会话维护对话状态。这为更自然、更情境化的交互提供了令人兴奋的可能性。 LangGraph 的检查点甚至可以处理<strong>任意复杂的图状态</strong>，这比简单的聊天记忆更具表现力和更强大。</p>
+<p>查看下面的代码片段以查看本教程中的图：</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§43　ORIGINAL</small><p>The snapshot above contains the current state values, corresponding config, and the <code>next</code> node to process. In our case, the graph has reached an <code>END</code> state, so <code>next</code> is empty.</p>
+<p><strong>Congratulations!</strong> Your chatbot can now maintain conversation state across sessions thanks to LangGraph's checkpointing system. This opens up exciting possibilities for more natural, contextual interactions. LangGraph's checkpointing even handles <strong>arbitrarily complex graph states</strong>, which is much more expressive and powerful than simple chat memory.</p>
+<p>Check out the code snippet below to review the graph from this tutorial:</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c44"><p class="flag">上游引用 · chat_model_tabs.md</p></section><section id="c45"><div class="pair"><article class="zh"><small>§45　中文译文</small><p><strong>OpenAI</strong></p>
+</article><article lang="en" class="en"><small>§45　ORIGINAL</small><p><strong>OpenAI</strong></p>
+</article></div></section><section id="c46"><details open><summary>§46　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[openai]&quot;</span>
+</code></pre></details></section><section id="c47"><details open><summary>§47　python · 6 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;OPENAI_API_KEY&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;sk-...&quot;</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;openai:gpt-4.1&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c48"><div class="pair"><article class="zh"><small>§48　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/openai/">OpenAI 集成文档</a></p>
+<p><strong>Anthropic</strong></p>
+</article><article lang="en" class="en"><small>§48　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/openai/">OpenAI integration docs</a></p>
+<p><strong>Anthropic</strong></p>
+</article></div></section><section id="c49"><details open><summary>§49　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[anthropic]&quot;</span>
+</code></pre></details></section><section id="c50"><details open><summary>§50　python · 6 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;ANTHROPIC_API_KEY&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;sk-...&quot;</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;anthropic:claude-3-5-sonnet-latest&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c51"><div class="pair"><article class="zh"><small>§51　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/anthropic/">Anthropic 集成文档</a></p>
+<p><strong>Azure</strong></p>
+</article><article lang="en" class="en"><small>§51　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/anthropic/">Anthropic integration docs</a></p>
+<p><strong>Azure</strong></p>
+</article></div></section><section id="c52"><details open><summary>§52　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[openai]&quot;</span>
+</code></pre></details></section><section id="c53"><details open><summary>§53　python · 11 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;AZURE_OPENAI_API_KEY&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;...&quot;</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;AZURE_OPENAI_ENDPOINT&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;...&quot;</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;OPENAI_API_VERSION&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;2025-03-01-preview&quot;</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span>
+    <span class="s2">&quot;azure_openai:gpt-4.1&quot;</span><span class="p">,</span>
+    <span class="n">azure_deployment</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;AZURE_OPENAI_DEPLOYMENT_NAME&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+</code></pre></details></section><section id="c54"><div class="pair"><article class="zh"><small>§54　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/azure_chat_openai/">Azure 集成文档</a></p>
+<p><strong>Google Gemini</strong></p>
+</article><article lang="en" class="en"><small>§54　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/azure_chat_openai/">Azure integration docs</a></p>
+<p><strong>Google Gemini</strong></p>
+</article></div></section><section id="c55"><details open><summary>§55　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[google-genai]&quot;</span>
+</code></pre></details></section><section id="c56"><details open><summary>§56　python · 6 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;GOOGLE_API_KEY&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;...&quot;</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;google_genai:gemini-2.0-flash&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c57"><div class="pair"><article class="zh"><small>§57　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/google_generative_ai/">Google GenAI 集成文档</a></p>
+<p><strong>AWS Bedrock</strong></p>
+</article><article lang="en" class="en"><small>§57　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/google_generative_ai/">Google GenAI integration docs</a></p>
+<p><strong>AWS Bedrock</strong></p>
+</article></div></section><section id="c58"><details open><summary>§58　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[aws]&quot;</span>
+</code></pre></details></section><section id="c59"><details open><summary>§59　python · 9 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="c1"># Follow the steps here to configure your credentials:</span>
+<span class="c1"># https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started.html</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span>
+    <span class="s2">&quot;anthropic.claude-3-5-sonnet-20240620-v1:0&quot;</span><span class="p">,</span>
+    <span class="n">model_provider</span><span class="o">=</span><span class="s2">&quot;bedrock_converse&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></details></section><section id="c60"><div class="pair"><article class="zh"><small>§60　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/bedrock/">AWS Bedrock 集成文档</a></p>
+</article><article lang="en" class="en"><small>§60　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/bedrock/">AWS Bedrock integration docs</a></p>
+</article></div></section><section id="c61"><details open><summary>§61　python · 3 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;anthropic:claude-3-5-sonnet-latest&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c62"><details open><summary>§62　python hl_lines=&quot;36 37&quot; · 37 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotated</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_tavily</span><span class="w"> </span><span class="kn">import</span> <span class="n">TavilySearch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.messages</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseMessage</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.checkpoint.memory</span><span class="w"> </span><span class="kn">import</span> <span class="n">InMemorySaver</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.graph</span><span class="w"> </span><span class="kn">import</span> <span class="n">StateGraph</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.graph.message</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_messages</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.prebuilt</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolNode</span><span class="p">,</span> <span class="n">tools_condition</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">State</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+    <span class="n">messages</span><span class="p">:</span> <span class="n">Annotated</span><span class="p">[</span><span class="nb">list</span><span class="p">,</span> <span class="n">add_messages</span><span class="p">]</span>
+
+<span class="n">graph_builder</span> <span class="o">=</span> <span class="n">StateGraph</span><span class="p">(</span><span class="n">State</span><span class="p">)</span>
+
+<span class="n">tool</span> <span class="o">=</span> <span class="n">TavilySearch</span><span class="p">(</span><span class="n">max_results</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">tools</span> <span class="o">=</span> <span class="p">[</span><span class="n">tool</span><span class="p">]</span>
+<span class="n">llm_with_tools</span> <span class="o">=</span> <span class="n">llm</span><span class="o">.</span><span class="n">bind_tools</span><span class="p">(</span><span class="n">tools</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">chatbot</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">State</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">llm_with_tools</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">])]}</span>
+
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span> <span class="n">chatbot</span><span class="p">)</span>
+
+<span class="n">tool_node</span> <span class="o">=</span> <span class="n">ToolNode</span><span class="p">(</span><span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="n">tool</span><span class="p">])</span>
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span> <span class="n">tool_node</span><span class="p">)</span>
+
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_conditional_edges</span><span class="p">(</span>
+    <span class="s2">&quot;chatbot&quot;</span><span class="p">,</span>
+    <span class="n">tools_condition</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span> <span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">set_entry_point</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+<span class="n">memory</span> <span class="o">=</span> <span class="n">InMemorySaver</span><span class="p">()</span>
+<span class="n">graph</span> <span class="o">=</span> <span class="n">graph_builder</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">checkpointer</span><span class="o">=</span><span class="n">memory</span><span class="p">)</span>
+</code></pre></details></section><section id="c63"><div class="pair"><article class="zh"><small>§63　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§63　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c64"><details open><summary>§64　typescript hl_lines=&quot;16 26&quot; · 28 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">END</span><span class="p">,</span><span class="w"> </span><span class="nx">MessagesZodState</span><span class="p">,</span><span class="w"> </span><span class="nx">START</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ChatOpenAI</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/openai&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">TavilySearch</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/tavily&quot;</span><span class="p">;</span>
+
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">MemorySaver</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">StateGraph</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ToolNode</span><span class="p">,</span><span class="w"> </span><span class="nx">toolsCondition</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph/prebuilt&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">z</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;zod&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">State</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">z</span><span class="p">.</span><span class="nx">object</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="kt">MessagesZodState.shape.messages</span><span class="p">,</span>
+<span class="p">});</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">tools</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="ow">new</span><span class="w"> </span><span class="nx">TavilySearch</span><span class="p">({</span><span class="w"> </span><span class="nx">maxResults</span><span class="o">:</span><span class="w"> </span><span class="kt">2</span><span class="w"> </span><span class="p">})];</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">llm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ChatOpenAI</span><span class="p">({</span><span class="w"> </span><span class="nx">model</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="w"> </span><span class="p">}).</span><span class="nx">bindTools</span><span class="p">(</span><span class="nx">tools</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">memory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">MemorySaver</span><span class="p">();</span>
+
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">generateText</span><span class="p">(</span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">graph</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">(</span><span class="nx">State</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addNode</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">state</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
+<span class="w">    </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="k">await</span><span class="w"> </span><span class="nx">llm</span><span class="p">.</span><span class="nx">invoke</span><span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">messages</span><span class="p">)],</span>
+<span class="w">  </span><span class="p">}))</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addNode</span><span class="p">(</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ToolNode</span><span class="p">(</span><span class="nx">tools</span><span class="p">))</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addConditionalEdges</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">toolsCondition</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">END</span><span class="p">])</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addEdge</span><span class="p">(</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addEdge</span><span class="p">(</span><span class="nx">START</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">compile</span><span class="p">({</span><span class="w"> </span><span class="nx">checkpointer</span><span class="o">:</span><span class="w"> </span><span class="kt">memory</span><span class="w"> </span><span class="p">});</span>
+</code></pre></details></section><section id="c65"><div class="pair"><article class="zh"><small>§65　中文译文</small><h2>后续步骤</h2>
+<p>在下一个教程中，你将<a href="../04-%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5/04-%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">将人机交互添加到聊天机器人中</a>处理在继续之前可能需要指导或验证的情况。</p>
+</article><article lang="en" class="en"><small>§65　ORIGINAL</small><h2>Next steps</h2>
+<p>In the next tutorial, you will <a href="../04-%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5/04-%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">add human-in-the-loop to the chatbot</a> to handle situations where it may need guidance or verification before proceeding.</p>
+</article></div></section><section id="c66"><h2>注释、提示词和输出对照</h2><details class="terms"><summary>示例 4 · 3 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L3 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+<tr><td>L4 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+<tr><td>L5 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 7 · 2 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 文</td><td lang="en">Hi there! My name is Will.</td><td>你好呀！我的名字是威尔。</td></tr>
+<tr><td>L3 · 注</td><td lang="en">The config is the **second positional argument** to stream() or invoke()!</td><td>配置是stream()或invoke()的**第二个位置参数**！</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 8 · 4 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">Human Message</td><td>用户消息</td></tr>
+<tr><td>L3 · 出</td><td lang="en">Hi there! My name is Will.</td><td>你好呀！我的名字是威尔。</td></tr>
+<tr><td>L4 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L6 · 出</td><td lang="en">Hello Will! It&#x27;s nice to meet you. How can I assist you today? Is there anything specific you&#x27;d like to know or discuss?</td><td>你好威尔！很高兴认识你。今天我能为你提供什么帮助？你有什么具体想了解或讨论的吗？</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 9 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 文</td><td lang="en">Hi there! My name is Will.</td><td>你好呀！我的名字是威尔。</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 10 · 2 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">human: Hi there! My name is Will.</td><td>人类：你好！我的名字是威尔。</td></tr>
+<tr><td>L2 · 出</td><td lang="en">ai: Hello Will! It&#x27;s nice to meet you. How can I assist you today? Is there anything specific you&#x27;d like to know or discuss?</td><td>艾：威尔你好！很高兴认识你。今天我能为你提供什么帮助？你有什么具体想了解或讨论的吗？</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 11 · 2 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 文</td><td lang="en">Remember my name?</td><td>还记得我的名字吗？</td></tr>
+<tr><td>L3 · 注</td><td lang="en">The config is the **second positional argument** to stream() or invoke()!</td><td>配置是stream()或invoke()的**第二个位置参数**！</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 12 · 4 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">Human Message</td><td>用户消息</td></tr>
+<tr><td>L3 · 出</td><td lang="en">Remember my name?</td><td>还记得我的名字吗？</td></tr>
+<tr><td>L4 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L6 · 出</td><td lang="en">Of course, I remember your name, Will. I always try to pay attention to important details that users share with me. Is there anything else you&#x27;d like to talk about or any questions you have? I&#x27;m here to help with a wide range of topics or tasks.</td><td>我当然记得你的名字，威尔。我总是尽力关注用户与我分享的重要细节。你还有什么想谈的或有任何问题吗？我来这里是为了帮助解决广泛的主题或任务。</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 13 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 文</td><td lang="en">Remember my name?</td><td>还记得我的名字吗？</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 14 · 2 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">human: Remember my name?</td><td>人类：还记得我的名字吗？</td></tr>
+<tr><td>L2 · 出</td><td lang="en">ai: Yes, your name is Will. How can I help you today?</td><td>艾：是的，你的名字是威尔。今天我能为你提供什么帮助？</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 15 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 注</td><td lang="en">The only difference is we change the `thread_id` here to &quot;2&quot; instead of &quot;1&quot;</td><td>唯一的区别是我们将这里的`thread_id`更改为“2”而不是“1”</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 16 · 4 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">Human Message</td><td>用户消息</td></tr>
+<tr><td>L3 · 出</td><td lang="en">Remember my name?</td><td>还记得我的名字吗？</td></tr>
+<tr><td>L4 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L6 · 出</td><td lang="en">I apologize, but I don&#x27;t have any previous context or memory of your name. As an AI assistant, I don&#x27;t retain information from past conversations. Each interaction starts fresh. Could you please tell me your name so I can address you properly in this conversation?</td><td>抱歉，我之前对你的名字没有任何背景或记忆。作为人工智能助手，我不会保留过去对话中的信息。每次互动都是全新的。你能告诉我你的名字吗，以便我可以在这次谈话中正确称呼你吗？</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 17 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L3 · 注</td><td lang="en">The only difference is we change the `thread_id` here to &quot;2&quot; instead of &quot;1&quot;</td><td>唯一的区别是我们将这里的`thread_id`更改为“2”而不是“1”</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 18 · 2 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">human: Remember my name?</td><td>人类：还记得我的名字吗？</td></tr>
+<tr><td>L2 · 出</td><td lang="en">ai: I don&#x27;t have the ability to remember personal information about users between interactions. However, I&#x27;m here to help you with any questions or topics you want to discuss!</td><td>ai：我没有能力在交互之间记住用户的个人信息。但是，我可以帮助你解决你想要讨论的任何问题或主题！</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 20 · 5 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">Hi there! My name is Will.</td><td>你好呀！我的名字是威尔。</td></tr>
+<tr><td>L1 · 出</td><td lang="en">Hello Will! It&#x27;s nice to meet you. How can I assist you today? Is there anything specific you&#x27;d like to know or discuss?</td><td>你好威尔！很高兴认识你。今天我能为你提供什么帮助？你有什么具体想了解或讨论的吗？</td></tr>
+<tr><td>L1 · 出</td><td lang="en">Remember my name?</td><td>还记得我的名字吗？</td></tr>
+<tr><td>L1 · 出</td><td lang="en">Of course, I remember your name, Will. I always try to pay attention to important details that users share with me. Is there anything else you&#x27;d like to talk about or any questions you have? I&#x27;m here to help with a wide range of topics or tasks.</td><td>我当然记得你的名字，威尔。我总是尽力关注用户与我分享的重要细节。你还有什么想谈的或有任何问题吗？我来这里是为了帮助解决广泛的主题或任务。</td></tr>
+<tr><td>L1 · 出</td><td lang="en">Of course, I remember your name, Will. I always try to pay attention to important details that users share with me. Is there anything else you&#x27;d like to talk about or any questions you have? I&#x27;m here to help with a wide range of topics or tasks.</td><td>我当然记得你的名字，威尔。我总是尽力关注用户与我分享的重要细节。你还有什么想谈的或有任何问题吗？我来这里是为了帮助解决广泛的主题或任务。</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 21 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">snapshot.next  # (since the graph ended this turn, `next` is empty. If you fetch a state from within a graph invocation, next tells which node will execute next)</td><td>snapshot.next #（由于本轮图结束，`next`为空。如果你从图调用中获取状态，则 next 告诉接下来将执行哪个节点）</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 23 · 4 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L6 · 文</td><td lang="en">Hi there! My name is Will.</td><td>你好呀！我的名字是威尔。</td></tr>
+<tr><td>L12 · 文</td><td lang="en">Hello Will! How can I assist you today?</td><td>你好威尔！今天我能为你提供什么帮助？</td></tr>
+<tr><td>L20 · 文</td><td lang="en">Remember my name?</td><td>还记得我的名字吗？</td></tr>
+<tr><td>L26 · 文</td><td lang="en">Yes, I remember your name, Will! How can I help you today?</td><td>是的，我记得你的名字，威尔！今天我能为你提供什么帮助？</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 24 · 2 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L3 · 注</td><td lang="en">Since the graph ended this turn, `next` is empty.</td><td>由于本回合图结束，`next` 为空。</td></tr>
+<tr><td>L4 · 注</td><td lang="en">If you fetch a state from within a graph invocation, next tells which node will execute next)</td><td>如果你从图调用中获取状态，则 next 告诉接下来将执行哪个节点）</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 26 · 2 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L28 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+<tr><td>L34 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 27 · 3 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L24 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+<tr><td>L25 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+<tr><td>L26 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+</tbody></table>
+</details></section><footer><a href="#top">回到顶部 ↑</a>　<a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/tutorials/get-started/3-add-memory.md">GitHub 原始文件</a><p>中文采用机器辅助翻译并校订。输出来自上游保存的记录，离线实验请打开 003 和 004。</p><pre>MIT License
+
+Copyright (c) 2024 LangChain, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></footer></div></main></body></html>

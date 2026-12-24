@@ -1,0 +1,9 @@
+# Pinned local teaching environment for 003 and 004 only. Python 3.12.
+# 003 reads the original notebook as data. 004 uses these packages offline.
+ipykernel==7.4.0
+nbformat==5.11.1
+langchain-core==1.9.6
+langgraph==1.3.5
+langgraph-prebuilt==1.2.0
+pydantic==2.14.4
+typing-extensions==4.16.0

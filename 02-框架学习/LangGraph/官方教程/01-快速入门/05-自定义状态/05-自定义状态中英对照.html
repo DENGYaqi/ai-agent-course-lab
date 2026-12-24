@@ -1,0 +1,911 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><title>自定义状态 · 中英对照</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:85px;background:#faf9f6;color:#162d31;font:16px/1.8 'Segoe UI','Microsoft YaHei',sans-serif}body{margin:0}a{color:#086957;text-underline-offset:4px}header{padding:15px 4%;background:#123637;color:white;position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header a{color:#fff;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.04em}label{white-space:nowrap;font-size:14px;cursor:pointer;padding:6px 12px;border-radius:5px}label:has(input:checked){background:#f1d69d;color:#133536}input{margin-right:5px;accent-color:#17604f}
+main{max-width:1600px;margin:auto;padding:0 4% 80px;display:grid;grid-template-columns:188px minmax(0,1fr);gap:40px}
+nav{position:sticky;top:85px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px}nav a{display:block;color:#385353;padding:5px 3px;text-decoration:none}nav a:hover,nav a:focus{color:#026653;text-decoration:underline}nav span{font:12px Consolas,monospace;color:#668480;margin-right:14px}nav h3{font-size:15px}
+.reader{min-width:0}.intro{padding:42px 0 22px;border-bottom:2px solid #224743}.intro h1{font-size:clamp(28px,3vw,42px);line-height:1.3;margin:10px 0 15px;letter-spacing:-.03em}.intro p{margin:10px 0}.intro small,article small{font:bold 12px Consolas,'Microsoft YaHei',sans-serif;letter-spacing:.08em;color:#247660}
+.pair{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:3.5%;padding:22px 0 12px}article{min-width:0;overflow-wrap:anywhere}.en{color:#405357}.en small{color:#6b7975}body:has(#cn:checked) .en,body:has(#us:checked) .zh{display:none}body:has(#cn:checked,#us:checked) .pair{grid-template-columns:100%}body:has(#cn:checked,#us:checked) main{max-width:1270px}
+h1,h2,h3,h4{line-height:1.45;margin:15px 0}h1{font-size:25px}h2{font-size:23px}h3{font-size:19px}h4{font-size:17px}article img{display:block;max-width:100%;max-height:540px;margin:18px auto;background:#fff;border-radius:5px}blockquote,.admonition{border-left:3px solid #4a8b7e;background:#eaf2ed;padding:2px 17px;margin:1em 0;font-size:14px}.admonition-title{font-weight:700}
+li+li{margin-top:.55em}ol,ul{padding-left:1.55em}code,pre{font:14px/1.65 Consolas,'Cascadia Mono','Microsoft YaHei',monospace}article code{background:#e5ede9;padding:.08em .3em;border-radius:3px;overflow-wrap:anywhere}pre{margin:0;overflow:auto}article pre{padding:12px;background:#f0eee7}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px;border-bottom:1px solid #c6d6d0;vertical-align:top;text-align:left}th{background:#e0ede8}td:first-child{min-width:5em}
+details{margin:12px 0;border-radius:8px;overflow:hidden;background:#142930;color:#f3f6f5}summary{cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.03em;padding:9px 16px;background:#234047}summary:hover{filter:brightness(1.12)}.src,.output{padding:16px 22px}.results{background:#f0eee7;color:#21353a}.results summary{background:#e4e1d7}.output{white-space:pre-wrap;overflow-wrap:anywhere}.graph{display:block;margin:16px auto}section:target{outline:2px solid #85b9ae;outline-offset:5px;border-radius:5px}footer{margin-top:32px;border-top:1px solid #cdd9d2;padding-top:20px}footer pre{white-space:pre-wrap;font-size:13px}
+@media(max-width:1060px){main{display:block}nav{position:static;display:flex;flex-wrap:wrap;gap:0 12px;margin-top:12px;font-size:12px}nav h3,nav span{display:none}.pair{grid-template-columns:100%;gap:12px}.en{border-top:1px dashed #bacbc6;padding-top:15px}}
+@media(max-width:650px){header{position:static}label{padding:5px;font-size:13px}.intro{padding-top:16px}nav{max-height:none}code,pre{font-size:13px}}
+@media print{header,nav{display:none}main{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{break-inside:auto}.pair{display:block}body{background:white}}
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.src .hll { background-color: #6e7681 }
+.src { background: #0d1117; color: #E6EDF3 }
+.src .c { color: #8B949E; font-style: italic } /* Comment */
+.src .err { color: #F85149 } /* Error */
+.src .esc { color: #E6EDF3 } /* Escape */
+.src .g { color: #E6EDF3 } /* Generic */
+.src .k { color: #FF7B72 } /* Keyword */
+.src .l { color: #A5D6FF } /* Literal */
+.src .n { color: #E6EDF3 } /* Name */
+.src .o { color: #FF7B72; font-weight: bold } /* Operator */
+.src .x { color: #E6EDF3 } /* Other */
+.src .p { color: #E6EDF3 } /* Punctuation */
+.src .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.src .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.src .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.src .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.src .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.src .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.src .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.src .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.src .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.src .gr { color: #FFA198 } /* Generic.Error */
+.src .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.src .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.src .go { color: #8B949E } /* Generic.Output */
+.src .gp { color: #8B949E } /* Generic.Prompt */
+.src .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.src .gu { color: #79C0FF } /* Generic.Subheading */
+.src .gt { color: #FF7B72 } /* Generic.Traceback */
+.src .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.src .kc { color: #79C0FF } /* Keyword.Constant */
+.src .kd { color: #FF7B72 } /* Keyword.Declaration */
+.src .kn { color: #FF7B72 } /* Keyword.Namespace */
+.src .kp { color: #79C0FF } /* Keyword.Pseudo */
+.src .kr { color: #FF7B72 } /* Keyword.Reserved */
+.src .kt { color: #FF7B72 } /* Keyword.Type */
+.src .ld { color: #79C0FF } /* Literal.Date */
+.src .m { color: #A5D6FF } /* Literal.Number */
+.src .s { color: #A5D6FF } /* Literal.String */
+.src .na { color: #E6EDF3 } /* Name.Attribute */
+.src .nb { color: #E6EDF3 } /* Name.Builtin */
+.src .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.src .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.src .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.src .ni { color: #FFA657 } /* Name.Entity */
+.src .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.src .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.src .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.src .nn { color: #FF7B72 } /* Name.Namespace */
+.src .nx { color: #E6EDF3 } /* Name.Other */
+.src .py { color: #79C0FF } /* Name.Property */
+.src .nt { color: #7EE787 } /* Name.Tag */
+.src .nv { color: #79C0FF } /* Name.Variable */
+.src .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.src .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.src .w { color: #6E7681 } /* Text.Whitespace */
+.src .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.src .mf { color: #A5D6FF } /* Literal.Number.Float */
+.src .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.src .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.src .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.src .sa { color: #79C0FF } /* Literal.String.Affix */
+.src .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.src .sc { color: #A5D6FF } /* Literal.String.Char */
+.src .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.src .sd { color: #A5D6FF } /* Literal.String.Doc */
+.src .s2 { color: #A5D6FF } /* Literal.String.Double */
+.src .se { color: #79C0FF } /* Literal.String.Escape */
+.src .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.src .si { color: #A5D6FF } /* Literal.String.Interpol */
+.src .sx { color: #A5D6FF } /* Literal.String.Other */
+.src .sr { color: #79C0FF } /* Literal.String.Regex */
+.src .s1 { color: #A5D6FF } /* Literal.String.Single */
+.src .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.src .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.src .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.src .vc { color: #79C0FF } /* Name.Variable.Class */
+.src .vg { color: #79C0FF } /* Name.Variable.Global */
+.src .vi { color: #79C0FF } /* Name.Variable.Instance */
+.src .vm { color: #79C0FF } /* Name.Variable.Magic */
+.src .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+
+.terms{background:white;color:#203c3e;border:1px solid #cedcd8;overflow:auto}.terms summary{background:#e1eeeb;color:#15493f}.terms td{vertical-align:top;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.terms td:first-child{font-family:Consolas,monospace;font-size:13px;width:78px;color:#627c7b}.terms th{position:sticky;top:0}.terms p{padding:0 18px}.terms table{table-layout:fixed;width:100%}.terms th:first-child{width:78px}img{max-width:100%;height:auto;object-fit:contain}section{margin:0 0 9px}main{grid-template-columns:210px minmax(0,1fr)}.graph{background:#fff;max-height:620px}.output{font-size:13px}.intro a{margin-right:16px}.intro h1{letter-spacing:0}.intro small{display:block}.pair{border-top:1px solid #e5e7dd;padding-top:15px;gap:2.6%}h1,h2,h3{overflow-wrap:anywhere}article pre{white-space:pre-wrap}td{overflow-wrap:anywhere}.warning{background:#fff3e1;border-left:3px solid #c45720;padding:10px 16px}.src{tab-size:4}.flag{font-size:13px;padding:.28em .65em;border-radius:4px;background:#e6efe8;color:#176154;font-weight:600;display:inline-block}body:has(#us:checked) .terms{display:none}.original{margin-left:8px;font:13px Consolas,monospace;color:#b2d8d1}footer{overflow-wrap:anywhere}header{gap:12px}.reader{min-width:0}.intro p{font-size:15px}.intro{padding-top:30px}.results[open]{max-height:36rem;overflow:auto}.results summary{position:sticky;top:0}.terms[open]{max-height:32rem}nav a{overflow-wrap:anywhere}details>summary:focus-visible{outline:3px solid orange;outline-offset:-3px}.terms:target{border:2px solid #196354}@media(max-width:1060px){main{display:block;grid-template-columns:unset}.pair{grid-template-columns:100%}nav{padding:10px 0}header{position:relative}}@media(max-width:650px){.terms td{font-size:13px}.terms th:first-child{width:45px}label{padding:5px}.intro h1{font-size:26px}}@media print{.terms[open],.results[open]{max-height:none;overflow:visible}}
+</style><body id="top"><header><a href="#top">AI AGENT COURSE LAB　/　自定义状态</a><div role="radiogroup" aria-label="选择正文语言"><label><input type="radio" id="cn" name="view">中文</label><label><input type="radio" name="view" checked>中英对照</label><label><input type="radio" id="us" name="view">English</label></div></header><main><nav aria-label="章节目录"><h3>按章节跳转</h3><a href="#c1"><span>01</span>自定义状态</a><a href="#c2"><span>02</span>1. 为状态添加字段</a><a href="#c7"><span>07</span>2. 更新工具内部的状态</a><a href="#c12"><span>12</span>3. 提示聊天机器人</a><a href="#c18"><span>18</span>4. 添加人工协助</a><a href="#c30"><span>30</span>5. 手动更新状态</a><a href="#c36"><span>36</span>6. 查看新值</a><a href="#c43"><span>43</span>模型配置选项</a><a href="#c64"><span>64</span>后续步骤</a><a href="#c65"><span>65</span>注释、提示词和输出对照</a></nav><div class="reader"><div class="intro"><small>LANGGRAPH　 /　23961cff　 /　中英对照</small><h1>自定义状态</h1><p>工具怎样把提取出的字段写回状态？</p><p>原文 Markdown　·　25 处代码或输出示例</p><p>按单元阅读原作与中文译文。代码和历史输出沿用上游内容，浅绿色折叠栏可查看图示、注释及输出的中文对照。本页不会执行代码。</p><p><a href="../../index.html">全部教程</a> <a href="002%2005-自定义状态官方教程中文版.md">中文版源文件</a> <a href="003%2005-自定义状态代码逐段精讲.ipynb">003 代码精讲</a> <a href="004%2005-自定义状态执行流程验证.ipynb">004 离线验证</a></p></div><section id="c1"><div class="pair"><article class="zh"><small>§01　中文译文</small><h1>自定义状态</h1>
+<p>在本教程中，你将向状态添加其他字段来定义复杂的行为，而不依赖于消息列表。聊天机器人将使用其搜索工具查找特定信息并将其转发给人工审核。</p>
+<p><strong>note</strong></p>
+<p>本教程建立在 <a href="../04-%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5/04-%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">添加人工介入</a> 的基础上。</p>
+</article><article lang="en" class="en"><small>§01　ORIGINAL</small><h1>Customize state</h1>
+<p>In this tutorial, you will add additional fields to the state to define complex behavior without relying on the message list. The chatbot will use its search tool to find specific information and forward them to a human for review.</p>
+<p><strong>note</strong></p>
+<p>This tutorial builds on <a href="../04-%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5/04-%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">Add human-in-the-loop controls</a>.</p>
+</article></div></section><section id="c2"><div class="pair"><article class="zh"><small>§02　中文译文</small><h2>1. 为状态添加字段</h2>
+<p>通过向状态添加 <code>name</code> 和 <code>birthday</code> 键来更新聊天机器人以研究实体的生日：</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§02　ORIGINAL</small><h2>1. Add keys to the state</h2>
+<p>Update the chatbot to research the birthday of an entity by adding <code>name</code> and <code>birthday</code> keys to the state:</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c3"><details open><summary>§03　python · 13 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotated</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.graph.message</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_messages</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">State</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+    <span class="n">messages</span><span class="p">:</span> <span class="n">Annotated</span><span class="p">[</span><span class="nb">list</span><span class="p">,</span> <span class="n">add_messages</span><span class="p">]</span>
+    <span class="c1"># highlight-next-line</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1"># highlight-next-line</span>
+    <span class="n">birthday</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></details></section><section id="c4"><div class="pair"><article class="zh"><small>§04　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§04　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c5"><details open><summary>§05　typescript · 10 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">MessagesZodState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">z</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;zod&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">State</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">z</span><span class="p">.</span><span class="nx">object</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="kt">MessagesZodState.shape.messages</span><span class="p">,</span>
+<span class="w">  </span><span class="c1">// highlight-next-line</span>
+<span class="w">  </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">(),</span>
+<span class="w">  </span><span class="c1">// highlight-next-line</span>
+<span class="w">  </span><span class="nx">birthday</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">(),</span>
+<span class="p">});</span>
+</code></pre></details></section><section id="c6"><div class="pair"><article class="zh"><small>§06　中文译文</small><p>将此信息添加到状态中可以让其他图节点（例如存储或处理信息的下游节点）以及图的持久层轻松访问它。</p>
+</article><article lang="en" class="en"><small>§06　ORIGINAL</small><p>Adding this information to the state makes it easily accessible by other graph nodes (like a downstream node that stores or processes the information), as well as the graph's persistence layer.</p>
+</article></div></section><section id="c7"><div class="pair"><article class="zh"><small>§07　中文译文</small><h2>2. 更新工具内部的状态</h2>
+<p><span class="flag">Python</span></p>
+<p>现在，填充 <code>human_assistance</code> 工具内的状态键。这使得人们可以在信息存储在状态之前查看信息。使用 <a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/concepts/low_level.md#using-inside-tools"><code>Command</code></a> 从工具内部发出状态更新。</p>
+</article><article lang="en" class="en"><small>§07　ORIGINAL</small><h2>2. Update the state inside the tool</h2>
+<p><span class="flag">Python</span></p>
+<p>Now, populate the state keys inside of the <code>human_assistance</code> tool. This allows a human to review the information before it is stored in the state. Use <a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/concepts/low_level.md#using-inside-tools"><code>Command</code></a> to issue a state update from inside the tool.</p>
+</article></div></section><section id="c8"><details open><summary>§08　python · 41 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.messages</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolMessage</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">InjectedToolCallId</span><span class="p">,</span> <span class="n">tool</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Command</span><span class="p">,</span> <span class="n">interrupt</span>
+
+<span class="nd">@tool</span>
+<span class="c1"># Note that because we are generating a ToolMessage for a state update, we</span>
+<span class="c1"># generally require the ID of the corresponding tool call. We can use</span>
+<span class="c1"># LangChain&#39;s InjectedToolCallId to signal that this argument should not</span>
+<span class="c1"># be revealed to the model in the tool&#39;s schema.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">human_assistance</span><span class="p">(</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">birthday</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tool_call_id</span><span class="p">:</span> <span class="n">Annotated</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">InjectedToolCallId</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Request assistance from a human.&quot;&quot;&quot;</span>
+    <span class="n">human_response</span> <span class="o">=</span> <span class="n">interrupt</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;question&quot;</span><span class="p">:</span> <span class="s2">&quot;Is this correct?&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+            <span class="s2">&quot;birthday&quot;</span><span class="p">:</span> <span class="n">birthday</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+    <span class="c1"># If the information is correct, update the state as-is.</span>
+    <span class="k">if</span> <span class="n">human_response</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;correct&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">):</span>
+        <span class="n">verified_name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="n">verified_birthday</span> <span class="o">=</span> <span class="n">birthday</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="s2">&quot;Correct&quot;</span>
+    <span class="c1"># Otherwise, receive information from the human reviewer.</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">verified_name</span> <span class="o">=</span> <span class="n">human_response</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">verified_birthday</span> <span class="o">=</span> <span class="n">human_response</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;birthday&quot;</span><span class="p">,</span> <span class="n">birthday</span><span class="p">)</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Made a correction: </span><span class="si">{</span><span class="n">human_response</span><span class="si">}</span><span class="s2">&quot;</span>
+
+    <span class="c1"># This time we explicitly update the state with a ToolMessage inside</span>
+    <span class="c1"># the tool.</span>
+    <span class="n">state_update</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">verified_name</span><span class="p">,</span>
+        <span class="s2">&quot;birthday&quot;</span><span class="p">:</span> <span class="n">verified_birthday</span><span class="p">,</span>
+        <span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">ToolMessage</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="n">tool_call_id</span><span class="o">=</span><span class="n">tool_call_id</span><span class="p">)],</span>
+    <span class="p">}</span>
+    <span class="c1"># We return a Command object in the tool to update our state.</span>
+    <span class="k">return</span> <span class="n">Command</span><span class="p">(</span><span class="n">update</span><span class="o">=</span><span class="n">state_update</span><span class="p">)</span>
+</code></pre></details></section><section id="c9"><div class="pair"><article class="zh"><small>§09　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p>现在，填充 <code>humanAssistance</code> 工具内的状态键。这使得人们可以在信息存储在状态之前查看信息。使用 <a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/concepts/low_level.md#using-inside-tools"><code>Command</code></a> 从工具内部发出状态更新。</p>
+</article><article lang="en" class="en"><small>§09　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p>Now, populate the state keys inside of the <code>humanAssistance</code> tool. This allows a human to review the information before it is stored in the state. Use <a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/concepts/low_level.md#using-inside-tools"><code>Command</code></a> to issue a state update from inside the tool.</p>
+</article></div></section><section id="c10"><details open><summary>§10　typescript · 56 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">tool</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/core/tools&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ToolMessage</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/core/messages&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Command</span><span class="p">,</span><span class="w"> </span><span class="nx">interrupt</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">humanAssistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">tool</span><span class="p">(</span>
+<span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">input</span><span class="p">,</span><span class="w"> </span><span class="nx">config</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Note that because we are generating a ToolMessage for a state update,</span>
+<span class="w">    </span><span class="c1">// we generally require the ID of the corresponding tool call.</span>
+<span class="w">    </span><span class="c1">// This is available in the tool&#39;s config.</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">toolCallId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">config</span><span class="o">?</span><span class="p">.</span><span class="nx">toolCall</span><span class="o">?</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">toolCallId</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s2">&quot;Tool call ID is required&quot;</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">humanResponse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">interrupt</span><span class="p">({</span>
+<span class="w">      </span><span class="nx">question</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Is this correct?&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">input.name</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">birthday</span><span class="o">:</span><span class="w"> </span><span class="kt">input.birthday</span><span class="p">,</span>
+<span class="w">    </span><span class="p">});</span>
+
+<span class="w">    </span><span class="c1">// We explicitly update the state with a ToolMessage inside the tool.</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">stateUpdate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// If the information is correct, update the state as-is.</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">humanResponse</span><span class="p">.</span><span class="nx">correct</span><span class="o">?</span><span class="p">.</span><span class="nx">toLowerCase</span><span class="p">().</span><span class="nx">startsWith</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">input.name</span><span class="p">,</span>
+<span class="w">          </span><span class="nx">birthday</span><span class="o">:</span><span class="w"> </span><span class="kt">input.birthday</span><span class="p">,</span>
+<span class="w">          </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="ow">new</span><span class="w"> </span><span class="nx">ToolMessage</span><span class="p">({</span><span class="w"> </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Correct&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">tool_call_id</span><span class="o">:</span><span class="w"> </span><span class="kt">toolCallId</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">          </span><span class="p">],</span>
+<span class="w">        </span><span class="p">};</span>
+<span class="w">      </span><span class="p">}</span>
+
+<span class="w">      </span><span class="c1">// Otherwise, receive information from the human reviewer.</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">humanResponse.name</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">input</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">birthday</span><span class="o">:</span><span class="w"> </span><span class="kt">humanResponse.birthday</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">input</span><span class="p">.</span><span class="nx">birthday</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="ow">new</span><span class="w"> </span><span class="nx">ToolMessage</span><span class="p">({</span>
+<span class="w">            </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="sb">`Made a correction: </span><span class="si">${</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">humanResponse</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+<span class="w">            </span><span class="nx">tool_call_id</span><span class="o">:</span><span class="w"> </span><span class="kt">toolCallId</span><span class="p">,</span>
+<span class="w">          </span><span class="p">}),</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">      </span><span class="p">};</span>
+<span class="w">    </span><span class="p">})();</span>
+
+<span class="w">    </span><span class="c1">// We return a Command object in the tool to update our state.</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Command</span><span class="p">({</span><span class="w"> </span><span class="nx">update</span><span class="o">:</span><span class="w"> </span><span class="kt">stateUpdate</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;humanAssistance&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Request assistance from a human.&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">schema</span><span class="o">:</span><span class="w"> </span><span class="kt">z.object</span><span class="p">({</span>
+<span class="w">      </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">().</span><span class="nx">describe</span><span class="p">(</span><span class="s2">&quot;The name of the entity&quot;</span><span class="p">),</span>
+<span class="w">      </span><span class="nx">birthday</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">().</span><span class="nx">describe</span><span class="p">(</span><span class="s2">&quot;The birthday/release date of the entity&quot;</span><span class="p">),</span>
+<span class="w">    </span><span class="p">}),</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">);</span>
+</code></pre></details></section><section id="c11"><div class="pair"><article class="zh"><small>§11　中文译文</small><p>图的其余部分保持不变。</p>
+</article><article lang="en" class="en"><small>§11　ORIGINAL</small><p>The rest of the graph stays the same.</p>
+</article></div></section><section id="c12"><div class="pair"><article class="zh"><small>§12　中文译文</small><h2>3. 提示聊天机器人</h2>
+<p><span class="flag">Python</span></p>
+<p>提示聊天机器人查找 LangGraph 库的“生日”，并在获得所需信息后指示聊天机器人联系 <code>human_assistance</code> 工具。通过在工具的参数中设置 <code>name</code> 和 <code>birthday</code>，你可以强制聊天机器人为这些字段生成建议。</p>
+</article><article lang="en" class="en"><small>§12　ORIGINAL</small><h2>3. Prompt the chatbot</h2>
+<p><span class="flag">Python</span></p>
+<p>Prompt the chatbot to look up the &quot;birthday&quot; of the LangGraph library and direct the chatbot to reach out to the <code>human_assistance</code> tool once it has the required information. By setting <code>name</code> and <code>birthday</code> in the arguments for the tool, you force the chatbot to generate proposals for these fields.</p>
+</article></div></section><section id="c13"><details open><summary>§13　python · 14 行</summary><pre class="src"><code><span class="n">user_input</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">&quot;Can you look up when LangGraph was released? &quot;</span>
+    <span class="s2">&quot;When you have the answer, use the human_assistance tool for review.&quot;</span>
+<span class="p">)</span>
+<span class="n">config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;configurable&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;thread_id&quot;</span><span class="p">:</span> <span class="s2">&quot;1&quot;</span><span class="p">}}</span>
+
+<span class="n">events</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">user_input</span><span class="p">}]},</span>
+    <span class="n">config</span><span class="p">,</span>
+    <span class="n">stream_mode</span><span class="o">=</span><span class="s2">&quot;values&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">events</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">&quot;messages&quot;</span> <span class="ow">in</span> <span class="n">event</span><span class="p">:</span>
+        <span class="n">event</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">pretty_print</span><span class="p">()</span>
+</code></pre></details></section><section id="c14"><div class="pair"><article class="zh"><small>§14　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p>提示聊天机器人查找 LangGraph 库的“生日”，并在获得所需信息后指示聊天机器人联系 <code>humanAssistance</code> 工具。通过在工具的参数中设置 <code>name</code> 和 <code>birthday</code>，你可以强制聊天机器人为这些字段生成建议。</p>
+</article><article lang="en" class="en"><small>§14　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p>Prompt the chatbot to look up the &quot;birthday&quot; of the LangGraph library and direct the chatbot to reach out to the <code>humanAssistance</code> tool once it has the required information. By setting <code>name</code> and <code>birthday</code> in the arguments for the tool, you force the chatbot to generate proposals for these fields.</p>
+</article></div></section><section id="c15"><details open><summary>§15　typescript · 35 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">isAIMessage</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/core/messages&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">userInput</span><span class="w"> </span><span class="o">=</span>
+<span class="w">  </span><span class="s2">&quot;Can you look up when LangGraph was released? &quot;</span><span class="w"> </span><span class="o">+</span>
+<span class="w">  </span><span class="s2">&quot;When you have the answer, use the humanAssistance tool for review.&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">graph</span><span class="p">.</span><span class="nx">stream</span><span class="p">(</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">role</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;user&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="kt">userInput</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">configurable</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">thread_id</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">streamMode</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;values&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">);</span>
+
+<span class="k">for</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">events</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="s2">&quot;messages&quot;</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">lastMessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">messages</span><span class="p">.</span><span class="nx">at</span><span class="p">(</span><span class="o">-</span><span class="mf">1</span><span class="p">);</span>
+
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span>
+<span class="w">      </span><span class="s2">&quot;=&quot;</span><span class="p">.</span><span class="nx">repeat</span><span class="p">(</span><span class="mf">32</span><span class="p">),</span>
+<span class="w">      </span><span class="sb">`</span><span class="si">${</span><span class="nx">lastMessage</span><span class="o">?</span><span class="p">.</span><span class="nx">getType</span><span class="p">()</span><span class="si">}</span><span class="sb"> Message`</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">&quot;=&quot;</span><span class="p">.</span><span class="nx">repeat</span><span class="p">(</span><span class="mf">32</span><span class="p">)</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">lastMessage</span><span class="o">?</span><span class="p">.</span><span class="nx">text</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span>
+<span class="w">      </span><span class="nx">lastMessage</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">      </span><span class="nx">isAIMessage</span><span class="p">(</span><span class="nx">lastMessage</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">      </span><span class="nx">lastMessage</span><span class="p">.</span><span class="nx">tool_calls</span><span class="o">?</span><span class="p">.</span><span class="nx">length</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Tool Calls:&quot;</span><span class="p">);</span>
+<span class="w">      </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">call</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">lastMessage</span><span class="p">.</span><span class="nx">tool_calls</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`  </span><span class="si">${</span><span class="nx">call</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb"> (</span><span class="si">${</span><span class="nx">call</span><span class="p">.</span><span class="nx">id</span><span class="si">}</span><span class="sb">)`</span><span class="p">);</span>
+<span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`  Args: </span><span class="si">${</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">call</span><span class="p">.</span><span class="nx">args</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></details></section><section id="c16"><details open><summary>§16　text · 24 行</summary><pre class="src"><code>================================ Human Message =================================
+
+Can you look up when LangGraph was released? When you have the answer, use the human_assistance tool for review.
+================================== Ai Message ==================================
+
+[{&#39;text&#39;: &quot;Certainly! I&#39;ll start by searching for information about LangGraph&#39;s release date using the Tavily search function. Then, I&#39;ll use the human_assistance tool for review.&quot;, &#39;type&#39;: &#39;text&#39;}, {&#39;id&#39;: &#39;toolu_01JoXQPgTVJXiuma8xMVwqAi&#39;, &#39;input&#39;: {&#39;query&#39;: &#39;LangGraph release date&#39;}, &#39;name&#39;: &#39;tavily_search_results_json&#39;, &#39;type&#39;: &#39;tool_use&#39;}]
+Tool Calls:
+  tavily_search_results_json (toolu_01JoXQPgTVJXiuma8xMVwqAi)
+ Call ID: toolu_01JoXQPgTVJXiuma8xMVwqAi
+  Args:
+    query: LangGraph release date
+================================= Tool Message =================================
+Name: tavily_search_results_json
+
+[{&quot;url&quot;: &quot;https://blog.langchain.dev/langgraph-cloud/&quot;, &quot;content&quot;: &quot;We also have a new stable release of LangGraph. By LangChain 6 min read Jun 27, 2024 (Oct &#39;24) Edit: Since the launch of LangGraph Platform, we now have multiple deployment options alongside LangGraph Studio - which now fall under LangGraph Platform. LangGraph Platform is synonymous with our Cloud SaaS deployment option.&quot;}, {&quot;url&quot;: &quot;https://changelog.langchain.com/announcements/langgraph-cloud-deploy-at-scale-monitor-carefully-iterate-boldly&quot;, &quot;content&quot;: &quot;LangChain - Changelog | ☁ 🚀 LangGraph Platform: Deploy at scale, monitor LangChain LangSmith LangGraph LangChain LangSmith LangGraph LangChain LangSmith LangGraph LangChain Changelog Sign up for our newsletter to stay up to date DATE: The LangChain Team LangGraph LangGraph Platform ☁ 🚀 LangGraph Platform: Deploy at scale, monitor carefully, iterate boldly DATE: June 27, 2024 AUTHOR: The LangChain Team LangGraph Platform is now in closed beta, offering scalable, fault-tolerant deployment for LangGraph agents. LangGraph Platform also includes a new playground-like studio for debugging agent failure modes and quick iteration: Join the waitlist today for LangGraph Platform. And to learn more, read our blog post announcement or check out our docs. Subscribe By clicking subscribe, you accept our privacy policy and terms and conditions.&quot;}]
+================================== Ai Message ==================================
+
+[{&#39;text&#39;: &quot;Based on the search results, it appears that LangGraph was already in existence before June 27, 2024, when LangGraph Platform was announced. However, the search results don&#39;t provide a specific release date for the original LangGraph. \n\nGiven this information, I&#39;ll use the human_assistance tool to review and potentially provide more accurate information about LangGraph&#39;s initial release date.&quot;, &#39;type&#39;: &#39;text&#39;}, {&#39;id&#39;: &#39;toolu_01JDQAV7nPqMkHHhNs3j3XoN&#39;, &#39;input&#39;: {&#39;name&#39;: &#39;Assistant&#39;, &#39;birthday&#39;: &#39;2023-01-01&#39;}, &#39;name&#39;: &#39;human_assistance&#39;, &#39;type&#39;: &#39;tool_use&#39;}]
+Tool Calls:
+  human_assistance (toolu_01JDQAV7nPqMkHHhNs3j3XoN)
+ Call ID: toolu_01JDQAV7nPqMkHHhNs3j3XoN
+  Args:
+    name: Assistant
+    birthday: 2023-01-01
+</code></pre></details></section><section id="c17"><div class="pair"><article class="zh"><small>§17　中文译文</small><p><span class="flag">Python</span></p>
+<p>我们再次点击<code>human_assistance</code>工具中的<code>interrupt</code>。</p>
+<p><span class="flag">JavaScript / TypeScript</span></p>
+<p>我们再次点击<code>humanAssistance</code>工具中的<code>interrupt</code>。</p>
+</article><article lang="en" class="en"><small>§17　ORIGINAL</small><p><span class="flag">Python</span></p>
+<p>We've hit the <code>interrupt</code> in the <code>human_assistance</code> tool again.</p>
+<p><span class="flag">JavaScript / TypeScript</span></p>
+<p>We've hit the <code>interrupt</code> in the <code>humanAssistance</code> tool again.</p>
+</article></div></section><section id="c18"><div class="pair"><article class="zh"><small>§18　中文译文</small><h2>4. 添加人工协助</h2>
+<p>聊天机器人无法识别正确的日期，因此请为其提供信息：</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§18　ORIGINAL</small><h2>4. Add human assistance</h2>
+<p>The chatbot failed to identify the correct date, so supply it with information:</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c19"><details open><summary>§19　python · 11 行</summary><pre class="src"><code><span class="n">human_command</span> <span class="o">=</span> <span class="n">Command</span><span class="p">(</span>
+    <span class="n">resume</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;LangGraph&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;birthday&quot;</span><span class="p">:</span> <span class="s2">&quot;Jan 17, 2024&quot;</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+
+<span class="n">events</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span><span class="n">human_command</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">stream_mode</span><span class="o">=</span><span class="s2">&quot;values&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">events</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">&quot;messages&quot;</span> <span class="ow">in</span> <span class="n">event</span><span class="p">:</span>
+        <span class="n">event</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">pretty_print</span><span class="p">()</span>
+</code></pre></details></section><section id="c20"><div class="pair"><article class="zh"><small>§20　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§20　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c21"><details open><summary>§21　typescript · 38 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Command</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">humanCommand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Command</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">resume</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;LangGraph&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">birthday</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Jan 17, 2024&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">});</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">resumeEvents</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">graph</span><span class="p">.</span><span class="nx">stream</span><span class="p">(</span><span class="nx">humanCommand</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">configurable</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">thread_id</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">streamMode</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;values&quot;</span><span class="p">,</span>
+<span class="p">});</span>
+
+<span class="k">for</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">resumeEvents</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="s2">&quot;messages&quot;</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">lastMessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">messages</span><span class="p">.</span><span class="nx">at</span><span class="p">(</span><span class="o">-</span><span class="mf">1</span><span class="p">);</span>
+
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span>
+<span class="w">      </span><span class="s2">&quot;=&quot;</span><span class="p">.</span><span class="nx">repeat</span><span class="p">(</span><span class="mf">32</span><span class="p">),</span>
+<span class="w">      </span><span class="sb">`</span><span class="si">${</span><span class="nx">lastMessage</span><span class="o">?</span><span class="p">.</span><span class="nx">getType</span><span class="p">()</span><span class="si">}</span><span class="sb"> Message`</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">&quot;=&quot;</span><span class="p">.</span><span class="nx">repeat</span><span class="p">(</span><span class="mf">32</span><span class="p">)</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">lastMessage</span><span class="o">?</span><span class="p">.</span><span class="nx">text</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span>
+<span class="w">      </span><span class="nx">lastMessage</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">      </span><span class="nx">isAIMessage</span><span class="p">(</span><span class="nx">lastMessage</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">      </span><span class="nx">lastMessage</span><span class="p">.</span><span class="nx">tool_calls</span><span class="o">?</span><span class="p">.</span><span class="nx">length</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Tool Calls:&quot;</span><span class="p">);</span>
+<span class="w">      </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">call</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">lastMessage</span><span class="p">.</span><span class="nx">tool_calls</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`  </span><span class="si">${</span><span class="nx">call</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb"> (</span><span class="si">${</span><span class="nx">call</span><span class="p">.</span><span class="nx">id</span><span class="si">}</span><span class="sb">)`</span><span class="p">);</span>
+<span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`  Args: </span><span class="si">${</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">call</span><span class="p">.</span><span class="nx">args</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></details></section><section id="c22"><details open><summary>§22　text · 24 行</summary><pre class="src"><code>================================== Ai Message ==================================
+
+[{&#39;text&#39;: &quot;Based on the search results, it appears that LangGraph was already in existence before June 27, 2024, when LangGraph Platform was announced. However, the search results don&#39;t provide a specific release date for the original LangGraph. \n\nGiven this information, I&#39;ll use the human_assistance tool to review and potentially provide more accurate information about LangGraph&#39;s initial release date.&quot;, &#39;type&#39;: &#39;text&#39;}, {&#39;id&#39;: &#39;toolu_01JDQAV7nPqMkHHhNs3j3XoN&#39;, &#39;input&#39;: {&#39;name&#39;: &#39;Assistant&#39;, &#39;birthday&#39;: &#39;2023-01-01&#39;}, &#39;name&#39;: &#39;human_assistance&#39;, &#39;type&#39;: &#39;tool_use&#39;}]
+Tool Calls:
+  human_assistance (toolu_01JDQAV7nPqMkHHhNs3j3XoN)
+ Call ID: toolu_01JDQAV7nPqMkHHhNs3j3XoN
+  Args:
+    name: Assistant
+    birthday: 2023-01-01
+================================= Tool Message =================================
+Name: human_assistance
+
+Made a correction: {&#39;name&#39;: &#39;LangGraph&#39;, &#39;birthday&#39;: &#39;Jan 17, 2024&#39;}
+================================== Ai Message ==================================
+
+Thank you for the human assistance. I can now provide you with the correct information about LangGraph&#39;s release date.
+
+LangGraph was initially released on January 17, 2024. This information comes from the human assistance correction, which is more accurate than the search results I initially found.
+
+To summarize:
+1. LangGraph&#39;s original release date: January 17, 2024
+2. LangGraph Platform announcement: June 27, 2024
+
+It&#39;s worth noting that LangGraph had been in development and use for some time before the LangGraph Platform announcement, but the official initial release of LangGraph itself was on January 17, 2024.
+</code></pre></details></section><section id="c23"><div class="pair"><article class="zh"><small>§23　中文译文</small><p>请注意，这些字段现在反思在状态中：</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§23　ORIGINAL</small><p>Note that these fields are now reflected in the state:</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c24"><details open><summary>§24　python · 3 行</summary><pre class="src"><code><span class="n">snapshot</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">get_state</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+
+<span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">snapshot</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;birthday&quot;</span><span class="p">)}</span>
+</code></pre></details></section><section id="c25"><details open><summary>§25　text · 1 行</summary><pre class="src"><code>{&#39;name&#39;: &#39;LangGraph&#39;, &#39;birthday&#39;: &#39;Jan 17, 2024&#39;}
+</code></pre></details></section><section id="c26"><div class="pair"><article class="zh"><small>§26　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§26　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c27"><details open><summary>§27　typescript · 7 行</summary><pre class="src"><code><span class="kd">const</span><span class="w"> </span><span class="nx">snapshot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">graph</span><span class="p">.</span><span class="nx">getState</span><span class="p">(</span><span class="nx">config</span><span class="p">);</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">relevantState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Object</span><span class="p">.</span><span class="nx">fromEntries</span><span class="p">(</span>
+<span class="w">  </span><span class="nb">Object</span><span class="p">.</span><span class="nx">entries</span><span class="p">(</span><span class="nx">snapshot</span><span class="p">.</span><span class="nx">values</span><span class="p">).</span><span class="nx">filter</span><span class="p">(([</span><span class="nx">k</span><span class="p">])</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">    </span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;birthday&quot;</span><span class="p">].</span><span class="nx">includes</span><span class="p">(</span><span class="nx">k</span><span class="p">)</span>
+<span class="w">  </span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></details></section><section id="c28"><details open><summary>§28　text · 1 行</summary><pre class="src"><code>{ name: &#39;LangGraph&#39;, birthday: &#39;Jan 17, 2024&#39; }
+</code></pre></details></section><section id="c29"><div class="pair"><article class="zh"><small>§29　中文译文</small><p>这使得下游节点（例如，进一步处理或存储信息的节点）可以轻松访问它们。</p>
+</article><article lang="en" class="en"><small>§29　ORIGINAL</small><p>This makes them easily accessible to downstream nodes (e.g., a node that further processes or stores the information).</p>
+</article></div></section><section id="c30"><div class="pair"><article class="zh"><small>§30　中文译文</small><h2>5. 手动更新状态</h2>
+<p><span class="flag">Python</span></p>
+<p>LangGraph 提供对应用程序状态的高度控制。例如，在任何时候（包括被中断时），你都可以使用 <code>graph.update_state</code> 手动覆盖某个键：</p>
+</article><article lang="en" class="en"><small>§30　ORIGINAL</small><h2>5. Manually update the state</h2>
+<p><span class="flag">Python</span></p>
+<p>LangGraph gives a high degree of control over the application state. For instance, at any point (including when interrupted), you can manually override a key using <code>graph.update_state</code>:</p>
+</article></div></section><section id="c31"><details open><summary>§31　python · 1 行</summary><pre class="src"><code><span class="n">graph</span><span class="o">.</span><span class="n">update_state</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;LangGraph (library)&quot;</span><span class="p">})</span>
+</code></pre></details></section><section id="c32"><details open><summary>§32　text · 3 行</summary><pre class="src"><code>{&#39;configurable&#39;: {&#39;thread_id&#39;: &#39;1&#39;,
+  &#39;checkpoint_ns&#39;: &#39;&#39;,
+  &#39;checkpoint_id&#39;: &#39;1efd4ec5-cf69-6352-8006-9278f1730162&#39;}}
+</code></pre></details></section><section id="c33"><div class="pair"><article class="zh"><small>§33　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p>LangGraph 提供对应用程序状态的高度控制。例如，在任何时候（包括被中断时），你都可以使用 <code>graph.updateState</code> 手动覆盖某个键：</p>
+</article><article lang="en" class="en"><small>§33　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p>LangGraph gives a high degree of control over the application state. For instance, at any point (including when interrupted), you can manually override a key using <code>graph.updateState</code>:</p>
+</article></div></section><section id="c34"><details open><summary>§34　typescript · 4 行</summary><pre class="src"><code><span class="k">await</span><span class="w"> </span><span class="nx">graph</span><span class="p">.</span><span class="nx">updateState</span><span class="p">(</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">configurable</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">thread_id</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;LangGraph (library)&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">);</span>
+</code></pre></details></section><section id="c35"><details open><summary>§35　typescript · 7 行</summary><pre class="src"><code><span class="p">{</span>
+<span class="w">  </span><span class="nx">configurable</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">thread_id</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;1&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">checkpoint_ns</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">checkpoint_id</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;1efd4ec5-cf69-6352-8006-9278f1730162&#39;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></details></section><section id="c36"><div class="pair"><article class="zh"><small>§36　中文译文</small><h2>6. 查看新值</h2>
+<p><span class="flag">Python</span></p>
+<p>如果你调用<code>graph.get_state</code>，你可以看到新的值被反思：</p>
+</article><article lang="en" class="en"><small>§36　ORIGINAL</small><h2>6. View the new value</h2>
+<p><span class="flag">Python</span></p>
+<p>If you call <code>graph.get_state</code>, you can see the new value is reflected:</p>
+</article></div></section><section id="c37"><details open><summary>§37　python · 3 行</summary><pre class="src"><code><span class="n">snapshot</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">get_state</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+
+<span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">snapshot</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;birthday&quot;</span><span class="p">)}</span>
+</code></pre></details></section><section id="c38"><details open><summary>§38　text · 1 行</summary><pre class="src"><code>{&#39;name&#39;: &#39;LangGraph (library)&#39;, &#39;birthday&#39;: &#39;Jan 17, 2024&#39;}
+</code></pre></details></section><section id="c39"><div class="pair"><article class="zh"><small>§39　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p>如果你调用<code>graph.getState</code>，你可以看到新的值被反思：</p>
+</article><article lang="en" class="en"><small>§39　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p>If you call <code>graph.getState</code>, you can see the new value is reflected:</p>
+</article></div></section><section id="c40"><details open><summary>§40　typescript · 7 行</summary><pre class="src"><code><span class="kd">const</span><span class="w"> </span><span class="nx">updatedSnapshot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">graph</span><span class="p">.</span><span class="nx">getState</span><span class="p">(</span><span class="nx">config</span><span class="p">);</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">updatedRelevantState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Object</span><span class="p">.</span><span class="nx">fromEntries</span><span class="p">(</span>
+<span class="w">  </span><span class="nb">Object</span><span class="p">.</span><span class="nx">entries</span><span class="p">(</span><span class="nx">updatedSnapshot</span><span class="p">.</span><span class="nx">values</span><span class="p">).</span><span class="nx">filter</span><span class="p">(([</span><span class="nx">k</span><span class="p">])</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">    </span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;birthday&quot;</span><span class="p">].</span><span class="nx">includes</span><span class="p">(</span><span class="nx">k</span><span class="p">)</span>
+<span class="w">  </span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></details></section><section id="c41"><details open><summary>§41　typescript · 1 行</summary><pre class="src"><code><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;LangGraph (library)&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">birthday</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;Jan 17, 2024&#39;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></details></section><section id="c42"><div class="pair"><article class="zh"><small>§42　中文译文</small><p>手动状态更新将在 LangSmith 中<a href="https://smith.langchain.com/public/7ebb7827-378d-49fe-9f6c-5df0e90086c8/r">生成运行轨迹</a>。如果需要，它们也可以用于 <a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/how-tos/human_in_the_loop/add-human-in-the-loop.md">控制人机交互工作流</a>。通常建议使用 <code>interrupt</code> 函数，因为它允许数据在人机交互中独立于状态更新进行传输。</p>
+<p><strong>恭喜！</strong> 你已向状态添加了自定义键以促进更复杂的工作流，并了解了如何从内部工具生成状态更新。</p>
+<p>查看下面的代码片段以查看本教程中的图：</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§42　ORIGINAL</small><p>Manual state updates will <a href="https://smith.langchain.com/public/7ebb7827-378d-49fe-9f6c-5df0e90086c8/r">generate a trace</a> in LangSmith. If desired, they can also be used to <a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/how-tos/human_in_the_loop/add-human-in-the-loop.md">control human-in-the-loop workflows</a>. Use of the <code>interrupt</code> function is generally recommended instead, as it allows data to be transmitted in a human-in-the-loop interaction independently of state updates.</p>
+<p><strong>Congratulations!</strong> You've added custom keys to the state to facilitate a more complex workflow, and learned how to generate state updates from inside tools.</p>
+<p>Check out the code snippet below to review the graph from this tutorial:</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c43"><p class="flag">上游引用 · chat_model_tabs.md</p></section><section id="c44"><div class="pair"><article class="zh"><small>§44　中文译文</small><p><strong>OpenAI</strong></p>
+</article><article lang="en" class="en"><small>§44　ORIGINAL</small><p><strong>OpenAI</strong></p>
+</article></div></section><section id="c45"><details open><summary>§45　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[openai]&quot;</span>
+</code></pre></details></section><section id="c46"><details open><summary>§46　python · 6 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;OPENAI_API_KEY&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;sk-...&quot;</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;openai:gpt-4.1&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c47"><div class="pair"><article class="zh"><small>§47　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/openai/">OpenAI 集成文档</a></p>
+<p><strong>Anthropic</strong></p>
+</article><article lang="en" class="en"><small>§47　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/openai/">OpenAI integration docs</a></p>
+<p><strong>Anthropic</strong></p>
+</article></div></section><section id="c48"><details open><summary>§48　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[anthropic]&quot;</span>
+</code></pre></details></section><section id="c49"><details open><summary>§49　python · 6 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;ANTHROPIC_API_KEY&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;sk-...&quot;</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;anthropic:claude-3-5-sonnet-latest&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c50"><div class="pair"><article class="zh"><small>§50　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/anthropic/">Anthropic 集成文档</a></p>
+<p><strong>Azure</strong></p>
+</article><article lang="en" class="en"><small>§50　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/anthropic/">Anthropic integration docs</a></p>
+<p><strong>Azure</strong></p>
+</article></div></section><section id="c51"><details open><summary>§51　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[openai]&quot;</span>
+</code></pre></details></section><section id="c52"><details open><summary>§52　python · 11 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;AZURE_OPENAI_API_KEY&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;...&quot;</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;AZURE_OPENAI_ENDPOINT&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;...&quot;</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;OPENAI_API_VERSION&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;2025-03-01-preview&quot;</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span>
+    <span class="s2">&quot;azure_openai:gpt-4.1&quot;</span><span class="p">,</span>
+    <span class="n">azure_deployment</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;AZURE_OPENAI_DEPLOYMENT_NAME&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+</code></pre></details></section><section id="c53"><div class="pair"><article class="zh"><small>§53　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/azure_chat_openai/">Azure 集成文档</a></p>
+<p><strong>Google Gemini</strong></p>
+</article><article lang="en" class="en"><small>§53　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/azure_chat_openai/">Azure integration docs</a></p>
+<p><strong>Google Gemini</strong></p>
+</article></div></section><section id="c54"><details open><summary>§54　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[google-genai]&quot;</span>
+</code></pre></details></section><section id="c55"><details open><summary>§55　python · 6 行</summary><pre class="src"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;GOOGLE_API_KEY&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;...&quot;</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;google_genai:gemini-2.0-flash&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c56"><div class="pair"><article class="zh"><small>§56　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/google_generative_ai/">Google GenAI 集成文档</a></p>
+<p><strong>AWS Bedrock</strong></p>
+</article><article lang="en" class="en"><small>§56　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/google_generative_ai/">Google GenAI integration docs</a></p>
+<p><strong>AWS Bedrock</strong></p>
+</article></div></section><section id="c57"><details open><summary>§57　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">&quot;langchain[aws]&quot;</span>
+</code></pre></details></section><section id="c58"><details open><summary>§58　python · 9 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="c1"># Follow the steps here to configure your credentials:</span>
+<span class="c1"># https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started.html</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span>
+    <span class="s2">&quot;anthropic.claude-3-5-sonnet-20240620-v1:0&quot;</span><span class="p">,</span>
+    <span class="n">model_provider</span><span class="o">=</span><span class="s2">&quot;bedrock_converse&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></details></section><section id="c59"><div class="pair"><article class="zh"><small>§59　中文译文</small><p>👉 阅读<a href="https://python.langchain.com/docs/integrations/chat/bedrock/">AWS Bedrock 集成文档</a></p>
+</article><article lang="en" class="en"><small>§59　ORIGINAL</small><p>👉 Read the <a href="https://python.langchain.com/docs/integrations/chat/bedrock/">AWS Bedrock integration docs</a></p>
+</article></div></section><section id="c60"><details open><summary>§60　python · 3 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">init_chat_model</span><span class="p">(</span><span class="s2">&quot;anthropic:claude-3-5-sonnet-latest&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c61"><details open><summary>§61　python · 71 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotated</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_tavily</span><span class="w"> </span><span class="kn">import</span> <span class="n">TavilySearch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.messages</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolMessage</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">InjectedToolCallId</span><span class="p">,</span> <span class="n">tool</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.checkpoint.memory</span><span class="w"> </span><span class="kn">import</span> <span class="n">InMemorySaver</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.graph</span><span class="w"> </span><span class="kn">import</span> <span class="n">StateGraph</span><span class="p">,</span> <span class="n">START</span><span class="p">,</span> <span class="n">END</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.graph.message</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_messages</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.prebuilt</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolNode</span><span class="p">,</span> <span class="n">tools_condition</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Command</span><span class="p">,</span> <span class="n">interrupt</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">State</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+    <span class="n">messages</span><span class="p">:</span> <span class="n">Annotated</span><span class="p">[</span><span class="nb">list</span><span class="p">,</span> <span class="n">add_messages</span><span class="p">]</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">birthday</span><span class="p">:</span> <span class="nb">str</span>
+
+<span class="nd">@tool</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">human_assistance</span><span class="p">(</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">birthday</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tool_call_id</span><span class="p">:</span> <span class="n">Annotated</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">InjectedToolCallId</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Request assistance from a human.&quot;&quot;&quot;</span>
+    <span class="n">human_response</span> <span class="o">=</span> <span class="n">interrupt</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;question&quot;</span><span class="p">:</span> <span class="s2">&quot;Is this correct?&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+            <span class="s2">&quot;birthday&quot;</span><span class="p">:</span> <span class="n">birthday</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">human_response</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;correct&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">):</span>
+        <span class="n">verified_name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="n">verified_birthday</span> <span class="o">=</span> <span class="n">birthday</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="s2">&quot;Correct&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">verified_name</span> <span class="o">=</span> <span class="n">human_response</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">verified_birthday</span> <span class="o">=</span> <span class="n">human_response</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;birthday&quot;</span><span class="p">,</span> <span class="n">birthday</span><span class="p">)</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Made a correction: </span><span class="si">{</span><span class="n">human_response</span><span class="si">}</span><span class="s2">&quot;</span>
+
+    <span class="n">state_update</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">verified_name</span><span class="p">,</span>
+        <span class="s2">&quot;birthday&quot;</span><span class="p">:</span> <span class="n">verified_birthday</span><span class="p">,</span>
+        <span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">ToolMessage</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="n">tool_call_id</span><span class="o">=</span><span class="n">tool_call_id</span><span class="p">)],</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">Command</span><span class="p">(</span><span class="n">update</span><span class="o">=</span><span class="n">state_update</span><span class="p">)</span>
+
+
+<span class="n">tool</span> <span class="o">=</span> <span class="n">TavilySearch</span><span class="p">(</span><span class="n">max_results</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">tools</span> <span class="o">=</span> <span class="p">[</span><span class="n">tool</span><span class="p">,</span> <span class="n">human_assistance</span><span class="p">]</span>
+<span class="n">llm_with_tools</span> <span class="o">=</span> <span class="n">llm</span><span class="o">.</span><span class="n">bind_tools</span><span class="p">(</span><span class="n">tools</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">chatbot</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">State</span><span class="p">):</span>
+    <span class="n">message</span> <span class="o">=</span> <span class="n">llm_with_tools</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="s2">&quot;messages&quot;</span><span class="p">])</span>
+    <span class="k">assert</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">tool_calls</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">message</span><span class="p">]}</span>
+
+<span class="n">graph_builder</span> <span class="o">=</span> <span class="n">StateGraph</span><span class="p">(</span><span class="n">State</span><span class="p">)</span>
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span> <span class="n">chatbot</span><span class="p">)</span>
+
+<span class="n">tool_node</span> <span class="o">=</span> <span class="n">ToolNode</span><span class="p">(</span><span class="n">tools</span><span class="o">=</span><span class="n">tools</span><span class="p">)</span>
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span> <span class="n">tool_node</span><span class="p">)</span>
+
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_conditional_edges</span><span class="p">(</span>
+    <span class="s2">&quot;chatbot&quot;</span><span class="p">,</span>
+    <span class="n">tools_condition</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span> <span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+<span class="n">graph_builder</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">START</span><span class="p">,</span> <span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+
+<span class="n">memory</span> <span class="o">=</span> <span class="n">InMemorySaver</span><span class="p">()</span>
+<span class="n">graph</span> <span class="o">=</span> <span class="n">graph_builder</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">checkpointer</span><span class="o">=</span><span class="n">memory</span><span class="p">)</span>
+</code></pre></details></section><section id="c62"><div class="pair"><article class="zh"><small>§62　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§62　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c63"><details open><summary>§63　typescript · 96 行</summary><pre class="src"><code><span class="k">import</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">Command</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">interrupt</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">MessagesZodState</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">MemorySaver</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">StateGraph</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">END</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">START</span><span class="p">,</span>
+<span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ToolNode</span><span class="p">,</span><span class="w"> </span><span class="nx">toolsCondition</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/langgraph/prebuilt&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ChatAnthropic</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/anthropic&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">TavilySearch</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/tavily&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ToolMessage</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/core/messages&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">tool</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@langchain/core/tools&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">z</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;zod&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">State</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">z</span><span class="p">.</span><span class="nx">object</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="kt">MessagesZodState.shape.messages</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">(),</span>
+<span class="w">  </span><span class="nx">birthday</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">(),</span>
+<span class="p">});</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">humanAssistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">tool</span><span class="p">(</span>
+<span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">input</span><span class="p">,</span><span class="w"> </span><span class="nx">config</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Note that because we are generating a ToolMessage for a state update, we</span>
+<span class="w">    </span><span class="c1">// generally require the ID of the corresponding tool call. This is available</span>
+<span class="w">    </span><span class="c1">// in the tool&#39;s config.</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">toolCallId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">config</span><span class="o">?</span><span class="p">.</span><span class="nx">toolCall</span><span class="o">?</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">toolCallId</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s2">&quot;Tool call ID is required&quot;</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">humanResponse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">interrupt</span><span class="p">({</span>
+<span class="w">      </span><span class="nx">question</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Is this correct?&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">input.name</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">birthday</span><span class="o">:</span><span class="w"> </span><span class="kt">input.birthday</span><span class="p">,</span>
+<span class="w">    </span><span class="p">});</span>
+
+<span class="w">    </span><span class="c1">// We explicitly update the state with a ToolMessage inside the tool.</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">stateUpdate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// If the information is correct, update the state as-is.</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">humanResponse</span><span class="p">.</span><span class="nx">correct</span><span class="o">?</span><span class="p">.</span><span class="nx">toLowerCase</span><span class="p">().</span><span class="nx">startsWith</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">input.name</span><span class="p">,</span>
+<span class="w">          </span><span class="nx">birthday</span><span class="o">:</span><span class="w"> </span><span class="kt">input.birthday</span><span class="p">,</span>
+<span class="w">          </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="ow">new</span><span class="w"> </span><span class="nx">ToolMessage</span><span class="p">({</span><span class="w"> </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Correct&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">tool_call_id</span><span class="o">:</span><span class="w"> </span><span class="kt">toolCallId</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">          </span><span class="p">],</span>
+<span class="w">        </span><span class="p">};</span>
+<span class="w">      </span><span class="p">}</span>
+
+<span class="w">      </span><span class="c1">// Otherwise, receive information from the human reviewer.</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">humanResponse.name</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">input</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">birthday</span><span class="o">:</span><span class="w"> </span><span class="kt">humanResponse.birthday</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">input</span><span class="p">.</span><span class="nx">birthday</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="ow">new</span><span class="w"> </span><span class="nx">ToolMessage</span><span class="p">({</span>
+<span class="w">            </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="sb">`Made a correction: </span><span class="si">${</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">humanResponse</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+<span class="w">            </span><span class="nx">tool_call_id</span><span class="o">:</span><span class="w"> </span><span class="kt">toolCallId</span><span class="p">,</span>
+<span class="w">          </span><span class="p">}),</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">      </span><span class="p">};</span>
+<span class="w">    </span><span class="p">})();</span>
+
+<span class="w">    </span><span class="c1">// We return a Command object in the tool to update our state.</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Command</span><span class="p">({</span><span class="w"> </span><span class="nx">update</span><span class="o">:</span><span class="w"> </span><span class="kt">stateUpdate</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;humanAssistance&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Request assistance from a human.&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">schema</span><span class="o">:</span><span class="w"> </span><span class="kt">z.object</span><span class="p">({</span>
+<span class="w">      </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">().</span><span class="nx">describe</span><span class="p">(</span><span class="s2">&quot;The name of the entity&quot;</span><span class="p">),</span>
+<span class="w">      </span><span class="nx">birthday</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">().</span><span class="nx">describe</span><span class="p">(</span><span class="s2">&quot;The birthday/release date of the entity&quot;</span><span class="p">),</span>
+<span class="w">    </span><span class="p">}),</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">);</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">searchTool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TavilySearch</span><span class="p">({</span><span class="w"> </span><span class="nx">maxResults</span><span class="o">:</span><span class="w"> </span><span class="kt">2</span><span class="w"> </span><span class="p">});</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">tools</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nx">searchTool</span><span class="p">,</span><span class="w"> </span><span class="nx">humanAssistance</span><span class="p">];</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">llmWithTools</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ChatAnthropic</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">model</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;claude-3-5-sonnet-latest&quot;</span><span class="p">,</span>
+<span class="p">}).</span><span class="nx">bindTools</span><span class="p">(</span><span class="nx">tools</span><span class="p">);</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">memory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">MemorySaver</span><span class="p">();</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">chatbot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="kt">z.infer</span><span class="o">&lt;</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">State</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">llmWithTools</span><span class="p">.</span><span class="nx">invoke</span><span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">messages</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="kt">message</span><span class="w"> </span><span class="p">};</span>
+<span class="p">};</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">graph</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">StateGraph</span><span class="p">(</span><span class="nx">State</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addNode</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">chatbot</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addNode</span><span class="p">(</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ToolNode</span><span class="p">(</span><span class="nx">tools</span><span class="p">))</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addConditionalEdges</span><span class="p">(</span><span class="s2">&quot;chatbot&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">toolsCondition</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">END</span><span class="p">])</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addEdge</span><span class="p">(</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">addEdge</span><span class="p">(</span><span class="nx">START</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;chatbot&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">compile</span><span class="p">({</span><span class="w"> </span><span class="nx">checkpointer</span><span class="o">:</span><span class="w"> </span><span class="kt">memory</span><span class="w"> </span><span class="p">});</span>
+</code></pre></details></section><section id="c64"><div class="pair"><article class="zh"><small>§64　中文译文</small><h2>后续步骤</h2>
+<p>在完成 LangGraph 基础教程之前，还有一个概念需要复习：将 <code>checkpointing</code> 和 <code>state updates</code> 连接到 <a href="../06-%E6%97%B6%E9%97%B4%E6%97%85%E8%A1%8C/06-%E6%97%B6%E9%97%B4%E6%97%85%E8%A1%8C%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">时间旅行</a>。</p>
+</article><article lang="en" class="en"><small>§64　ORIGINAL</small><h2>Next steps</h2>
+<p>There's one more concept to review before finishing the LangGraph basics tutorials: connecting <code>checkpointing</code> and <code>state updates</code> to <a href="../06-%E6%97%B6%E9%97%B4%E6%97%85%E8%A1%8C/06-%E6%97%B6%E9%97%B4%E6%97%85%E8%A1%8C%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7.html">time travel</a>.</p>
+</article></div></section><section id="c65"><h2>注释、提示词和输出对照</h2><details class="terms"><summary>示例 3 · 15 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L7 · 注</td><td lang="en">Note that because we are generating a ToolMessage for a state update, we</td><td>请注意，因为我们正在为状态更新生成 ToolMessage，所以我们</td></tr>
+<tr><td>L8 · 注</td><td lang="en">generally require the ID of the corresponding tool call. We can use</td><td>一般需要对应工具调用的ID。我们可以使用</td></tr>
+<tr><td>L9 · 注</td><td lang="en">LangChain&#x27;s InjectedToolCallId to signal that this argument should not</td><td>LangChain 的 InjectedToolCallId 表示该参数不应该</td></tr>
+<tr><td>L10 · 注</td><td lang="en">be revealed to the model in the tool&#x27;s schema.</td><td>在工具的模式中向模型显示。</td></tr>
+<tr><td>L14 · 文</td><td lang="en">Request assistance from a human.</td><td>请求人类的帮助。</td></tr>
+<tr><td>L17 · 文</td><td lang="en">question</td><td>问题</td></tr>
+<tr><td>L17 · 文</td><td lang="en">Is this correct?</td><td>这是正确的吗？</td></tr>
+<tr><td>L22 · 注</td><td lang="en">If the information is correct, update the state as-is.</td><td>如果信息正确，则按原样更新状态。</td></tr>
+<tr><td>L23 · 文</td><td lang="en">correct</td><td>正确</td></tr>
+<tr><td>L26 · 文</td><td lang="en">Correct</td><td>正确</td></tr>
+<tr><td>L27 · 注</td><td lang="en">Otherwise, receive information from the human reviewer.</td><td>否则，从人工审核者那里接收信息。</td></tr>
+<tr><td>L31 · 文</td><td lang="en">Made a correction: {human_response}</td><td>已更正：{human_response}</td></tr>
+<tr><td>L33 · 注</td><td lang="en">This time we explicitly update the state with a ToolMessage inside</td><td>这次我们显式地用 ToolMessage 更新状态</td></tr>
+<tr><td>L34 · 注</td><td lang="en">the tool.</td><td>工具。</td></tr>
+<tr><td>L40 · 注</td><td lang="en">We return a Command object in the tool to update our state.</td><td>我们在工具中返回一个 Command 对象来更新我们的状态。</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 4 · 14 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L7 · 注</td><td lang="en">Note that because we are generating a ToolMessage for a state update,</td><td>请注意，因为我们正在为状态更新生成 ToolMessage，</td></tr>
+<tr><td>L8 · 注</td><td lang="en">we generally require the ID of the corresponding tool call.</td><td>我们一般需要对应的工具调用的ID。</td></tr>
+<tr><td>L9 · 注</td><td lang="en">This is available in the tool&#x27;s config.</td><td>这可以在工具的配置中找到。</td></tr>
+<tr><td>L11 · 文</td><td lang="en">Tool call ID is required</td><td>需要工具调用 ID</td></tr>
+<tr><td>L14 · 文</td><td lang="en">Is this correct?</td><td>这是正确的吗？</td></tr>
+<tr><td>L19 · 注</td><td lang="en">We explicitly update the state with a ToolMessage inside the tool.</td><td>我们在工具内使用 ToolMessage 显式更新状态。</td></tr>
+<tr><td>L21 · 注</td><td lang="en">If the information is correct, update the state as-is.</td><td>如果信息正确，则按原样更新状态。</td></tr>
+<tr><td>L27 · 文</td><td lang="en">Correct</td><td>正确</td></tr>
+<tr><td>L32 · 注</td><td lang="en">Otherwise, receive information from the human reviewer.</td><td>否则，从人工审核者那里接收信息。</td></tr>
+<tr><td>L38 · 文</td><td lang="en">Made a correction: ${JSON.stringify(humanResponse)}</td><td>更正：${JSON.stringify(humanResponse)}</td></tr>
+<tr><td>L45 · 注</td><td lang="en">We return a Command object in the tool to update our state.</td><td>我们在工具中返回一个 Command 对象来更新我们的状态。</td></tr>
+<tr><td>L50 · 文</td><td lang="en">Request assistance from a human.</td><td>请求人类的帮助。</td></tr>
+<tr><td>L52 · 文</td><td lang="en">The name of the entity</td><td>实体名称</td></tr>
+<tr><td>L53 · 文</td><td lang="en">The birthday/release date of the entity</td><td>实体的生日/发布日期</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 5 · 2 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L2 · 文</td><td lang="en">Can you look up when LangGraph was released?</td><td>你能查一下LangGraph是什么时候发布的吗？</td></tr>
+<tr><td>L3 · 文</td><td lang="en">When you have the answer, use the human_assistance tool for review.</td><td>当你得到答案后，使用human_assistance工具进行回顾。</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 6 · 5 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L4 · 文</td><td lang="en">Can you look up when LangGraph was released?</td><td>你能查一下LangGraph是什么时候发布的吗？</td></tr>
+<tr><td>L5 · 文</td><td lang="en">When you have the answer, use the humanAssistance tool for review.</td><td>当你得到答案后，使用humanAssistance工具进行回顾。</td></tr>
+<tr><td>L18 · 文</td><td lang="en">${lastMessage?.getType()} Message</td><td>${lastMessage?.getType()} 留言</td></tr>
+<tr><td>L28 · 文</td><td lang="en">Tool Calls:</td><td>工具调用</td></tr>
+<tr><td>L31 · 文</td><td lang="en">Args: ${JSON.stringify(call.args)}</td><td>参数：${JSON.stringify(call.args)}</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 7 · 19 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">Human Message</td><td>用户消息</td></tr>
+<tr><td>L3 · 出</td><td lang="en">Can you look up when LangGraph was released? When you have the answer, use the human_assistance tool for review.</td><td>你能查一下LangGraph是什么时候发布的吗？当你得到答案后，使用human_assistance工具进行回顾。</td></tr>
+<tr><td>L4 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L6 · 出</td><td lang="en">Certainly! I&#x27;ll start by searching for information about LangGraph&#x27;s release date using the Tavily search function. Then, I&#x27;ll use the human_assistance tool for review.</td><td>当然！我将首先使用 Tavily 搜索功能搜索有关 LangGraph 发行日期的信息。然后，我将使用human_assistance工具进行审核。</td></tr>
+<tr><td>L6 · 出</td><td lang="en">LangGraph release date</td><td>LangGraph 发售日期</td></tr>
+<tr><td>L7 · 出</td><td lang="en">Tool Calls:</td><td>工具调用</td></tr>
+<tr><td>L9 · 出</td><td lang="en">Call ID: toolu_01JoXQPgTVJXiuma8xMVwqAi</td><td>来电号码：toolu_01JoXQPgTVJXiuma8xMVwqAi</td></tr>
+<tr><td>L11 · 出</td><td lang="en">query: LangGraph release date</td><td>查询：LangGraph发布日期</td></tr>
+<tr><td>L12 · 出</td><td lang="en">Tool Message</td><td>工具消息</td></tr>
+<tr><td>L13 · 出</td><td lang="en">Name: tavily_search_results_json</td><td>姓名：tavily_search_results_json</td></tr>
+<tr><td>L15 · 出</td><td lang="en">We also have a new stable release of LangGraph. By LangChain 6 min read Jun 27, 2024 (Oct &#x27;24) Edit: Since the launch of LangGraph Platform, we now have multiple deployment options alongside LangGraph Studio - which now fall under LangGraph Platform. LangGraph Platform is synonymous with our Cloud SaaS deployment option.</td><td>我们还有新的稳定版本 LangGraph。截至 LangChain 6 分钟阅读，2024 年 6 月 27 日（2024 年 10 月）编辑：自 LangGraph 平台推出以来，我们现在与 LangGraph Studio 一起拥有多个部署选项 - 现在属于 LangGraph 平台。 LangGraph 平台与我们的云SaaS 部署选项同义。</td></tr>
+<tr><td>L15 · 出</td><td lang="en">LangChain - Changelog | ☁ 🚀 LangGraph Platform: Deploy at scale, monitor LangChain LangSmith LangGraph LangChain LangSmith LangGraph LangChain LangSmith LangGraph LangChain Changelog Sign up for our newsletter to stay up to date DATE: The LangChain Team LangGraph LangGraph Platform ☁ 🚀 LangGraph Platform: Deploy at scale, monitor carefully, iterate boldly DATE: June 27, 2024 AUTHOR: The LangChain Team LangGraph Platform is now in closed beta, offering scalable, fault-tolerant deployment for LangGraph agents. LangGraph Platform also includes a new playground-like studio for debugging agent failure modes and quick iteration: Join the waitlist today for LangGraph Platform. And to learn more, read our blog post announcement or check out our docs.</td><td>LangChain - 变更日志 | ☁ 🚀 LangGraph 平台：大规模部署、监控 LangChainLangSmithLangGraphLangChainLangSmithLangGraphLangChainLangSmithLangGraphLangChain 变更日志 订阅我们的新闻通讯保持最新状态 日期： LangChain 团队 LangGraphLangGraph 平台 ☁ 🚀 LangGraph 平台：大规模部署、仔细监控、大胆迭代 日期：2024 年 6 月 27 日 作者： LangChain 团队 LangGraph 平台现已处于封闭测试阶段，提供可扩展、 LangGraph 智能体的容错部署。 LangGraph 平台还包括一个新的类似游乐场的工作室，用于调试 智能体故障模式和快速迭代：立即加入 LangGraph 平台的候补名单。要了解更多信息，请阅读我们的博客文章公告或查看我们的文档。</td></tr>
+<tr><td>L15 · 出</td><td lang="en">Subscribe By clicking subscribe, you accept our privacy policy and terms and conditions.</td><td>订阅 点击订阅即表示你接受我们的隐私政策以及条款和条件。</td></tr>
+<tr><td>L16 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L18 · 出</td><td lang="en">Based on the search results, it appears that LangGraph was already in existence before June 27, 2024, when LangGraph Platform was announced. However, the search results don&#x27;t provide a specific release date for the original LangGraph.</td><td>根据搜索结果，LangGraph 在 2024 年 6 月 27 日LangGraph 平台宣布之前就已经存在。然而，搜索结果并未提供原版LangGraph的具体发布日期。</td></tr>
+<tr><td>L18 · 出</td><td lang="en">Given this information, I&#x27;ll use the human_assistance tool to review and potentially provide more accurate information about LangGraph&#x27;s initial release date.</td><td>有了这些信息，我将使用 human_assistance 工具来查看并可能提供有关 LangGraph 初始发布日期的更准确信息。</td></tr>
+<tr><td>L19 · 出</td><td lang="en">Tool Calls:</td><td>工具调用</td></tr>
+<tr><td>L21 · 出</td><td lang="en">Call ID: toolu_01JDQAV7nPqMkHHhNs3j3XoN</td><td>来电号码：toolu_01JDQAV7nPqMkHHhNs3j3XoN</td></tr>
+<tr><td>L23 · 出</td><td lang="en">name: Assistant</td><td>姓名： 助手</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 9 · 3 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L21 · 文</td><td lang="en">${lastMessage?.getType()} Message</td><td>${lastMessage?.getType()} 留言</td></tr>
+<tr><td>L31 · 文</td><td lang="en">Tool Calls:</td><td>工具调用</td></tr>
+<tr><td>L34 · 文</td><td lang="en">Args: ${JSON.stringify(call.args)}</td><td>参数：${JSON.stringify(call.args)}</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 10 · 15 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L3 · 出</td><td lang="en">Based on the search results, it appears that LangGraph was already in existence before June 27, 2024, when LangGraph Platform was announced. However, the search results don&#x27;t provide a specific release date for the original LangGraph.</td><td>根据搜索结果，LangGraph 在 2024 年 6 月 27 日LangGraph 平台宣布之前就已经存在。然而，搜索结果并未提供原版LangGraph的具体发布日期。</td></tr>
+<tr><td>L3 · 出</td><td lang="en">Given this information, I&#x27;ll use the human_assistance tool to review and potentially provide more accurate information about LangGraph&#x27;s initial release date.</td><td>有了这些信息，我将使用 human_assistance 工具来查看并可能提供有关 LangGraph 初始发布日期的更准确信息。</td></tr>
+<tr><td>L4 · 出</td><td lang="en">Tool Calls:</td><td>工具调用</td></tr>
+<tr><td>L6 · 出</td><td lang="en">Call ID: toolu_01JDQAV7nPqMkHHhNs3j3XoN</td><td>来电号码：toolu_01JDQAV7nPqMkHHhNs3j3XoN</td></tr>
+<tr><td>L8 · 出</td><td lang="en">name: Assistant</td><td>姓名： 助手</td></tr>
+<tr><td>L10 · 出</td><td lang="en">Tool Message</td><td>工具消息</td></tr>
+<tr><td>L11 · 出</td><td lang="en">Name: human_assistance</td><td>姓名：human_assistance</td></tr>
+<tr><td>L14 · 出</td><td lang="en">Ai Message</td><td>AI 消息</td></tr>
+<tr><td>L16 · 出</td><td lang="en">Thank you for the human assistance. I can now provide you with the correct information about LangGraph&#x27;s release date.</td><td>感谢人类的帮助。我现在可以为你提供有关LangGraph发行日期的正确信息。</td></tr>
+<tr><td>L18 · 出</td><td lang="en">LangGraph was initially released on January 17, 2024. This information comes from the human assistance correction, which is more accurate than the search results I initially found.</td><td>LangGraph最初发布于2024年1月17日，该信息来自人工辅助修正，比我最初找到的搜索结果更准确。</td></tr>
+<tr><td>L20 · 出</td><td lang="en">To summarize:</td><td>总结一下：</td></tr>
+<tr><td>L21 · 出</td><td lang="en">1. LangGraph&#x27;s original release date: January 17, 2024</td><td>1. LangGraph原定发布日期：2024年1月17日</td></tr>
+<tr><td>L22 · 出</td><td lang="en">2. LangGraph Platform announcement: June 27, 2024</td><td>2. LangGraph 平台公告：2024年6月27日</td></tr>
+<tr><td>L24 · 出</td><td lang="en">It&#x27;s worth noting that LangGraph had been in development and use for some time before the LangGraph Platform announcement, but the official initial release of LangGraph itself was on January 17, 2024.</td><td>值得注意的是，在LangGraph平台发布之前，LangGraph已经开发和使用了一段时间，但LangGraph本身的官方首次发布是在2024年1月17日。</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 12 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">{&#x27;name&#x27;: &#x27;LangGraph&#x27;, &#x27;birthday&#x27;: &#x27;Jan 17, 2024&#x27;}</td><td>{&#x27;姓名&#x27;: &#x27;LangGraph&#x27;, &#x27;生日&#x27;: &#x27;2024 年 1 月 17 日&#x27;}</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 14 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">{ name: &#x27;LangGraph&#x27;, birthday: &#x27;Jan 17, 2024&#x27; }</td><td>{ 姓名：&#x27;LangGraph&#x27;，生日：&#x27;2024 年 1 月 17 日&#x27;}</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 15 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 文</td><td lang="en">LangGraph (library)</td><td>LangGraph（图书馆）</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 16 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">{&#x27;configurable&#x27;: {&#x27;thread_id&#x27;: &#x27;1&#x27;,</td><td>{&#x27;可配置&#x27;: {&#x27;thread_id&#x27;: &#x27;1&#x27;,</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 17 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L3 · 文</td><td lang="en">LangGraph (library)</td><td>LangGraph（图书馆）</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 20 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">{&#x27;name&#x27;: &#x27;LangGraph (library)&#x27;, &#x27;birthday&#x27;: &#x27;Jan 17, 2024&#x27;}</td><td>{&#x27;name&#x27;: &#x27;LangGraph（图书馆）&#x27;, &#x27;生日&#x27;: &#x27;2024 年 1 月 17 日&#x27;}</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 22 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 文</td><td lang="en">LangGraph (library)</td><td>LangGraph（图书馆）</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 24 · 8 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L23 · 文</td><td lang="en">Request assistance from a human.</td><td>请求人类的帮助。</td></tr>
+<tr><td>L26 · 文</td><td lang="en">question</td><td>问题</td></tr>
+<tr><td>L26 · 文</td><td lang="en">Is this correct?</td><td>这是正确的吗？</td></tr>
+<tr><td>L31 · 文</td><td lang="en">correct</td><td>正确</td></tr>
+<tr><td>L34 · 文</td><td lang="en">Correct</td><td>正确</td></tr>
+<tr><td>L38 · 文</td><td lang="en">Made a correction: {human_response}</td><td>已更正：{human_response}</td></tr>
+<tr><td>L61 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+<tr><td>L67 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 25 · 17 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L25 · 注</td><td lang="en">Note that because we are generating a ToolMessage for a state update, we</td><td>请注意，因为我们正在为状态更新生成 ToolMessage，所以我们</td></tr>
+<tr><td>L26 · 注</td><td lang="en">generally require the ID of the corresponding tool call. This is available</td><td>一般需要对应工具调用的ID。这是可用的</td></tr>
+<tr><td>L27 · 注</td><td lang="en">in the tool&#x27;s config.</td><td>在工具的配置中。</td></tr>
+<tr><td>L29 · 文</td><td lang="en">Tool call ID is required</td><td>需要工具调用 ID</td></tr>
+<tr><td>L32 · 文</td><td lang="en">Is this correct?</td><td>这是正确的吗？</td></tr>
+<tr><td>L37 · 注</td><td lang="en">We explicitly update the state with a ToolMessage inside the tool.</td><td>我们在工具内使用 ToolMessage 显式更新状态。</td></tr>
+<tr><td>L39 · 注</td><td lang="en">If the information is correct, update the state as-is.</td><td>如果信息正确，则按原样更新状态。</td></tr>
+<tr><td>L45 · 文</td><td lang="en">Correct</td><td>正确</td></tr>
+<tr><td>L50 · 注</td><td lang="en">Otherwise, receive information from the human reviewer.</td><td>否则，从人工审核者那里接收信息。</td></tr>
+<tr><td>L56 · 文</td><td lang="en">Made a correction: ${JSON.stringify(humanResponse)}</td><td>更正：${JSON.stringify(humanResponse)}</td></tr>
+<tr><td>L63 · 注</td><td lang="en">We return a Command object in the tool to update our state.</td><td>我们在工具中返回一个 Command 对象来更新我们的状态。</td></tr>
+<tr><td>L68 · 文</td><td lang="en">Request assistance from a human.</td><td>请求人类的帮助。</td></tr>
+<tr><td>L70 · 文</td><td lang="en">The name of the entity</td><td>实体名称</td></tr>
+<tr><td>L71 · 文</td><td lang="en">The birthday/release date of the entity</td><td>实体的生日/发布日期</td></tr>
+<tr><td>L92 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+<tr><td>L93 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+<tr><td>L94 · 文</td><td lang="en">tools</td><td>工具</td></tr>
+</tbody></table>
+</details></section><footer><a href="#top">回到顶部 ↑</a>　<a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/tutorials/get-started/5-customize-state.md">GitHub 原始文件</a><p>中文采用机器辅助翻译并校订。输出来自上游保存的记录，离线实验请打开 003 和 004。</p><pre>MIT License
+
+Copyright (c) 2024 LangChain, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></footer></div></main></body></html>

@@ -1,0 +1,437 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><title>本地服务 · 中英对照</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:85px;background:#faf9f6;color:#162d31;font:16px/1.8 'Segoe UI','Microsoft YaHei',sans-serif}body{margin:0}a{color:#086957;text-underline-offset:4px}header{padding:15px 4%;background:#123637;color:white;position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header a{color:#fff;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.04em}label{white-space:nowrap;font-size:14px;cursor:pointer;padding:6px 12px;border-radius:5px}label:has(input:checked){background:#f1d69d;color:#133536}input{margin-right:5px;accent-color:#17604f}
+main{max-width:1600px;margin:auto;padding:0 4% 80px;display:grid;grid-template-columns:188px minmax(0,1fr);gap:40px}
+nav{position:sticky;top:85px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px}nav a{display:block;color:#385353;padding:5px 3px;text-decoration:none}nav a:hover,nav a:focus{color:#026653;text-decoration:underline}nav span{font:12px Consolas,monospace;color:#668480;margin-right:14px}nav h3{font-size:15px}
+.reader{min-width:0}.intro{padding:42px 0 22px;border-bottom:2px solid #224743}.intro h1{font-size:clamp(28px,3vw,42px);line-height:1.3;margin:10px 0 15px;letter-spacing:-.03em}.intro p{margin:10px 0}.intro small,article small{font:bold 12px Consolas,'Microsoft YaHei',sans-serif;letter-spacing:.08em;color:#247660}
+.pair{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:3.5%;padding:22px 0 12px}article{min-width:0;overflow-wrap:anywhere}.en{color:#405357}.en small{color:#6b7975}body:has(#cn:checked) .en,body:has(#us:checked) .zh{display:none}body:has(#cn:checked,#us:checked) .pair{grid-template-columns:100%}body:has(#cn:checked,#us:checked) main{max-width:1270px}
+h1,h2,h3,h4{line-height:1.45;margin:15px 0}h1{font-size:25px}h2{font-size:23px}h3{font-size:19px}h4{font-size:17px}article img{display:block;max-width:100%;max-height:540px;margin:18px auto;background:#fff;border-radius:5px}blockquote,.admonition{border-left:3px solid #4a8b7e;background:#eaf2ed;padding:2px 17px;margin:1em 0;font-size:14px}.admonition-title{font-weight:700}
+li+li{margin-top:.55em}ol,ul{padding-left:1.55em}code,pre{font:14px/1.65 Consolas,'Cascadia Mono','Microsoft YaHei',monospace}article code{background:#e5ede9;padding:.08em .3em;border-radius:3px;overflow-wrap:anywhere}pre{margin:0;overflow:auto}article pre{padding:12px;background:#f0eee7}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px;border-bottom:1px solid #c6d6d0;vertical-align:top;text-align:left}th{background:#e0ede8}td:first-child{min-width:5em}
+details{margin:12px 0;border-radius:8px;overflow:hidden;background:#142930;color:#f3f6f5}summary{cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.03em;padding:9px 16px;background:#234047}summary:hover{filter:brightness(1.12)}.src,.output{padding:16px 22px}.results{background:#f0eee7;color:#21353a}.results summary{background:#e4e1d7}.output{white-space:pre-wrap;overflow-wrap:anywhere}.graph{display:block;margin:16px auto}section:target{outline:2px solid #85b9ae;outline-offset:5px;border-radius:5px}footer{margin-top:32px;border-top:1px solid #cdd9d2;padding-top:20px}footer pre{white-space:pre-wrap;font-size:13px}
+@media(max-width:1060px){main{display:block}nav{position:static;display:flex;flex-wrap:wrap;gap:0 12px;margin-top:12px;font-size:12px}nav h3,nav span{display:none}.pair{grid-template-columns:100%;gap:12px}.en{border-top:1px dashed #bacbc6;padding-top:15px}}
+@media(max-width:650px){header{position:static}label{padding:5px;font-size:13px}.intro{padding-top:16px}nav{max-height:none}code,pre{font-size:13px}}
+@media print{header,nav{display:none}main{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{break-inside:auto}.pair{display:block}body{background:white}}
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.src .hll { background-color: #6e7681 }
+.src { background: #0d1117; color: #E6EDF3 }
+.src .c { color: #8B949E; font-style: italic } /* Comment */
+.src .err { color: #F85149 } /* Error */
+.src .esc { color: #E6EDF3 } /* Escape */
+.src .g { color: #E6EDF3 } /* Generic */
+.src .k { color: #FF7B72 } /* Keyword */
+.src .l { color: #A5D6FF } /* Literal */
+.src .n { color: #E6EDF3 } /* Name */
+.src .o { color: #FF7B72; font-weight: bold } /* Operator */
+.src .x { color: #E6EDF3 } /* Other */
+.src .p { color: #E6EDF3 } /* Punctuation */
+.src .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.src .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.src .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.src .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.src .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.src .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.src .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.src .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.src .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.src .gr { color: #FFA198 } /* Generic.Error */
+.src .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.src .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.src .go { color: #8B949E } /* Generic.Output */
+.src .gp { color: #8B949E } /* Generic.Prompt */
+.src .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.src .gu { color: #79C0FF } /* Generic.Subheading */
+.src .gt { color: #FF7B72 } /* Generic.Traceback */
+.src .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.src .kc { color: #79C0FF } /* Keyword.Constant */
+.src .kd { color: #FF7B72 } /* Keyword.Declaration */
+.src .kn { color: #FF7B72 } /* Keyword.Namespace */
+.src .kp { color: #79C0FF } /* Keyword.Pseudo */
+.src .kr { color: #FF7B72 } /* Keyword.Reserved */
+.src .kt { color: #FF7B72 } /* Keyword.Type */
+.src .ld { color: #79C0FF } /* Literal.Date */
+.src .m { color: #A5D6FF } /* Literal.Number */
+.src .s { color: #A5D6FF } /* Literal.String */
+.src .na { color: #E6EDF3 } /* Name.Attribute */
+.src .nb { color: #E6EDF3 } /* Name.Builtin */
+.src .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.src .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.src .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.src .ni { color: #FFA657 } /* Name.Entity */
+.src .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.src .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.src .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.src .nn { color: #FF7B72 } /* Name.Namespace */
+.src .nx { color: #E6EDF3 } /* Name.Other */
+.src .py { color: #79C0FF } /* Name.Property */
+.src .nt { color: #7EE787 } /* Name.Tag */
+.src .nv { color: #79C0FF } /* Name.Variable */
+.src .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.src .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.src .w { color: #6E7681 } /* Text.Whitespace */
+.src .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.src .mf { color: #A5D6FF } /* Literal.Number.Float */
+.src .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.src .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.src .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.src .sa { color: #79C0FF } /* Literal.String.Affix */
+.src .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.src .sc { color: #A5D6FF } /* Literal.String.Char */
+.src .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.src .sd { color: #A5D6FF } /* Literal.String.Doc */
+.src .s2 { color: #A5D6FF } /* Literal.String.Double */
+.src .se { color: #79C0FF } /* Literal.String.Escape */
+.src .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.src .si { color: #A5D6FF } /* Literal.String.Interpol */
+.src .sx { color: #A5D6FF } /* Literal.String.Other */
+.src .sr { color: #79C0FF } /* Literal.String.Regex */
+.src .s1 { color: #A5D6FF } /* Literal.String.Single */
+.src .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.src .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.src .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.src .vc { color: #79C0FF } /* Name.Variable.Class */
+.src .vg { color: #79C0FF } /* Name.Variable.Global */
+.src .vi { color: #79C0FF } /* Name.Variable.Instance */
+.src .vm { color: #79C0FF } /* Name.Variable.Magic */
+.src .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+
+.terms{background:white;color:#203c3e;border:1px solid #cedcd8;overflow:auto}.terms summary{background:#e1eeeb;color:#15493f}.terms td{vertical-align:top;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.terms td:first-child{font-family:Consolas,monospace;font-size:13px;width:78px;color:#627c7b}.terms th{position:sticky;top:0}.terms p{padding:0 18px}.terms table{table-layout:fixed;width:100%}.terms th:first-child{width:78px}img{max-width:100%;height:auto;object-fit:contain}section{margin:0 0 9px}main{grid-template-columns:210px minmax(0,1fr)}.graph{background:#fff;max-height:620px}.output{font-size:13px}.intro a{margin-right:16px}.intro h1{letter-spacing:0}.intro small{display:block}.pair{border-top:1px solid #e5e7dd;padding-top:15px;gap:2.6%}h1,h2,h3{overflow-wrap:anywhere}article pre{white-space:pre-wrap}td{overflow-wrap:anywhere}.warning{background:#fff3e1;border-left:3px solid #c45720;padding:10px 16px}.src{tab-size:4}.flag{font-size:13px;padding:.28em .65em;border-radius:4px;background:#e6efe8;color:#176154;font-weight:600;display:inline-block}body:has(#us:checked) .terms{display:none}.original{margin-left:8px;font:13px Consolas,monospace;color:#b2d8d1}footer{overflow-wrap:anywhere}header{gap:12px}.reader{min-width:0}.intro p{font-size:15px}.intro{padding-top:30px}.results[open]{max-height:36rem;overflow:auto}.results summary{position:sticky;top:0}.terms[open]{max-height:32rem}nav a{overflow-wrap:anywhere}details>summary:focus-visible{outline:3px solid orange;outline-offset:-3px}.terms:target{border:2px solid #196354}@media(max-width:1060px){main{display:block;grid-template-columns:unset}.pair{grid-template-columns:100%}nav{padding:10px 0}header{position:relative}}@media(max-width:650px){.terms td{font-size:13px}.terms th:first-child{width:45px}label{padding:5px}.intro h1{font-size:26px}}@media print{.terms[open],.results[open]{max-height:none;overflow:visible}}
+</style><body id="top"><header><a href="#top">AI AGENT COURSE LAB　/　本地服务</a><div role="radiogroup" aria-label="选择正文语言"><label><input type="radio" id="cn" name="view">中文</label><label><input type="radio" name="view" checked>中英对照</label><label><input type="radio" id="us" name="view">English</label></div></header><main><nav aria-label="章节目录"><h3>按章节跳转</h3><a href="#c1"><span>01</span>运行本地服务器</a><a href="#c2"><span>02</span>前置知识</a><a href="#c3"><span>03</span>1. 安装LangGraphCLI</a><a href="#c7"><span>07</span>2. 创建一个LangGraph应用 🌱</a><a href="#c11"><span>11</span>3. 安装依赖</a><a href="#c15"><span>15</span>4. 创建.env文件</a><a href="#c17"><span>17</span>5. 启动LangGraph服务器🚀</a><a href="#c24"><span>24</span>6. 在 LangGraph Studio 中测试你的应用程序</a><a href="#c28"><span>28</span>7. 测试API</a><a href="#c44"><span>44</span>后续步骤</a><a href="#c45"><span>45</span>注释、提示词和输出对照</a></nav><div class="reader"><div class="intro"><small>LANGGRAPH　 /　23961cff　 /　中英对照</small><h1>本地服务</h1><p>本地服务器、图和客户端各负责什么？</p><p>原文 Markdown　·　20 处代码或输出示例</p><p>按单元阅读原作与中文译文。代码和历史输出沿用上游内容，浅绿色折叠栏可查看图示、注释及输出的中文对照。本页不会执行代码。</p><p><a href="../../index.html">全部教程</a> <a href="002%2000-本地服务官方教程中文版.md">中文版源文件</a> <a href="003%2000-本地服务代码逐段精讲.ipynb">003 代码精讲</a> <a href="004%2000-本地服务执行流程验证.ipynb">004 离线验证</a></p></div><section id="c1"><div class="pair"><article class="zh"><small>§01　中文译文</small><h1>运行本地服务器</h1>
+<p>本指南向你展示如何在本地运行 LangGraph 应用程序。</p>
+</article><article lang="en" class="en"><small>§01　ORIGINAL</small><h1>Run a local server</h1>
+<p>This guide shows you how to run a LangGraph application locally.</p>
+</article></div></section><section id="c2"><div class="pair"><article class="zh"><small>§02　中文译文</small><h2>前置知识</h2>
+<p>在开始之前，请确保你具备以下条件：</p>
+<ul>
+<li><a href="https://smith.langchain.com/settings">LangSmith</a> 的 API 密钥 - 免费注册</li>
+</ul>
+</article><article lang="en" class="en"><small>§02　ORIGINAL</small><h2>Prerequisites</h2>
+<p>Before you begin, ensure you have the following:</p>
+<ul>
+<li>An API key for <a href="https://smith.langchain.com/settings">LangSmith</a> - free to sign up</li>
+</ul>
+</article></div></section><section id="c3"><div class="pair"><article class="zh"><small>§03　中文译文</small><h2>1. 安装LangGraphCLI</h2>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§03　ORIGINAL</small><h2>1. Install the LangGraph CLI</h2>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c4"><details open><summary>§04　shell · 3 行</summary><pre class="src"><code><span class="c1"># Python &gt;= 3.11 is required.</span>
+
+pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span><span class="s2">&quot;langgraph-cli[inmem]&quot;</span>
+</code></pre></details></section><section id="c5"><div class="pair"><article class="zh"><small>§05　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§05　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c6"><details open><summary>§06　shell · 1 行</summary><pre class="src"><code>npx<span class="w"> </span>@langchain/langgraph-cli
+</code></pre></details></section><section id="c7"><div class="pair"><article class="zh"><small>§07　中文译文</small><h2>2. 创建一个LangGraph应用 🌱</h2>
+<p><span class="flag">Python</span></p>
+<p>从 <a href="https://github.com/langchain-ai/new-langgraph-project"><code>new-langgraph-project-python</code>模板</a> 创建一个新应用程序。此模板演示了你可以使用自己的逻辑进行扩展的单节点应用程序。</p>
+</article><article lang="en" class="en"><small>§07　ORIGINAL</small><h2>2. Create a LangGraph app 🌱</h2>
+<p><span class="flag">Python</span></p>
+<p>Create a new app from the <a href="https://github.com/langchain-ai/new-langgraph-project"><code>new-langgraph-project-python</code> template</a>. This template demonstrates a single-node application you can extend with your own logic.</p>
+</article></div></section><section id="c8"><details open><summary>§08　shell · 1 行</summary><pre class="src"><code>langgraph<span class="w"> </span>new<span class="w"> </span>path/to/your/app<span class="w"> </span>--template<span class="w"> </span>new-langgraph-project-python
+</code></pre></details></section><section id="c9"><div class="pair"><article class="zh"><small>§09　中文译文</small><p><strong>tip 附加模板</strong></p>
+<p>如果你使用 <code>langgraph new</code> 而不指定模板，你将看到一个交互式菜单，允许你从可用模板列表中进行选择。</p>
+<p><span class="flag">JavaScript / TypeScript</span></p>
+<p>从 <a href="https://github.com/langchain-ai/new-langgraphjs-project"><code>new-langgraph-project-js</code>模板</a> 创建一个新应用程序。此模板演示了你可以使用自己的逻辑进行扩展的单节点应用程序。</p>
+</article><article lang="en" class="en"><small>§09　ORIGINAL</small><p><strong>tip Additional templates</strong></p>
+<p>If you use <code>langgraph new</code> without specifying a template, you will be presented with an interactive menu that will allow you to choose from a list of available templates.</p>
+<p><span class="flag">JavaScript / TypeScript</span></p>
+<p>Create a new app from the <a href="https://github.com/langchain-ai/new-langgraphjs-project"><code>new-langgraph-project-js</code> template</a>. This template demonstrates a single-node application you can extend with your own logic.</p>
+</article></div></section><section id="c10"><details open><summary>§10　shell · 1 行</summary><pre class="src"><code>npm<span class="w"> </span>create<span class="w"> </span>langgraph
+</code></pre></details></section><section id="c11"><div class="pair"><article class="zh"><small>§11　中文译文</small><h2>3. 安装依赖</h2>
+<p>在新的 LangGraph 应用程序的根目录中，以 <code>edit</code> 模式安装依赖项，以便服务器使用你的本地更改：</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§11　ORIGINAL</small><h2>3. Install dependencies</h2>
+<p>In the root of your new LangGraph app, install the dependencies in <code>edit</code> mode so your local changes are used by the server:</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c12"><details open><summary>§12　shell · 2 行</summary><pre class="src"><code><span class="nb">cd</span><span class="w"> </span>path/to/your/app
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+</code></pre></details></section><section id="c13"><div class="pair"><article class="zh"><small>§13　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§13　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c14"><details open><summary>§14　shell · 2 行</summary><pre class="src"><code><span class="nb">cd</span><span class="w"> </span>path/to/your/app
+npm<span class="w"> </span>install
+</code></pre></details></section><section id="c15"><div class="pair"><article class="zh"><small>§15　中文译文</small><h2>4. 创建<code>.env</code>文件</h2>
+<p>你将在新的 LangGraph 应用程序的根目录中找到 <code>.env.example</code>。在新的 LangGraph 应用程序的根目录中创建一个 <code>.env</code> 文件，并将 <code>.env.example</code> 文件的内容复制到其中，填写必要的 API 密钥：</p>
+</article><article lang="en" class="en"><small>§15　ORIGINAL</small><h2>4. Create a <code>.env</code> file</h2>
+<p>You will find a <code>.env.example</code> in the root of your new LangGraph app. Create a <code>.env</code> file in the root of your new LangGraph app and copy the contents of the <code>.env.example</code> file into it, filling in the necessary API keys:</p>
+</article></div></section><section id="c16"><details open><summary>§16　bash · 1 行</summary><pre class="src"><code><span class="nv">LANGSMITH_API_KEY</span><span class="o">=</span>lsv2...
+</code></pre></details></section><section id="c17"><div class="pair"><article class="zh"><small>§17　中文译文</small><h2>5. 启动LangGraph服务器🚀</h2>
+<p>本地启动 LangGraph API 服务器：</p>
+<p><span class="flag">Python</span></p>
+</article><article lang="en" class="en"><small>§17　ORIGINAL</small><h2>5. Launch LangGraph Server 🚀</h2>
+<p>Start the LangGraph API server locally:</p>
+<p><span class="flag">Python</span></p>
+</article></div></section><section id="c18"><details open><summary>§18　shell · 1 行</summary><pre class="src"><code>langgraph<span class="w"> </span>dev
+</code></pre></details></section><section id="c19"><div class="pair"><article class="zh"><small>§19　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article><article lang="en" class="en"><small>§19　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+</article></div></section><section id="c20"><details open><summary>§20　shell · 1 行</summary><pre class="src"><code>npx<span class="w"> </span>@langchain/langgraph-cli<span class="w"> </span>dev
+</code></pre></details></section><section id="c21"><div class="pair"><article class="zh"><small>§21　中文译文</small><p>示例输出：</p>
+</article><article lang="en" class="en"><small>§21　ORIGINAL</small><p>Sample output:</p>
+</article></div></section><section id="c22"><details open><summary>§22　text · 7 行</summary><pre class="src"><code>&gt;    Ready!
+&gt;
+&gt;    - API: [http://localhost:2024](http://localhost:2024/)
+&gt;
+&gt;    - Docs: http://localhost:2024/docs
+&gt;
+&gt;    - LangGraph Studio Web UI: https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024
+</code></pre></details></section><section id="c23"><div class="pair"><article class="zh"><small>§23　中文译文</small><p><code>langgraph dev</code>命令以内存模式启动LangGraph服务器。该模式适合开发和测试目的。对于生产使用，部署可访问持久存储后端的 LangGraph 服务器。欲了解更多信息，请参阅<a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/concepts/deployment_options.md">部署选项</a>。</p>
+</article><article lang="en" class="en"><small>§23　ORIGINAL</small><p>The <code>langgraph dev</code> command starts LangGraph Server in an in-memory mode. This mode is suitable for development and testing purposes. For production use, deploy LangGraph Server with access to a persistent storage backend. For more information, see <a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/concepts/deployment_options.md">Deployment options</a>.</p>
+</article></div></section><section id="c24"><div class="pair"><article class="zh"><small>§24　中文译文</small><h2>6. 在 LangGraph Studio 中测试你的应用程序</h2>
+<p><a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/concepts/langgraph_studio.md">LangGraph工作室</a> 是一个专用 UI，你可以连接到 LangGraph API 服务器以在本地可视化、交互和调试你的应用程序。通过访问 <code>langgraph dev</code> 命令输出中提供的 URL 在 LangGraph Studio 中测试你的图：</p>
+</article><article lang="en" class="en"><small>§24　ORIGINAL</small><h2>6. Test your application in LangGraph Studio</h2>
+<p><a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/concepts/langgraph_studio.md">LangGraph Studio</a> is a specialized UI that you can connect to LangGraph API server to visualize, interact with, and debug your application locally. Test your graph in LangGraph Studio by visiting the URL provided in the output of the <code>langgraph dev</code> command:</p>
+</article></div></section><section id="c25"><details open><summary>§25　text · 1 行</summary><pre class="src"><code>&gt;    - LangGraph Studio Web UI: https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024
+</code></pre></details></section><section id="c26"><div class="pair"><article class="zh"><small>§26　中文译文</small><p>对于在自定义主机/端口上运行的 LangGraph 服务器，请更新 baseURL 参数。</p>
+<p><strong>info Safari 兼容性</strong></p>
+<p>在命令中使用 <code>--tunnel</code> 标志来创建安全隧道，因为 Safari 在连接到本地主机服务器时有限制：</p>
+</article><article lang="en" class="en"><small>§26　ORIGINAL</small><p>For a LangGraph Server running on a custom host/port, update the baseURL parameter.</p>
+<p><strong>info Safari compatibility</strong></p>
+<p>Use the <code>--tunnel</code> flag with your command to create a secure tunnel, as Safari has limitations when connecting to localhost servers:</p>
+</article></div></section><section id="c27"><details open><summary>§27　shell · 1 行</summary><pre class="src"><code>langgraph<span class="w"> </span>dev<span class="w"> </span>--tunnel
+</code></pre></details></section><section id="c28"><div class="pair"><article class="zh"><small>§28　中文译文</small><h2>7. 测试API</h2>
+<p><span class="flag">Python</span></p>
+<p><strong>Python SDK（异步）</strong></p>
+<ol>
+<li>安装LangGraphPythonSDK：</li>
+</ol>
+</article><article lang="en" class="en"><small>§28　ORIGINAL</small><h2>7. Test the API</h2>
+<p><span class="flag">Python</span></p>
+<p><strong>Python SDK (async)</strong></p>
+<ol>
+<li>Install the LangGraph Python SDK:</li>
+</ol>
+</article></div></section><section id="c29"><details open><summary>§29　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>langgraph-sdk
+</code></pre></details></section><section id="c30"><div class="pair"><article class="zh"><small>§30　中文译文</small><ol>
+<li>向助手发送消息（无线程运行）：</li>
+</ol>
+</article><article lang="en" class="en"><small>§30　ORIGINAL</small><ol>
+<li>Send a message to the assistant (threadless run):</li>
+</ol>
+</article></div></section><section id="c31"><details open><summary>§31　python · 21 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">langgraph_sdk</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_client</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">&quot;http://localhost:2024&quot;</span><span class="p">)</span>
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="k">async</span> <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">runs</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
+        <span class="kc">None</span><span class="p">,</span>  <span class="c1"># Threadless run</span>
+        <span class="s2">&quot;agent&quot;</span><span class="p">,</span> <span class="c1"># Name of assistant. Defined in langgraph.json.</span>
+        <span class="nb">input</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[{</span>
+            <span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;human&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;What is LangGraph?&quot;</span><span class="p">,</span>
+            <span class="p">}],</span>
+        <span class="p">},</span>
+    <span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Receiving new event of type: </span><span class="si">{</span><span class="n">chunk</span><span class="o">.</span><span class="n">event</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">chunk</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></details></section><section id="c32"><div class="pair"><article class="zh"><small>§32　中文译文</small><p><strong>Python SDK（同步）</strong></p>
+<ol>
+<li>安装LangGraphPythonSDK：</li>
+</ol>
+</article><article lang="en" class="en"><small>§32　ORIGINAL</small><p><strong>Python SDK (sync)</strong></p>
+<ol>
+<li>Install the LangGraph Python SDK:</li>
+</ol>
+</article></div></section><section id="c33"><details open><summary>§33　shell · 1 行</summary><pre class="src"><code>pip<span class="w"> </span>install<span class="w"> </span>langgraph-sdk
+</code></pre></details></section><section id="c34"><div class="pair"><article class="zh"><small>§34　中文译文</small><ol>
+<li>向助手发送消息（无线程运行）：</li>
+</ol>
+</article><article lang="en" class="en"><small>§34　ORIGINAL</small><ol>
+<li>Send a message to the assistant (threadless run):</li>
+</ol>
+</article></div></section><section id="c35"><details open><summary>§35　python · 18 行</summary><pre class="src"><code><span class="kn">from</span><span class="w"> </span><span class="nn">langgraph_sdk</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_sync_client</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">get_sync_client</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">&quot;http://localhost:2024&quot;</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">runs</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
+    <span class="kc">None</span><span class="p">,</span>  <span class="c1"># Threadless run</span>
+    <span class="s2">&quot;agent&quot;</span><span class="p">,</span> <span class="c1"># Name of assistant. Defined in langgraph.json.</span>
+    <span class="nb">input</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[{</span>
+            <span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;human&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;What is LangGraph?&quot;</span><span class="p">,</span>
+        <span class="p">}],</span>
+    <span class="p">},</span>
+    <span class="n">stream_mode</span><span class="o">=</span><span class="s2">&quot;messages-tuple&quot;</span><span class="p">,</span>
+<span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Receiving new event of type: </span><span class="si">{</span><span class="n">chunk</span><span class="o">.</span><span class="n">event</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">chunk</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></details></section><section id="c36"><div class="pair"><article class="zh"><small>§36　中文译文</small><p><strong>REST API</strong></p>
+</article><article lang="en" class="en"><small>§36　ORIGINAL</small><p><strong>Rest API</strong></p>
+</article></div></section><section id="c37"><details open><summary>§37　bash · 15 行</summary><pre class="src"><code>curl<span class="w"> </span>-s<span class="w"> </span>--request<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--url<span class="w"> </span><span class="s2">&quot;http://localhost:2024/runs/stream&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--header<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--data<span class="w"> </span><span class="s2">&quot;{</span>
+<span class="s2">        \&quot;assistant_id\&quot;: \&quot;agent\&quot;,</span>
+<span class="s2">        \&quot;input\&quot;: {</span>
+<span class="s2">            \&quot;messages\&quot;: [</span>
+<span class="s2">                {</span>
+<span class="s2">                    \&quot;role\&quot;: \&quot;human\&quot;,</span>
+<span class="s2">                    \&quot;content\&quot;: \&quot;What is LangGraph?\&quot;</span>
+<span class="s2">                }</span>
+<span class="s2">            ]</span>
+<span class="s2">        },</span>
+<span class="s2">        \&quot;stream_mode\&quot;: \&quot;messages-tuple\&quot;</span>
+<span class="s2">    }&quot;</span>
+</code></pre></details></section><section id="c38"><div class="pair"><article class="zh"><small>§38　中文译文</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p><strong>JavaScript SDK</strong></p>
+<ol>
+<li>安装LangGraphJS SDK：</li>
+</ol>
+</article><article lang="en" class="en"><small>§38　ORIGINAL</small><p><span class="flag">JavaScript / TypeScript</span></p>
+<p><strong>Javascript SDK</strong></p>
+<ol>
+<li>Install the LangGraph JS SDK:</li>
+</ol>
+</article></div></section><section id="c39"><details open><summary>§39　shell · 1 行</summary><pre class="src"><code>npm<span class="w"> </span>install<span class="w"> </span>@langchain/langgraph-sdk
+</code></pre></details></section><section id="c40"><div class="pair"><article class="zh"><small>§40　中文译文</small><ol>
+<li>向助手发送消息（无线程运行）：</li>
+</ol>
+</article><article lang="en" class="en"><small>§40　ORIGINAL</small><ol>
+<li>Send a message to the assistant (threadless run):</li>
+</ol>
+</article></div></section><section id="c41"><details open><summary>§41　js · 23 行</summary><pre class="src"><code><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Client</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="k">import</span><span class="p">(</span><span class="s2">&quot;@langchain/langgraph-sdk&quot;</span><span class="p">);</span>
+
+<span class="c1">// only set the apiUrl if you changed the default port when calling langgraph dev</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Client</span><span class="p">({</span><span class="w"> </span><span class="nx">apiUrl</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;http://localhost:2024&quot;</span><span class="p">});</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">streamResponse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">client</span><span class="p">.</span><span class="nx">runs</span><span class="p">.</span><span class="nx">stream</span><span class="p">(</span>
+<span class="w">    </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="c1">// Threadless run</span>
+<span class="w">    </span><span class="s2">&quot;agent&quot;</span><span class="p">,</span><span class="w"> </span><span class="c1">// Assistant ID</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">input</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s2">&quot;messages&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span><span class="w"> </span><span class="s2">&quot;role&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;user&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;content&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;What is LangGraph?&quot;</span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nx">streamMode</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;messages-tuple&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">);</span>
+
+<span class="k">for</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">chunk</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">streamResponse</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Receiving new event of type: </span><span class="si">${</span><span class="nx">chunk</span><span class="p">.</span><span class="nx">event</span><span class="si">}</span><span class="sb">...`</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">chunk</span><span class="p">.</span><span class="nx">data</span><span class="p">));</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;\n\n&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></details></section><section id="c42"><div class="pair"><article class="zh"><small>§42　中文译文</small><p><strong>REST API</strong></p>
+</article><article lang="en" class="en"><small>§42　ORIGINAL</small><p><strong>Rest API</strong></p>
+</article></div></section><section id="c43"><details open><summary>§43　bash · 15 行</summary><pre class="src"><code>curl<span class="w"> </span>-s<span class="w"> </span>--request<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--url<span class="w"> </span><span class="s2">&quot;http://localhost:2024/runs/stream&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--header<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--data<span class="w"> </span><span class="s2">&quot;{</span>
+<span class="s2">        \&quot;assistant_id\&quot;: \&quot;agent\&quot;,</span>
+<span class="s2">        \&quot;input\&quot;: {</span>
+<span class="s2">            \&quot;messages\&quot;: [</span>
+<span class="s2">                {</span>
+<span class="s2">                    \&quot;role\&quot;: \&quot;human\&quot;,</span>
+<span class="s2">                    \&quot;content\&quot;: \&quot;What is LangGraph?\&quot;</span>
+<span class="s2">                }</span>
+<span class="s2">            ]</span>
+<span class="s2">        },</span>
+<span class="s2">        \&quot;stream_mode\&quot;: \&quot;messages-tuple\&quot;</span>
+<span class="s2">    }&quot;</span>
+</code></pre></details></section><section id="c44"><div class="pair"><article class="zh"><small>§44　中文译文</small><h2>后续步骤</h2>
+<p>现在你已经在本地运行了 LangGraph 应用程序，通过探索部署和高级功能来进一步推进你的旅程：</p>
+<ul>
+<li><a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/cloud/quick_start.md">部署快速入门</a>：使用LangGraph 平台部署LangGraph 应用程序。</li>
+<li><a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/concepts/langgraph_platform.md">LangGraph 平台概述</a>：了解基本的LangGraph 平台概念。</li>
+<li><a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/cloud/reference/api/api_ref.html">LangGraph 服务器 API 参考</a>：探索 LangGraph 服务器 API 文档。</li>
+</ul>
+<p><span class="flag">Python</span></p>
+<ul>
+<li><a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/cloud/reference/sdk/python_sdk_ref.md">Python SDK参考</a>：探索Python SDK API 参考。</li>
+</ul>
+<p><span class="flag">JavaScript / TypeScript</span></p>
+<ul>
+<li><a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/cloud/reference/sdk/js_ts_sdk_ref.md">JS/TS SDK 参考</a>：探索 JS/TS SDK API 参考。</li>
+</ul>
+</article><article lang="en" class="en"><small>§44　ORIGINAL</small><h2>Next steps</h2>
+<p>Now that you have a LangGraph app running locally, take your journey further by exploring deployment and advanced features:</p>
+<ul>
+<li><a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/cloud/quick_start.md">Deployment quickstart</a>: Deploy your LangGraph app using LangGraph Platform.</li>
+<li><a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/concepts/langgraph_platform.md">LangGraph Platform overview</a>: Learn about foundational LangGraph Platform concepts.</li>
+<li><a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/cloud/reference/api/api_ref.html">LangGraph Server API Reference</a>: Explore the LangGraph Server API documentation.</li>
+</ul>
+<p><span class="flag">Python</span></p>
+<ul>
+<li><a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/cloud/reference/sdk/python_sdk_ref.md">Python SDK Reference</a>: Explore the Python SDK API Reference.</li>
+</ul>
+<p><span class="flag">JavaScript / TypeScript</span></p>
+<ul>
+<li><a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/cloud/reference/sdk/js_ts_sdk_ref.md">JS/TS SDK Reference</a>: Explore the JS/TS SDK API Reference.</li>
+</ul>
+</article></div></section><section id="c45"><h2>注释、提示词和输出对照</h2><details class="terms"><summary>示例 1 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 注</td><td lang="en">Python &gt;= 3.11 is required.</td><td>需要 Python &gt;= 3.11。</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 10 · 4 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">&gt;    Ready!</td><td>&gt; 准备好了！</td></tr>
+<tr><td>L3 · 出</td><td lang="en">&gt;    - API: [http://localhost:2024](http://localhost:2024/)</td><td>&gt; - API: [http://localhost:2024](http://localhost:2024/)</td></tr>
+<tr><td>L5 · 出</td><td lang="en">&gt;    - Docs: http://localhost:2024/docs</td><td>&gt; - 文档：http://localhost:2024/docs</td></tr>
+<tr><td>L7 · 出</td><td lang="en">&gt;    - LangGraph Studio Web UI: https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024</td><td>&gt; - LangGraph Studio 网页用户界面：https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 11 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L1 · 出</td><td lang="en">&gt;    - LangGraph Studio Web UI: https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024</td><td>&gt; - LangGraph Studio 网页用户界面：https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 14 · 5 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L8 · 注</td><td lang="en">Threadless run</td><td>无线程运行</td></tr>
+<tr><td>L9 · 文</td><td lang="en">agent</td><td>智能体</td></tr>
+<tr><td>L9 · 注</td><td lang="en">Name of assistant. Defined in langgraph.json.</td><td>助手姓名。在 langgraph.json 中定义。</td></tr>
+<tr><td>L13 · 文</td><td lang="en">What is LangGraph?</td><td>LangGraph是什么？</td></tr>
+<tr><td>L17 · 文</td><td lang="en">Receiving new event of type: {chunk.event}...</td><td>接收类型的新事件：{chunk.event}...</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 16 · 5 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L6 · 注</td><td lang="en">Threadless run</td><td>无线程运行</td></tr>
+<tr><td>L7 · 文</td><td lang="en">agent</td><td>智能体</td></tr>
+<tr><td>L7 · 注</td><td lang="en">Name of assistant. Defined in langgraph.json.</td><td>助手姓名。在 langgraph.json 中定义。</td></tr>
+<tr><td>L11 · 文</td><td lang="en">What is LangGraph?</td><td>LangGraph是什么？</td></tr>
+<tr><td>L16 · 文</td><td lang="en">Receiving new event of type: {chunk.event}...</td><td>接收类型的新事件：{chunk.event}...</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 17 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L3 · 文</td><td lang="en">Content-Type: application/json</td><td>内容类型：application/json</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 19 · 6 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L3 · 注</td><td lang="en">only set the apiUrl if you changed the default port when calling langgraph dev</td><td>如果你在调用 langgraph dev 时更改了默认端口，则仅设置 apiUrl</td></tr>
+<tr><td>L7 · 注</td><td lang="en">Threadless run</td><td>无线程运行</td></tr>
+<tr><td>L8 · 文</td><td lang="en">agent</td><td>智能体</td></tr>
+<tr><td>L8 · 注</td><td lang="en">Assistant ID</td><td>助手ID</td></tr>
+<tr><td>L12 · 文</td><td lang="en">What is LangGraph?</td><td>LangGraph是什么？</td></tr>
+<tr><td>L20 · 文</td><td lang="en">Receiving new event of type: ${chunk.event}...</td><td>接收类型的新事件：${chunk.event}...</td></tr>
+</tbody></table>
+</details><details class="terms"><summary>示例 20 · 1 条</summary>
+<table><thead><tr><th>行号</th><th>原文</th><th>中文对照</th></tr></thead><tbody>
+<tr><td>L3 · 文</td><td lang="en">Content-Type: application/json</td><td>内容类型：application/json</td></tr>
+</tbody></table>
+</details></section><footer><a href="#top">回到顶部 ↑</a>　<a href="https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/tutorials/langgraph-platform/local-server.md">GitHub 原始文件</a><p>中文采用机器辅助翻译并校订。输出来自上游保存的记录，离线实验请打开 003 和 004。</p><pre>MIT License
+
+Copyright (c) 2024 LangChain, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></footer></div></main></body></html>
